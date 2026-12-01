@@ -59,9 +59,9 @@ describe('AuthService', () => {
     const res = await service.validateTokenFileMaker(masterToken, dbName);
     expect(res.accessToken).toBe('signed-token');
     expect(res.user).toMatchObject({
-      id: 2,
+      id: 0,
       name: 'Developer',
-      role: 'api_user',
+      role: 'dev',
       tenant: dbName,
     });
   });
@@ -196,6 +196,39 @@ describe('AuthService', () => {
     expect(res.user.id).toBe(45);
     expect(res.user.id).not.toBe('45');
   });
+
+  it.each(['', 0, 'abc'])(
+    'should reject without signing when id_usuario is %p',
+    async (badId) => {
+      mockFileMakerService.findRecords = jest.fn().mockResolvedValue({
+        response: {
+          data: [
+            {
+              fieldData: {
+                [apiAuthFieldMapJson.data.fecha_expiration]: new Date(
+                  Date.now() + 1000 * 60 * 60,
+                ).toISOString(),
+                [apiAuthFieldMapJson.data.nombre_usuario]: 'Sin id',
+                [apiAuthFieldMapJson.data.id_usuario]: badId,
+              },
+              recordId: '8',
+            },
+          ],
+        },
+      });
+      mockFileMakerService.deleteRecord = jest
+        .fn()
+        .mockResolvedValue(undefined);
+
+      await expect(
+        service.validateTokenFileMaker(
+          '88888888-8888-8888-8888-888888888888',
+          'testdb',
+        ),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(mockJwtService.signAsync).not.toHaveBeenCalled();
+    },
+  );
 
   it('should throw UnauthorizedException for invalid token format', async () => {
     const badToken = 'bad-token';
