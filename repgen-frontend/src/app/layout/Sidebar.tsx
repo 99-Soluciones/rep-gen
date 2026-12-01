@@ -100,7 +100,7 @@ export const RielReportes = ({ inert }: { inert: boolean }) => (
     className="hidden xl:flex w-14 shrink-0 flex-col items-center gap-1 border-r border-gray-200 bg-white py-3"
   >
     {REPORTES.map(({ to, nombre, Icono, proximamente }) => {
-      const etiqueta = proximamente ? `${nombre} · Próximamente` : nombre;
+      const etiqueta = proximamente ? `${nombre} | Próximamente` : nombre;
       return (
         <NavLink
           key={to}

@@ -116,7 +116,7 @@ const ReporteFlujoIngresos = () => {
     <div className="flex flex-col w-full xl:h-full">
       <EncabezadoReporte
         titulo="Flujo de efectivo - Ingresos"
-        tituloPagina={`Ingresos · ${vista.titulo}`}
+        tituloPagina={`Ingresos | ${vista.titulo}`}
         encabezadoExtra={<TabsVentas reportType={pestana} rutaBase={RUTA_INGRESOS} />}
       />
 

@@ -48,10 +48,12 @@ export class AuthService {
 
       // La master key es solo para desarrollo: emite un JWT para cualquier tenant permitido.
       if (this.isDevelopment && this.master_key && token === this.master_key) {
+        // id 0 = sin usuario en FileMaker (sus vistas no chocan con las de nadie).
+        // Los permisos se deciden por role, nunca por id.
         const payload = {
-          id: 2,
+          id: 0,
           name: 'Developer',
-          role: 'api_user',
+          role: 'dev',
           tenant: dbName,
         };
         const accessToken = await this.jwtService.signAsync(payload);
@@ -126,6 +128,10 @@ export class AuthService {
           apiAuthFieldMapJson.data.id_usuario
         ],
       );
+      // Number('') es 0: un id_usuario vacío nunca debe parecerse al id del DEV.
+      if (!Number.isInteger(userID) || userID <= 0) {
+        throw new UnauthorizedException('El token no tiene un usuario válido');
+      }
 
       // Borrar ANTES de firmar es el canje: FileMaker solo deja borrar un
       // registro una vez, así que de dos peticiones simultáneas con el mismo

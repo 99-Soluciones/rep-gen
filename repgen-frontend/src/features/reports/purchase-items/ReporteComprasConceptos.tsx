@@ -93,7 +93,7 @@ const ReporteComprasConceptos = () => {
     <div className="flex flex-col xl:h-full">
       <EncabezadoReporte
         titulo="Reporte de Compras"
-        tituloPagina="Compras · Conceptos"
+        tituloPagina="Compras | Conceptos"
         encabezadoExtra={
           <TabsVentas reportType="conceptos" rutaBase={RUTA_COMPRAS} pestanas={PESTANAS_COMPRAS} />
         }

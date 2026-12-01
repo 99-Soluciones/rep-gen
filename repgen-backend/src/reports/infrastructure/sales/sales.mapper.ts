@@ -157,7 +157,7 @@ function applyBaseCalculatedFields(
     getString(mappedRecord.fechaTimbradoFactura),
     getString(mappedRecord.fechaCancelacionCfdi),
     getNumber(mappedRecord.cliente?.diasCreditoAutorizado),
-    pagosTotales,
+    facturaSaldoActual,
   );
 
   return {

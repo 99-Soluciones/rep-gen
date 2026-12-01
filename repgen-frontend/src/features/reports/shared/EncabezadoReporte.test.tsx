@@ -4,7 +4,7 @@ import EncabezadoReporte from "./EncabezadoReporte";
 import { NavbarSlotContext } from "../../../app/layout/navbarSlotContext";
 
 describe("EncabezadoReporte", () => {
-  const props = { titulo: "Reporte de Ventas", tituloPagina: "Ventas · Facturas" };
+  const props = { titulo: "Reporte de Ventas", tituloPagina: "Ventas | Facturas" };
 
   it("renderiza el título", () => {
     render(<EncabezadoReporte {...props} />);
@@ -44,6 +44,6 @@ describe("EncabezadoReporte", () => {
   it("nombra la pestaña del navegador con el reporte", async () => {
     render(<EncabezadoReporte {...props} />);
     // React 19 sube <title> al <head>.
-    await vi.waitFor(() => expect(document.title).toBe("Ventas · Facturas · RepGen"));
+    await vi.waitFor(() => expect(document.title).toBe("Ventas | Facturas | RepGen"));
   });
 });

@@ -64,7 +64,7 @@ const Layout = ({ children } : LayoutProps) => {
         {/* Contenedor de tamaño: los reportes miden su primera pantalla con
             100cqh (el alto real del área, aunque el navbar ocupe dos filas). */}
         {/* Con el menú abierto el reporte queda inerte: ni Tab ni lector de pantalla entran. */}
-        <main inert={isSidebarOpen} className="flex-1 w-full h-full overflow-x-hidden overflow-y-auto bg-gray-50 [container-type:size]">
+        <main inert={isSidebarOpen} className="flex-1 w-full h-full overflow-x-hidden overflow-y-auto bg-gray-50 @container-size">
           <NavbarSlotContext.Provider value={navbarSlot}>
             {children}
           </NavbarSlotContext.Provider>

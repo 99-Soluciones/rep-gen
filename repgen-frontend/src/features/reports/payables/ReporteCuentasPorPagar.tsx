@@ -102,7 +102,7 @@ const ReporteCuentasPorPagar = () => {
     <div className="flex flex-col xl:h-full">
       <EncabezadoReporte
         titulo="Cuentas por pagar"
-        tituloPagina={`Cuentas por pagar · ${vista.titulo}`}
+        tituloPagina={`Cuentas por pagar | ${vista.titulo}`}
         encabezadoExtra={<TabsVentas reportType={pestana} rutaBase={RUTA_CXP} pestanas={PESTANAS} />}
       />
 

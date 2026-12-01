@@ -33,7 +33,7 @@ const EncabezadoReporte = ({ titulo, tituloPagina, encabezadoExtra }: Encabezado
 
   // Cada reporte nombra la pestaña del navegador: el lector de pantalla anuncia
   // el cambio y el historial no queda lleno de "RepGen".
-  const tituloDocumento = <title>{`${tituloPagina} · RepGen`}</title>;
+  const tituloDocumento = <title>{`${tituloPagina} | RepGen`}</title>;
 
   if (slotNavbar) {
     return (
