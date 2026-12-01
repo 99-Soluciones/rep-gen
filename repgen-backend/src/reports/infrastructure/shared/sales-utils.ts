@@ -6,30 +6,29 @@ export const RETURN_STATUS = 'Devolución';
 export type DateRange = { startDate: string; endDate: string };
 
 /**
- * Determina el estado de un CFDI (Comprobante Fiscal Digital por Internet) basado en su fecha, fecha de cancelación, días de crédito y monto de pago.
+ * Determina el estado de un CFDI (Comprobante Fiscal Digital por Internet) basado en su fecha, fecha de cancelación, días de crédito y saldo pendiente.
  * @param dateCDFI - La fecha de emisión del CFDI en formato string.
  * @param dateCancelled - La fecha de cancelación del CFDI en formato string, si aplica.
  * @param creditDays - Los días de crédito disponibles.
- * @param paymentAmount - El monto pagado.
+ * @param saldoPendiente - El saldo que falta por pagar (no lo pagado): 0 = Pagada.
  * @returns El estado del CFDI.
  */
 export function stateCFDI(
   dateCDFI: string,
   dateCancelled: string,
   creditDays: number,
-  paymentAmount: number,
+  saldoPendiente: number,
 ): string {
   if (dateCancelled) {
     return CANCELED_STATUS;
   }
 
-  if (paymentAmount === 0) {
+  if (saldoPendiente === 0) {
     return 'Pagada';
   }
 
-  const formatDate = DateFormatUtils.formatDateFMtoDMY(new Date(dateCDFI));
   const diasTranscurridos = DateFormatUtils.getDaysDifference(
-    new Date(formatDate),
+    new Date(dateCDFI),
     new Date(),
   );
 
