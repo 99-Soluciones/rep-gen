@@ -35,7 +35,7 @@ describe("Layout: riel de reportes", () => {
     const riel = screen.getByRole("navigation", { name: "Accesos rápidos a reportes" });
     expect(within(riel).getAllByRole("link")).toHaveLength(8);
     expect(within(riel).getByRole("link", { name: "Ventas" })).toHaveAttribute("aria-current", "page");
-    expect(within(riel).getByRole("link", { name: "Inventarios · Próximamente" })).toBeInTheDocument();
+    expect(within(riel).getByRole("link", { name: "Inventarios | Próximamente" })).toBeInTheDocument();
     expect(riel).not.toHaveAttribute("inert");
     fireEvent.click(screen.getByRole("button", { name: "Menú de reportes" }));
     expect(riel).toHaveAttribute("inert");
