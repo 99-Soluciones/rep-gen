@@ -17,7 +17,6 @@ overrides:
   glob: ^14.0.6
   minimatch: ^11.0.8
   cross-spawn: ^7.1.0
-  pnpm: ^12.26.0
 # @nestjs/platform-express@12 importa rxjs sin declararlo: con node_modules
 # aislado de pnpm el backend no arranca ("No driver (HTTP) has been selected").
 # Como peer usa el rxjs del backend; quitar cuando Nest lo declare.
