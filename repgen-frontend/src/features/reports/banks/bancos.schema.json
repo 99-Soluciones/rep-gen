@@ -2,94 +2,113 @@
   "columns": {
     "Banco Fecha": {
       "field": "fecha",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Bancos"
     },
     "Banco Transacción ID": {
       "field": "idTransaccionBanco",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bancos"
     },
     "Banco Nombre": {
       "field": "nombre_banco",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bancos"
     },
     "Banco Número de Cuenta": {
       "field": "numero_cuenta",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bancos"
     },
     "Banco Moneda": {
       "field": "moneda",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bancos"
     },
     "Banco Forma de Pago": {
       "field": "formaPago",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bancos"
     },
     "Banco Concepto": {
       "field": "concepto",
       "dataType": "text",
-      "anchoMinimo": 240
+      "anchoMinimo": 240,
+      "columnClass": "Bancos"
     },
     "Cliente/Proveedor Nombre Comercial": {
       "field": "nombre_comercial",
-      "dataType": "text"
+      "dataType": "text",
+      "columnClass": "Clientes/Proveedores"
     },
     "Cliente/Proveedor RFC": {
       "field": "rfc",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Clientes/Proveedores"
     },
     "Banco Abono": {
       "field": "abono",
       "dataType": "currency",
-      "currencyField": "moneda"
+      "currencyField": "moneda",
+      "columnClass": "Bancos"
     },
     "Banco Cargo": {
       "field": "cargo",
       "dataType": "currency",
-      "currencyField": "moneda"
+      "currencyField": "moneda",
+      "columnClass": "Bancos"
     },
     "Banco Tipo de Cambio": {
       "field": "tipoDeCambio",
-      "dataType": "number"
+      "dataType": "number",
+      "columnClass": "Bancos"
     },
     "Banco Saldo Resultante": {
       "field": "saldoBanco",
       "dataType": "currency",
-      "currencyField": "moneda"
+      "currencyField": "moneda",
+      "columnClass": "Bancos"
     },
     "Banco Saldo por Complementar": {
       "field": "saldoPorComplementar",
       "dataType": "currency",
-      "currencyField": "moneda"
+      "currencyField": "moneda",
+      "columnClass": "Bancos"
     },
     "Banco Saldo por Identificar": {
       "field": "saldoPorIdentificar",
       "dataType": "currency",
-      "currencyField": "moneda"
+      "currencyField": "moneda",
+      "columnClass": "Bancos"
     },
     "Ingreso Estado": {
       "field": "estadoIngreso",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Conciliación"
     },
     "Egreso Estado": {
       "field": "estadoEgreso",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Conciliación"
     },
     "Banco Cuenta Contable": {
       "field": "cuentaContable",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bancos"
     },
     "Banco Texto al Complementar": {
       "field": "textoComplementario",
-      "dataType": "text"
+      "dataType": "text",
+      "columnClass": "Bancos"
     }
   },
   "reportTypes": {

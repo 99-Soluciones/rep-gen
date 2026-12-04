@@ -3,12 +3,12 @@
     "Venta ID": {
       "field": "ventaId",
       "dataType": "text",
-      "columnClass": "Identificadores"
+      "columnClass": "Facturas"
     },
     "Devolución ID": {
       "field": "devoId",
       "dataType": "text",
-      "columnClass": "Identificadores"
+      "columnClass": "Facturas"
     },
     "Factura UUID": {
       "field": "facturaUuid",
@@ -75,42 +75,42 @@
     "Pago Gran Total (MXN)": {
       "field": "pagoGranTotalMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Pagos"
     },
     "Importe sin Descuento (MXN)": {
       "field": "importeSinDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Descuento Monto (MXN)": {
       "field": "descuentoMontoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Importe con Descuento (MXN)": {
       "field": "importeConDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IVA (MXN)": {
       "field": "ivaMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IEPS (MXN)": {
       "field": "iepsMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IVA Retenido (MXN)": {
       "field": "ivaRetenidoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "ISR Retenido (MXN)": {
       "field": "isrRetenidoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
@@ -255,7 +255,6 @@
       "dataType": "text",
       "filtro": "lista",
       "columnClass": "Artículos"
-
     },
     "Costo Directo (Unitario) (MXN)": {
       "field": "costoDirectoUnitarioMxn",
@@ -265,23 +264,22 @@
     "Costo Directo (Subtotal) (MXN)": {
       "field": "costoDirectoSubTotalMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Ganancia Bruta (MXN)": {
       "field": "gananciaBrutaMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Costo Tasa": {
       "field": "costoTasa",
       "dataType": "percent",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Margen Tasa": {
       "field": "margenTasa",
       "dataType": "percent",
-            "columnClass": "Artículos"
-
+      "columnClass": "Importes"
     },
     "Artículo Cuenta Contable": {
       "field": "articuloCuentaContable",
@@ -360,28 +358,28 @@
     "Cliente Calle": {
       "field": "clienteCalle",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Colonia": {
       "field": "clienteColonia",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Delegación": {
       "field": "clienteDelegacion",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Ciudad": {
       "field": "clienteCiudad",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Estado": {
       "field": "clienteEstado",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Rep de Venta": {
       "field": "clienteRepDeVenta",
@@ -488,7 +486,7 @@
       "Factura Uso CFDI",
       "Factura Método de Pago",
       "Factura Forma de Pago",
-      "Factura Tasa Pagada", 
+      "Factura Tasa Pagada",
       "clasificacion1",
       "clasificacion2",
       "clasificacion3",

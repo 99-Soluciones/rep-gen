@@ -75,7 +75,7 @@
       "field": "clienteRepDeVenta",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Clientes"
+      "columnClass": "Representantes"
     },
     "Cliente Crédito Autorizado (MXN)": {
       "field": "clienteCreditoAutorizado",
@@ -86,7 +86,7 @@
       "field": "facturaRepDeCobranza",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Clientes"
+      "columnClass": "Representantes"
     },
     "Venta ID": {
       "field": "ventaId",
@@ -147,102 +147,102 @@
       "field": "facturaRepDeVenta",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Facturas"
+      "columnClass": "Representantes"
     },
     "Factura Saldo Pendiente": {
       "field": "facturaSaldoPendiente",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura Saldo Vencido": {
       "field": "facturaSaldoVencido",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura Saldo por Vencer": {
       "field": "facturaSaldoPorVencer",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura No Cobrar Gran Total": {
       "field": "facturaNoCobrarGranTotal",
       "dataType": "currency",
-      "columnClass": "Factura no cobrar"
+      "columnClass": "No Cobrar"
     },
     "Factura No Cobrar IVA": {
       "field": "facturaNoCobrarIva",
       "dataType": "currency",
-      "columnClass": "Factura no cobrar"
+      "columnClass": "No Cobrar"
     },
     "Factura No Cobrar IEPS": {
       "field": "facturaNoCobrarIeps",
       "dataType": "currency",
-      "columnClass": "Factura no cobrar"
+      "columnClass": "No Cobrar"
     },
     "Factura No Cobrar Fecha": {
       "field": "facturaNoCobrarFecha",
       "dataType": "date",
-      "columnClass": "Factura no cobrar"
+      "columnClass": "No Cobrar"
     },
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Nombre": {
       "field": "bancoNombre",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Cuenta Contable": {
       "field": "bancoCuentaContable",
       "dataType": "text",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Fecha": {
       "field": "bancoFecha",
       "dataType": "date",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Monto": {
       "field": "bancoMonto",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Concepto": {
       "field": "bancoReferencia",
       "dataType": "text",
       "anchoMinimo": 240,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Abono Saldo No Aplicado (En Contra)": {
       "field": "abonoSaldoNoAplicado",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Cargo Saldo No Aplicado (A Favor)": {
       "field": "cargoSaldoNoAplicado",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Abono Monto sin Identificar": {
       "field": "abonoMontoSinIdentificar",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Ingreso ID": {
       "field": "ingresoId",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Egreso ID": {
       "field": "egresoId",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     }
   },
   "reportTypes": {

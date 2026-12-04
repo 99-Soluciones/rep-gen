@@ -3,24 +3,24 @@
     "Tipo de Renglón": {
       "field": "tipoRenglon",
       "dataType": "text",
-      "columnClass": "Pago",
+      "columnClass": "Pagos",
       "filtro": "lista"
     },
     "Pago Fecha": {
       "field": "pagoFecha",
       "dataType": "date",
-      "columnClass": "Pago"
+      "columnClass": "Pagos"
     },
     "Banco Nombre": {
       "field": "bancoNombre",
       "dataType": "text",
-      "columnClass": "Banco",
+      "columnClass": "Bancos",
       "filtro": "lista"
     },
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "text",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Proveedor Nombre Comercial": {
       "field": "proveedor",
@@ -42,12 +42,12 @@
     "Pago Gran Total (MXN)": {
       "field": "pagoGranTotalMxn",
       "dataType": "currency",
-      "columnClass": "Pago"
+      "columnClass": "Pagos"
     },
     "Pago Tasa": {
       "field": "pagoTasa",
       "dataType": "percent",
-      "columnClass": "Pago"
+      "columnClass": "Pagos"
     },
     "Factura Gran Total (MXN)": {
       "field": "facturaGranTotalMxn",
@@ -73,19 +73,19 @@
     "Banco Forma de Pago": {
       "field": "bancoFormaPago",
       "dataType": "text",
-      "columnClass": "Banco",
+      "columnClass": "Bancos",
       "filtro": "lista"
     },
     "Banco Moneda": {
       "field": "bancoMoneda",
       "dataType": "text",
-      "columnClass": "Banco",
+      "columnClass": "Bancos",
       "filtro": "lista"
     },
     "Banco Tipo de Cambio": {
       "field": "bancoTipoDeCambio",
       "dataType": "number",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Artículo SKU": {
       "field": "articuloSku",
@@ -227,7 +227,7 @@
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Facturas"
+      "columnClass": "Representantes"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",

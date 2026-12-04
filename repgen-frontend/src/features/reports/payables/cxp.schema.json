@@ -121,138 +121,138 @@
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "columnClass": "Facturas"
+      "columnClass": "Representantes"
     },
     "Factura Saldo Pendiente": {
       "field": "facturaSaldoPendiente",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura Saldo Vencido": {
       "field": "facturaSaldoVencido",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura Saldo por Vencer": {
       "field": "facturaSaldoPorVencer",
       "dataType": "currency",
-      "columnClass": "Factura saldo"
+      "columnClass": "Saldos"
     },
     "Factura No Pagar Monto": {
       "field": "facturaNoPagarMonto",
       "dataType": "currency",
-      "columnClass": "Factura no pagar"
+      "columnClass": "No Pagar"
     },
     "Factura No Pagar IVA": {
       "field": "facturaNoPagarIva",
       "dataType": "currency",
       "oculta": true,
-      "columnClass": "Factura no pagar"
+      "columnClass": "No Pagar"
     },
     "Factura No Pagar IEPS": {
       "field": "facturaNoPagarIeps",
       "dataType": "currency",
       "oculta": true,
-      "columnClass": "Factura no pagar"
+      "columnClass": "No Pagar"
     },
     "Factura No Pagar Fecha": {
       "field": "facturaNoPagarFecha",
       "dataType": "date",
       "oculta": true,
-      "columnClass": "Factura no pagar"
+      "columnClass": "No Pagar"
     },
     "Factura No Pagar Cerrada por": {
       "field": "facturaNoPagarCerradaPor",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "columnClass": "Factura no pagar"
+      "columnClass": "No Pagar"
     },
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Nombre": {
       "field": "bancoNombre",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Cuenta Contable": {
       "field": "bancoCuentaContable",
       "dataType": "text",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Fecha": {
       "field": "bancoFecha",
       "dataType": "date",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Monto": {
       "field": "bancoMonto",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Concepto": {
       "field": "bancoReferencia",
       "dataType": "text",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Cargo Saldo No Aplicado (A Favor)": {
       "field": "cargoSaldoNoAplicado",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Abono Saldo No Aplicado (En Contra)": {
       "field": "abonoSaldoNoAplicado",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Banco Cargo Monto sin Identificar": {
       "field": "cargoMontoSinIdentificar",
       "dataType": "currency",
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Egreso ID": {
       "field": "egresoId",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Ingreso ID": {
       "field": "ingresoId",
       "dataType": "number",
       "oculta": true,
-      "columnClass": "Banco"
+      "columnClass": "Bancos"
     },
     "Compra Tiene Productos": {
       "field": "compraTieneProductos",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "columnClass": "Entrega"
+      "columnClass": "Bodegas"
     },
     "Bodega Entrega Estatus": {
       "field": "bodegaEntregaEstatus",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "columnClass": "Entrega"
+      "columnClass": "Bodegas"
     },
     "Bodega Fecha Estimada de Entrega": {
       "field": "bodegaFechaEstimadaDeEntrega",
       "dataType": "date",
       "oculta": true,
-      "columnClass": "Entrega"
+      "columnClass": "Bodegas"
     },
     "Bodega Fecha de Entrega": {
       "field": "bodegaFechaDeEntrega",
       "dataType": "date",
       "oculta": true,
-      "columnClass": "Entrega"
+      "columnClass": "Bodegas"
     }
   },
   "reportTypes": {
