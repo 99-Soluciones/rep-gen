@@ -6,14 +6,20 @@ import type {
 } from '../../../filemaker/ifilemaker';
 import type { ReportLogger } from './base-report.service';
 
-// Se trae todo de una vez: el filtrado es del lado del cliente.
-const FM_FIND_LIMIT = 999999;
+/**
+ * Registros por petición. Un find de un año en una sola petición hace que
+ * FileMaker Server corte con "Thrift-pool: Connection timeout" (código 3).
+ */
+export const FM_PAGE_SIZE = 1000;
 
 /**
  * Find de un reporte: todos los registros que cumplen `query`, por la sesión
- * 'reportes'. Avisa en el log si FileMaker encontró más de los que devolvió.
+ * 'reportes', en páginas de FM_PAGE_SIZE (el filtrado es del lado del cliente).
  * @param portalLimits Renglones máximos por portal (la Data API da 50 si no se indica).
  */
+// ponytail: paginar por offset vuelve a ejecutar el find en cada página; si
+// alguien crea o borra registros a la mitad, una fila puede repetirse o faltar.
+// Si pasa, ordenar por un campo estable o partir el rango de fechas.
 export async function findAllRecords(
   fileMakerService: FileMakerService,
   logger: Pick<ReportLogger, 'warn'>,
@@ -22,24 +28,30 @@ export async function findAllRecords(
   query: FileMakerCondition[],
   portalLimits: Record<string, number> = {},
 ): Promise<RawRecord[]> {
-  const res = await fileMakerService.findRecords(
-    dbName,
-    layout,
-    query,
-    1,
-    FM_FIND_LIMIT,
-    'reportes',
-    portalLimits,
-  );
-  const data = res.response.data ?? [];
-  const foundCount = res.response.dataInfo?.foundCount ?? 0;
-  if (foundCount > data.length) {
+  const all: RawRecord[] = [];
+  let foundCount = 0;
+  for (let offset = 1; ; offset += FM_PAGE_SIZE) {
+    const res = await fileMakerService.findRecords(
+      dbName,
+      layout,
+      query,
+      offset,
+      FM_PAGE_SIZE,
+      'reportes',
+      portalLimits,
+    );
+    const page = res.response.data ?? [];
+    if (offset === 1) foundCount = res.response.dataInfo?.foundCount ?? 0;
+    all.push(...page);
+    if (page.length < FM_PAGE_SIZE) break;
+  }
+  if (foundCount !== all.length) {
     logger.warn(
-      'Reporte truncado: FileMaker encontró más registros de los devueltos',
-      { tenant: dbName, layout, foundCount, returned: data.length },
+      'Los registros cambiaron mientras se paginaba el reporte en FileMaker',
+      { tenant: dbName, layout, foundCount, returned: all.length },
     );
   }
-  return data;
+  return all;
 }
 
 /**

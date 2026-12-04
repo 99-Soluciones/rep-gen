@@ -16,6 +16,7 @@ import {
   FileMakerService,
   type FmSessionUse,
 } from '../../../filemaker/filemaker.service';
+import { FM_PAGE_SIZE } from './report-query';
 
 class TestReportService extends BaseReportService<unknown, unknown> {}
 
@@ -113,6 +114,27 @@ describe('BaseReportService', () => {
     await service.fetchReport(OCTOBER, 'db', 123);
 
     expect(findRecords.mock.calls[0][5]).toBe('reportes');
+  });
+
+  it('pages the find so a long range does not time out in FileMaker', async () => {
+    const { service, findRecords } = makeService();
+    const rows = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        fieldData: {},
+        recordId: `${i}`,
+      }));
+    findRecords
+      .mockResolvedValueOnce(findResult(rows(FM_PAGE_SIZE)))
+      .mockResolvedValueOnce(findResult(rows(3)));
+
+    const result = await service.fetchReport(OCTOBER, 'db', 1);
+
+    expect(findRecords).toHaveBeenCalledTimes(2);
+    expect(findRecords.mock.calls.map((c) => [c[3], c[4]])).toEqual([
+      [1, FM_PAGE_SIZE],
+      [1 + FM_PAGE_SIZE, FM_PAGE_SIZE],
+    ]);
+    expect(result.data).toHaveLength(FM_PAGE_SIZE + 3);
   });
 
   it('does not share cached results between users of the same tenant', async () => {
