@@ -3,12 +3,12 @@
     "Venta ID": {
       "field": "ventaId",
       "dataType": "text",
-      "columnClass": "Identificadores"
+      "columnClass": "Facturas"
     },
     "Devolución ID": {
       "field": "devoId",
       "dataType": "text",
-      "columnClass": "Identificadores"
+      "columnClass": "Facturas"
     },
     "Factura UUID": {
       "field": "facturaUuid",
@@ -75,42 +75,42 @@
     "Pago Gran Total (MXN)": {
       "field": "pagoGranTotalMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Pagos"
     },
     "Importe sin Descuento (MXN)": {
       "field": "importeSinDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Descuento Monto (MXN)": {
       "field": "descuentoMontoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Importe con Descuento (MXN)": {
       "field": "importeConDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IVA (MXN)": {
       "field": "ivaMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IEPS (MXN)": {
       "field": "iepsMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "IVA Retenido (MXN)": {
       "field": "ivaRetenidoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "ISR Retenido (MXN)": {
       "field": "isrRetenidoMxn",
       "dataType": "currency",
-      "columnClass": "Facturas"
+      "columnClass": "Importes"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
@@ -152,172 +152,170 @@
       "dataType": "percent",
       "columnClass": "Facturas"
     },
-    "Artículo SKU": {
+    "Concepto SKU": {
       "field": "articuloSku",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Nombre": {
+    "Concepto Nombre": {
       "field": "articuloNombre",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Cantidad": {
+    "Concepto Cantidad": {
       "field": "cantidad",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Precio Unitario": {
+    "Concepto Precio Unitario": {
       "field": "precioUnitario",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Importe con Descuento (MXN)": {
+    "Concepto Importe con Descuento (MXN)": {
       "field": "articuloImporteConDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Importe sin Descuento (MXN)": {
+    "Concepto Importe sin Descuento (MXN)": {
       "field": "articuloImporteSinDescuentoMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Descuento Monto (MXN)": {
+    "Concepto Descuento Monto (MXN)": {
       "field": "articuloDescuentoMontoMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo IVA (MXN)": {
+    "Concepto IVA (MXN)": {
       "field": "articuloIVAMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo IEPS (MXN)": {
+    "Concepto IEPS (MXN)": {
       "field": "articuloIEPSMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo IVA Retenido (MXN)": {
+    "Concepto IVA Retenido (MXN)": {
       "field": "articuloIVARetenidoMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo ISR Retenido (MXN)": {
+    "Concepto ISR Retenido (MXN)": {
       "field": "articuloISRretenidoMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Clave de Producto o Servicio": {
+    "Concepto Clave de Producto o Servicio": {
       "field": "claveDeProductoOServicio",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Marca": {
+    "Concepto Marca": {
       "field": "articuloMarca",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Nombre Completo": {
+    "Concepto Nombre Completo": {
       "field": "articuloNombreCompleto",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Unidad de Venta": {
+    "Concepto Unidad de Venta": {
       "field": "unidadDeVenta",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Unidad de Contenido": {
+    "Concepto Unidad de Contenido": {
       "field": "unidadDeContenido",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Contenido Unitario": {
+    "Concepto Contenido Unitario": {
       "field": "contenidoUnitario",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Contenido Subtotal": {
+    "Concepto Contenido Subtotal": {
       "field": "contenidoSubTotal",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Tipo de Concepto": {
+    "Concepto Tipo": {
       "field": "tipoDeConcepto",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Método de Adquisición": {
+    "Concepto Método de Adquisición": {
       "field": "metodoDeAdquisicion",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos"
-
+      "columnClass": "Conceptos"
     },
     "Costo Directo (Unitario) (MXN)": {
       "field": "costoDirectoUnitarioMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
     "Costo Directo (Subtotal) (MXN)": {
       "field": "costoDirectoSubTotalMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Ganancia Bruta (MXN)": {
       "field": "gananciaBrutaMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Costo Tasa": {
       "field": "costoTasa",
       "dataType": "percent",
-      "columnClass": "Artículos"
+      "columnClass": "Importes"
     },
     "Margen Tasa": {
       "field": "margenTasa",
       "dataType": "percent",
-            "columnClass": "Artículos"
-
+      "columnClass": "Importes"
     },
-    "Artículo Cuenta Contable": {
+    "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos",
-      "defaultHeader": "Artículo Categoría 1",
+      "columnClass": "Conceptos",
+      "defaultHeader": "Concepto Categoría 1",
       "labelSlot": "articulo.categoria1"
     },
     "categoriadeProducto2": {
       "field": "categoriadeProducto2",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos",
-      "defaultHeader": "Artículo Categoría 2",
+      "columnClass": "Conceptos",
+      "defaultHeader": "Concepto Categoría 2",
       "labelSlot": "articulo.categoria2"
     },
     "categoriadeProducto3": {
       "field": "categoriadeProducto3",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos",
-      "defaultHeader": "Artículo Categoría 3",
+      "columnClass": "Conceptos",
+      "defaultHeader": "Concepto Categoría 3",
       "labelSlot": "articulo.categoria3"
     },
     "categoriadeProducto4": {
       "field": "categoriadeProducto4",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Artículos",
-      "defaultHeader": "Artículo Categoría 4",
+      "columnClass": "Conceptos",
+      "defaultHeader": "Concepto Categoría 4",
       "labelSlot": "articulo.categoria4"
     },
     "clasificacion1": {
@@ -360,28 +358,28 @@
     "Cliente Calle": {
       "field": "clienteCalle",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Colonia": {
       "field": "clienteColonia",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Delegación": {
       "field": "clienteDelegacion",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Ciudad": {
       "field": "clienteCiudad",
       "dataType": "text",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Estado": {
       "field": "clienteEstado",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Envío"
+      "columnClass": "Dirección"
     },
     "Cliente Rep de Venta": {
       "field": "clienteRepDeVenta",
@@ -414,11 +412,11 @@
   },
   "reportTypes": {
     "factura": [
+      "Factura Serie",
+      "Factura Folio",
       "Venta ID",
       "Devolución ID",
       "Factura UUID",
-      "Factura Serie",
-      "Factura Folio",
       "Factura Fecha",
       "Factura Estatus",
       "Factura Fecha de Captura",
@@ -460,11 +458,11 @@
       "Bodega Nombre"
     ],
     "conceptos": [
+      "Factura Serie",
+      "Factura Folio",
       "Venta ID",
       "Devolución ID",
       "Factura UUID",
-      "Factura Serie",
-      "Factura Folio",
       "Factura Fecha",
       "Factura Estatus",
       "Factura Fecha de Captura",
@@ -488,37 +486,37 @@
       "Factura Uso CFDI",
       "Factura Método de Pago",
       "Factura Forma de Pago",
-      "Factura Tasa Pagada", 
+      "Factura Tasa Pagada",
       "clasificacion1",
       "clasificacion2",
       "clasificacion3",
       "clasificacion4",
-      "Artículo SKU",
-      "Artículo Nombre",
-      "Artículo Cantidad",
-      "Artículo Precio Unitario",
-      "Artículo Importe con Descuento (MXN)",
-      "Artículo Importe sin Descuento (MXN)",
-      "Artículo Descuento Monto (MXN)",
-      "Artículo IVA (MXN)",
-      "Artículo IEPS (MXN)",
-      "Artículo IVA Retenido (MXN)",
-      "Artículo ISR Retenido (MXN)",
-      "Artículo Clave de Producto o Servicio",
-      "Artículo Marca",
-      "Artículo Nombre Completo",
-      "Artículo Unidad de Venta",
-      "Artículo Unidad de Contenido",
-      "Artículo Contenido Unitario",
-      "Artículo Contenido Subtotal",
-      "Artículo Tipo de Concepto",
-      "Artículo Método de Adquisición",
+      "Concepto SKU",
+      "Concepto Nombre",
+      "Concepto Cantidad",
+      "Concepto Precio Unitario",
+      "Concepto Importe con Descuento (MXN)",
+      "Concepto Importe sin Descuento (MXN)",
+      "Concepto Descuento Monto (MXN)",
+      "Concepto IVA (MXN)",
+      "Concepto IEPS (MXN)",
+      "Concepto IVA Retenido (MXN)",
+      "Concepto ISR Retenido (MXN)",
+      "Concepto Clave de Producto o Servicio",
+      "Concepto Marca",
+      "Concepto Nombre Completo",
+      "Concepto Unidad de Venta",
+      "Concepto Unidad de Contenido",
+      "Concepto Contenido Unitario",
+      "Concepto Contenido Subtotal",
+      "Concepto Tipo",
+      "Concepto Método de Adquisición",
       "Costo Directo (Unitario) (MXN)",
       "Costo Directo (Subtotal) (MXN)",
       "Ganancia Bruta (MXN)",
       "Costo Tasa",
       "Margen Tasa",
-      "Artículo Cuenta Contable",
+      "Concepto Cuenta Contable",
       "categoriadeProducto1",
       "categoriadeProducto2",
       "categoriadeProducto3",

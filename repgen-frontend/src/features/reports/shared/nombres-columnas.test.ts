@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 interface Columna {
   field: string;
   defaultHeader?: string;
+  columnClass?: string;
 }
 
 const schemas = import.meta.glob<{ columns: Record<string, Columna> }>("../**/*.schema.json", {
@@ -21,6 +22,7 @@ const columnas = Object.entries(schemas).flatMap(([archivo, schema]) =>
     reporte: archivo.split("/").at(-1)!,
     field: meta.field,
     encabezado: meta.defaultHeader ?? llave,
+    categoria: meta.columnClass,
   })),
 );
 
@@ -28,7 +30,7 @@ const ENTIDADES = [
   "Cliente",
   "Cliente/Proveedor",
   "Factura",
-  "Artículo",
+  "Concepto",
   "Banco",
   "Pago",
   "Bodega",
@@ -44,6 +46,25 @@ const ENTIDADES = [
 const DEL_RENGLON = ["Importe", "Descuento", "IVA", "IEPS", "ISR", "Costo", "Ganancia", "Margen"];
 /** Datos del renglón mismo. */
 const EXCEPCIONES = ["Tipo de Renglón", "Tipo de Transacción", "Fecha Corte"];
+/** Secciones del modal Columnas (columnClass). Una nueva se agrega aquí y en la guía. */
+const CATEGORIAS = [
+  "Facturas",
+  "Clientes",
+  "Proveedores",
+  "Clientes/Proveedores",
+  "Conceptos",
+  "Importes",
+  "Pagos",
+  "Bancos",
+  "Conciliación",
+  "Bodegas",
+  "Representantes",
+  "Dirección",
+  "Saldos",
+  "No Cobrar",
+  "No Pagar",
+  "Corte",
+];
 
 describe("nombres de columnas entre reportes", () => {
   it("encuentra los schemas", () => {
@@ -70,5 +91,12 @@ describe("nombres de columnas entre reportes", () => {
       )
       .map(({ reporte, encabezado }) => `${reporte}: ${encabezado}`);
     expect(sinEntidad).toEqual([]);
+  });
+
+  it("cada columna tiene una categoría de la lista", () => {
+    const fuera = columnas
+      .filter(({ categoria }) => !CATEGORIAS.includes(categoria ?? ""))
+      .map(({ reporte, encabezado, categoria }) => `${reporte}: ${encabezado} → ${categoria}`);
+    expect(fuera).toEqual([]);
   });
 });

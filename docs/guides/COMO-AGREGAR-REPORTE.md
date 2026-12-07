@@ -275,7 +275,7 @@ del corte" usaba saldo 100 y escondió que una cancelada real trae saldo 0.
 
 Carpeta plana `repgen-frontend/src/features/reports/<nombre>/` (como `banks/`):
 
-- [ ] `<nombre>.schema.json`: columnas con `field`, `dataType`, `filtro: "lista"`, `oculta`. Las etiquetas y tipos salen de la ficha.
+- [ ] `<nombre>.schema.json`: columnas con `field`, `dataType`, `columnClass`, `filtro: "lista"`, `oculta`. Las etiquetas y tipos salen de la ficha.
 - [ ] `columnas.ts`: `ColumnBuilder` sobre el schema (copiar `banks/columnas.ts`).
 - [ ] `Reporte<Nombre>.tsx`: `useReporteBase` + `useReporteGrid` + `TablaDinamica` + `toolbarReporte` + `PanelKpiLateral` (copiar `banks/ReporteBancos.tsx` y quitar lo que no aplique). El `reportId` de `useReporteGrid` y `toolbarReporte` es la ruta en español (`"bancos"`, `"cuentas_por_cobrar"`).
 - [ ] Reporte a fecha de corte: `useReporteCorte` en vez de `useReporteBase`, y el selector de corte con botón "Aplicar" (copiar `receivables/ReporteCuentasPorCobrar.tsx`). Elegir la fecha no consulta; consulta al aplicar.
@@ -284,11 +284,17 @@ Carpeta plana `repgen-frontend/src/features/reports/<nombre>/` (como `banks/`):
 
 Nombres de columnas (los cuida `shared/nombres-columnas.test.ts`, que revisa todos los `*.schema.json`):
 
-- `<Entidad> <Dato>`: "Cliente Clasificación 1", "Factura Método de Pago", "Banco Nombre". Entidades: Cliente, Cliente/Proveedor, Factura, Artículo, Banco, Pago, Bodega, Venta, Devolución, Ingreso, Egreso. Una entidad nueva se agrega a la lista del test.
+- `<Entidad> <Dato>`: "Cliente Clasificación 1", "Factura Método de Pago", "Banco Nombre". Entidades: Cliente, Cliente/Proveedor, Factura, Concepto, Banco, Pago, Bodega, Venta, Devolución, Ingreso, Egreso. Una entidad nueva se agrega a la lista del test.
 - Sin entidad solo los importes y tasas del renglón (Importe, Descuento, IVA, IEPS, ISR, Costo, Ganancia, Margen) y los datos del renglón mismo ("Tipo de Renglón", "Fecha Corte").
 - Si el `field` ya existe en otro reporte, se copia su encabezado tal cual; el mismo dato se llama igual en todos.
 - Palabras separadas y con acentos ("Tipo de Cambio", no "TipoDeCambio").
 - Renombrar un encabezado no rompe las vistas guardadas (guardan el `field`); renombrar un `field` sí.
+
+Categorías (`columnClass`, secciones del modal Columnas; el mismo test exige una de la lista en cada columna):
+
+- La entidad del encabezado, en plural: Facturas (incluye Compra/Venta/Devolución), Clientes, Proveedores, Clientes/Proveedores, Conceptos (artículos y servicios), Pagos, Bancos (incluye Ingreso ID / Egreso ID), Bodegas, Conciliación.
+- Importes y tasas sin entidad → Importes. Rep de Venta / Cobranza / Compra → Representantes. Calle, Colonia, Delegación, Ciudad, Estado → Dirección.
+- Reportes a fecha de corte: Corte, Saldos, No Cobrar, No Pagar.
 
 Convenciones de UI ya decididas (no reabrir sin preguntar):
 

@@ -74,13 +74,13 @@
       "field": "clienteRepDeVenta",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Clientes"
+      "columnClass": "Representantes"
     },
     "Cliente Rep de Cobranza": {
       "field": "clienteRepDeCobranza",
       "dataType": "text",
       "filtro": "lista",
-      "columnClass": "Clientes"
+      "columnClass": "Representantes"
     },
     "Cliente Saldo Fiscal": {
       "field": "clienteSaldoFiscal",

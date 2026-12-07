@@ -2,138 +2,166 @@
   "columns": {
     "Compra Fecha Aprobado": {
       "field": "compraFechaAprobado",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Facturas"
     },
     "Compra ID": {
       "field": "compraId",
-      "dataType": "number"
+      "dataType": "number",
+      "columnClass": "Facturas"
     },
     "Proveedor Nombre Comercial": {
       "field": "proveedor",
       "dataType": "text",
       "filtro": "lista",
-      "anchoMinimo": 200
+      "anchoMinimo": 200,
+      "columnClass": "Proveedores"
     },
     "Factura Serie y Folio": {
       "field": "facturaSerieFolio",
-      "dataType": "text"
+      "dataType": "text",
+      "columnClass": "Facturas"
     },
     "Factura Fecha": {
       "field": "facturaFecha",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Facturas"
     },
     "Factura Estatus": {
       "field": "facturaEstatus",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Facturas"
     },
     "Importe con Descuento (MXN)": {
       "field": "importeConDescuentoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Importes"
     },
     "IVA (MXN)": {
       "field": "ivaMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Importes"
     },
     "IVA Retenido (MXN)": {
       "field": "ivaRetenidoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Importes"
     },
     "ISR Retenido (MXN)": {
       "field": "isrRetenidoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Importes"
     },
     "Factura Gran Total (MXN)": {
       "field": "facturaGranTotalMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Facturas"
     },
     "Factura Saldo Actual": {
       "field": "facturaSaldoActual",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Facturas"
     },
     "Factura Fecha Límite de Pago": {
       "field": "facturaFechaLimiteDePago",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Facturas"
     },
     "Bodega Entrega Estatus": {
       "field": "bodegaEntregaEstatus",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bodegas"
     },
     "Bodega Fecha Estimada de Entrega": {
       "field": "bodegaFechaEstimadaDeEntrega",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Bodegas"
     },
     "Banco Nombre": {
       "field": "bancoNombre",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bancos"
     },
     "Compra Rep de Compra": {
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Representantes"
     },
     "Proveedor Razón Social": {
       "field": "proveedorRazonSocial",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",
       "dataType": "text",
       "oculta": true,
-      "anchoMinimo": 240
+      "anchoMinimo": 240,
+      "columnClass": "Facturas"
     },
     "Banco Número de Cuenta": {
       "field": "bancoNumeroCuenta",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bancos"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Tipo de Cambio": {
       "field": "facturaTipoDeCambio",
       "dataType": "number",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
       "dataType": "currency",
       "currencyField": "facturaMoneda",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "IEPS (MXN)": {
       "field": "iepsMxn",
       "dataType": "currency",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Importes"
     },
     "Bodega Nombre": {
       "field": "bodegaNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bodegas"
     }
   },
   "reportTypes": {

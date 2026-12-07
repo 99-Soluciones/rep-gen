@@ -2,232 +2,276 @@
   "columns": {
     "Compra Fecha Aprobado": {
       "field": "compraFechaAprobado",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Facturas"
     },
     "Compra ID": {
       "field": "compraId",
-      "dataType": "number"
+      "dataType": "number",
+      "columnClass": "Facturas"
     },
     "Proveedor Nombre Comercial": {
       "field": "proveedor",
       "dataType": "text",
       "filtro": "lista",
-      "anchoMinimo": 200
+      "anchoMinimo": 200,
+      "columnClass": "Proveedores"
     },
     "Factura Serie y Folio": {
       "field": "facturaSerieFolio",
-      "dataType": "text"
+      "dataType": "text",
+      "columnClass": "Facturas"
     },
     "Factura Estatus": {
       "field": "facturaEstatus",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Facturas"
     },
-    "Artículo Nombre": {
+    "Concepto Nombre": {
       "field": "articuloNombre",
       "dataType": "text",
-      "anchoMinimo": 240
+      "anchoMinimo": 240,
+      "columnClass": "Conceptos"
     },
-    "Artículo Tipo de Concepto": {
+    "Concepto Tipo": {
       "field": "tipoDeConcepto",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Conceptos"
     },
-    "Artículo Cantidad": {
+    "Concepto Cantidad": {
       "field": "cantidad",
-      "dataType": "number"
+      "dataType": "number",
+      "columnClass": "Conceptos"
     },
-    "Artículo Unidad de Compra": {
+    "Concepto Unidad de Compra": {
       "field": "unidadDeCompra",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Conceptos"
     },
-    "Artículo Precio Unitario": {
+    "Concepto Precio Unitario": {
       "field": "precioUnitario",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
-    "Artículo Importe con Descuento (MXN)": {
+    "Concepto Importe con Descuento (MXN)": {
       "field": "articuloImporteConDescuentoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
-    "Artículo IVA (MXN)": {
+    "Concepto IVA (MXN)": {
       "field": "articuloIVAMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
-    "Artículo IVA Retenido (MXN)": {
+    "Concepto IVA Retenido (MXN)": {
       "field": "articuloIVARetenidoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
-    "Artículo ISR Retenido (MXN)": {
+    "Concepto ISR Retenido (MXN)": {
       "field": "articuloISRretenidoMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
-    "Artículo Gran Total (MXN)": {
+    "Concepto Gran Total (MXN)": {
       "field": "articuloGranTotalMxn",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Conceptos"
     },
     "Bodega Entrega Estatus": {
       "field": "bodegaEntregaEstatus",
       "dataType": "text",
-      "filtro": "lista"
+      "filtro": "lista",
+      "columnClass": "Bodegas"
     },
     "Factura Fecha Límite de Pago": {
       "field": "facturaFechaLimiteDePago",
-      "dataType": "date"
+      "dataType": "date",
+      "columnClass": "Facturas"
     },
     "Factura Saldo Actual": {
       "field": "facturaSaldoActual",
-      "dataType": "currency"
+      "dataType": "currency",
+      "columnClass": "Facturas"
     },
     "Compra Rep de Compra": {
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Representantes"
     },
     "Proveedor Razón Social": {
       "field": "proveedorRazonSocial",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Proveedores"
     },
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Fecha": {
       "field": "facturaFecha",
       "dataType": "date",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Gran Total (MXN)": {
       "field": "facturaGranTotalMxn",
       "dataType": "currency",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",
       "dataType": "text",
       "oculta": true,
-      "anchoMinimo": 240
+      "anchoMinimo": 240,
+      "columnClass": "Facturas"
     },
     "Banco Nombre": {
       "field": "bancoNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bancos"
     },
     "Banco Número de Cuenta": {
       "field": "bancoNumeroCuenta",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bancos"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Tipo de Cambio": {
       "field": "facturaTipoDeCambio",
       "dataType": "number",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
       "dataType": "currency",
       "currencyField": "facturaMoneda",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Facturas"
     },
-    "Artículo SKU": {
+    "Concepto SKU": {
       "field": "articuloSku",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
-    "Artículo Marca": {
+    "Concepto Marca": {
       "field": "articuloMarca",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
-    "Artículo Nombre Completo": {
+    "Concepto Nombre Completo": {
       "field": "articuloNombreCompleto",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
-    "Artículo Cuenta Contable": {
+    "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "defaultHeader": "Artículo Categoría 1",
-      "labelSlot": "articulo.categoria1"
+      "defaultHeader": "Concepto Categoría 1",
+      "labelSlot": "articulo.categoria1",
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto2": {
       "field": "categoriadeProducto2",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "defaultHeader": "Artículo Categoría 2",
-      "labelSlot": "articulo.categoria2"
+      "defaultHeader": "Concepto Categoría 2",
+      "labelSlot": "articulo.categoria2",
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto3": {
       "field": "categoriadeProducto3",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "defaultHeader": "Artículo Categoría 3",
-      "labelSlot": "articulo.categoria3"
+      "defaultHeader": "Concepto Categoría 3",
+      "labelSlot": "articulo.categoria3",
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto4": {
       "field": "categoriadeProducto4",
       "dataType": "text",
       "filtro": "lista",
       "oculta": true,
-      "defaultHeader": "Artículo Categoría 4",
-      "labelSlot": "articulo.categoria4"
+      "defaultHeader": "Concepto Categoría 4",
+      "labelSlot": "articulo.categoria4",
+      "columnClass": "Conceptos"
     },
-    "Artículo Importe sin Descuento (MXN)": {
+    "Concepto Importe sin Descuento (MXN)": {
       "field": "articuloImporteSinDescuentoMxn",
       "dataType": "currency",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
-    "Artículo Descuento Monto (MXN)": {
+    "Concepto Descuento Monto (MXN)": {
       "field": "articuloDescuentoMontoMxn",
       "dataType": "currency",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
-    "Artículo IEPS (MXN)": {
+    "Concepto IEPS (MXN)": {
       "field": "articuloIEPSMxn",
       "dataType": "currency",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Conceptos"
     },
     "Bodega Nombre": {
       "field": "bodegaNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bodegas"
     },
     "Bodega Fecha de Entrega": {
       "field": "bodegaEntregaFecha",
       "dataType": "date",
-      "oculta": true
+      "oculta": true,
+      "columnClass": "Bodegas"
     }
   },
   "reportTypes": {
@@ -237,16 +281,16 @@
       "Proveedor Nombre Comercial",
       "Factura Serie y Folio",
       "Factura Estatus",
-      "Artículo Nombre",
-      "Artículo Tipo de Concepto",
-      "Artículo Cantidad",
-      "Artículo Unidad de Compra",
-      "Artículo Precio Unitario",
-      "Artículo Importe con Descuento (MXN)",
-      "Artículo IVA (MXN)",
-      "Artículo IVA Retenido (MXN)",
-      "Artículo ISR Retenido (MXN)",
-      "Artículo Gran Total (MXN)",
+      "Concepto Nombre",
+      "Concepto Tipo",
+      "Concepto Cantidad",
+      "Concepto Unidad de Compra",
+      "Concepto Precio Unitario",
+      "Concepto Importe con Descuento (MXN)",
+      "Concepto IVA (MXN)",
+      "Concepto IVA Retenido (MXN)",
+      "Concepto ISR Retenido (MXN)",
+      "Concepto Gran Total (MXN)",
       "Bodega Entrega Estatus",
       "Factura Fecha Límite de Pago",
       "Factura Saldo Actual",
@@ -263,17 +307,17 @@
       "Factura Moneda",
       "Factura Tipo de Cambio",
       "Factura Gran Total (Moneda Original)",
-      "Artículo SKU",
-      "Artículo Marca",
-      "Artículo Nombre Completo",
-      "Artículo Cuenta Contable",
+      "Concepto SKU",
+      "Concepto Marca",
+      "Concepto Nombre Completo",
+      "Concepto Cuenta Contable",
       "categoriadeProducto1",
       "categoriadeProducto2",
       "categoriadeProducto3",
       "categoriadeProducto4",
-      "Artículo Importe sin Descuento (MXN)",
-      "Artículo Descuento Monto (MXN)",
-      "Artículo IEPS (MXN)",
+      "Concepto Importe sin Descuento (MXN)",
+      "Concepto Descuento Monto (MXN)",
+      "Concepto IEPS (MXN)",
       "Bodega Nombre",
       "Bodega Fecha de Entrega"
     ]

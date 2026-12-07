@@ -40,6 +40,6 @@ describe("columnas de Flujo de efectivo - Egresos", () => {
       slot === "articulo.categoria1" ? "Línea" : undefined,
     );
     expect(columnas.find((c) => c.field === "categoriadeProducto1")?.headerName).toBe("Línea");
-    expect(columnas.find((c) => c.field === "categoriadeProducto2")?.headerName).toBe("Artículo Categoría 2");
+    expect(columnas.find((c) => c.field === "categoriadeProducto2")?.headerName).toBe("Concepto Categoría 2");
   });
 });
