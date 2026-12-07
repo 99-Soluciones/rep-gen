@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import { type RefObject } from "react";
 import TablaDinamica from "./TablaDinamica";
@@ -77,5 +77,34 @@ describe("TablaDinamica", () => {
       />,
     );
     expect(contadorConTexto("Cargando registros…")).toBeInTheDocument();
+  });
+
+  it("la barra de carga avanza, no pasa de 95 % y desaparece al terminar", () => {
+    vi.useFakeTimers();
+    try {
+      const props = {
+        referenciaGrid,
+        datos: [],
+        definicionesColumnas: [],
+        onGridListo,
+        filasVisibles: 0,
+      };
+      const { rerender } = render(<TablaDinamica {...props} estaCargando />);
+      const barra = () => screen.getByRole("progressbar");
+      expect(barra()).toHaveAttribute("value", "0");
+
+      act(() => vi.advanceTimersByTime(10_000));
+      const aLos10s = Number(barra().getAttribute("value"));
+      expect(aLos10s).toBeGreaterThan(0);
+      expect(aLos10s).toBeLessThan(95);
+
+      act(() => vi.advanceTimersByTime(5 * 60_000));
+      expect(Number(barra().getAttribute("value"))).toBe(94);
+
+      rerender(<TablaDinamica {...props} estaCargando={false} />);
+      expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
