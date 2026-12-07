@@ -3,6 +3,7 @@ import {
   HttpException,
   Injectable,
   InternalServerErrorException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type {
@@ -21,9 +22,12 @@ const FM_NO_RECORDS_MATCH = '401';
 
 /**
  * Cada sesión de la Data API atiende en fila: una llamada corta espera a que
- * termine un reporte de la misma sesión. Por eso los reportes usan la suya.
+ * termine un reporte de la misma sesión. Por eso los reportes usan las suyas.
  */
 export type FmSessionUse = 'erp' | 'reportes';
+
+/** Sesiones abiertas de una empresa para un uso; cada token atiende una llamada a la vez. */
+type SessionPool = { dbName: string; idle: string[]; size: number };
 
 /**
  * Servicio para interactuar con la API de FileMaker.
@@ -42,9 +46,15 @@ export class FileMakerService {
   /** Bases permitidas (FM_DATABASES), por nombre en minúsculas → nombre canónico. */
   private readonly databases: Map<string, string>;
 
-  // Los tres mapas usan la llave de sessionKey: una sesión por empresa y uso
-  private tokens: Map<string, string> = new Map();
-  private authInFlight: Map<string, Promise<string>> = new Map();
+  private readonly poolSize: Record<FmSessionUse, number>;
+  private readonly maxSessions: number;
+  private readonly poolWaitMs: number;
+
+  // Llave de sessionKey: un pool de sesiones por empresa y uso.
+  private pools: Map<string, SessionPool> = new Map();
+  private totalSessions = 0;
+  /** Llamadas esperando sesión; se despiertan cuando una se libera o se descarta. */
+  private waiters: Set<() => void> = new Set();
   private authNextAttemptTime: Map<string, number> = new Map();
 
   constructor(
@@ -59,6 +69,17 @@ export class FileMakerService {
       this.configService.get<number>('FM_REQUEST_TIMEOUT_MS') ?? 120000;
     this.authCooldownMs =
       this.configService.get<number>('FM_AUTH_COOLDOWN_MS') ?? 5000;
+    // Las variables de entorno llegan como texto.
+    const num = (key: string, fallback: number) =>
+      Number(this.configService.get<string | number>(key) ?? fallback);
+    this.poolSize = {
+      erp: num('FM_POOL_ERP', 3),
+      reportes: num('FM_POOL_REPORTES', 2),
+    };
+    // ponytail: límite en memoria; sirve con una sola instancia del backend
+    // (instance_count: 1). Con más, repartirlo entre ellas o llevarlo a Redis.
+    this.maxSessions = num('FM_MAX_SESSIONS', 20);
+    this.poolWaitMs = num('FM_POOL_WAIT_MS', 60000);
 
     // ponytail: lista en una variable; se vuelve un mapa tenant → credenciales
     // cuando cada tenant tenga su propia cuenta de servicio.
@@ -119,30 +140,17 @@ export class FileMakerService {
   }
 
   /**
-   * Método para autenticarse con FileMaker y obtener un token de sesión.
-   * @param use La sesión a usar; las llamadas cortas no deben compartir la de reportes.
+   * Abre una sesión nueva de la Data API y devuelve su token. El pool decide
+   * cuándo abrir una; las llamadas normales pasan por `acquire`.
+   * @param use El uso al que pertenece la sesión (para el bloqueo tras fallar).
    * @returns Promise<string> El token de sesión de FileMaker.
    */
   async authFileMaker(
     dbName: string,
     use: FmSessionUse = 'erp',
   ): Promise<string> {
-    // Toda llamada a la Data API pasa por aquí: una base fuera de la lista
-    // nunca recibe una petición, venga del login o de un JWT ya emitido.
-    if (!this.resolveDatabase(dbName)) {
-      this.logger.warn(`Base de datos no permitida: ${dbName}`);
-      throw new ForbiddenException('Base de datos no permitida');
-    }
-
+    this.assertAllowed(dbName);
     const key = this.sessionKey(dbName, use);
-    const dbToken = this.tokens.get(key);
-    if (dbToken) {
-      this.logger.debug(
-        `Usando token existente para la base de datos ${dbName}`,
-      );
-      return dbToken;
-    }
-
     const nextAttemptTime = this.authNextAttemptTime.get(key) || 0;
     if (Date.now() < nextAttemptTime) {
       this.logger.warn(
@@ -155,60 +163,160 @@ export class FileMakerService {
       );
     }
 
-    const inFlight = this.authInFlight.get(key);
-    if (inFlight) {
-      this.logger.debug(
-        `Esperando autenticación (Promise) en curso para la base de datos ${dbName}`,
-      );
-      return inFlight;
-    }
-
-    const url = this.databaseUrl(dbName, '/sessions');
     const credentials = Buffer.from(
       `${this.username}:${this.password}`,
     ).toString('base64');
 
-    const authPromise = (async () => {
-      const response = await this.fetchWithTimeout(url, {
-        method: 'POST',
-        headers: {
-          Authorization: `Basic ${credentials}`,
-          'Content-Type': 'application/json',
+    try {
+      const response = await this.fetchWithTimeout(
+        this.databaseUrl(dbName, '/sessions'),
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${credentials}`,
+            'Content-Type': 'application/json',
+          },
         },
-      });
-
+      );
       if (!response.ok) {
         throw new InternalServerErrorException(
           `Error al autenticar con FileMaker en ${dbName}`,
         );
       }
       const data = (await response.json()) as GetTokenResponse;
-
-      this.tokens.set(key, data.response.token);
-      this.logger.log(`Token obtenido para la base de datos ${dbName}`);
+      this.logger.log(`Sesión ${use} abierta para la base de datos ${dbName}`);
       return data.response.token;
-    })();
-
-    this.authInFlight.set(key, authPromise);
-
-    return authPromise
-      .catch((err) => {
-        this.authNextAttemptTime.set(key, Date.now() + this.authCooldownMs);
-        this.logger.error(`Error al autenticar con FileMaker`, err as Error, {
-          tenant: dbName,
-        });
-        throw err;
-      })
-      .finally(() => {
-        this.authInFlight.delete(key);
+    } catch (err) {
+      this.authNextAttemptTime.set(key, Date.now() + this.authCooldownMs);
+      this.logger.error(`Error al autenticar con FileMaker`, err as Error, {
+        tenant: dbName,
       });
+      throw err;
+    }
+  }
+
+  /**
+   * Toda llamada a la Data API pasa por aquí: una base fuera de la lista
+   * nunca recibe una petición, venga del login o de un JWT ya emitido.
+   */
+  private assertAllowed(dbName: string): void {
+    if (!this.resolveDatabase(dbName)) {
+      this.logger.warn(`Base de datos no permitida: ${dbName}`);
+      throw new ForbiddenException('Base de datos no permitida');
+    }
+  }
+
+  /**
+   * Toma una sesión libre del pool de `dbName + use`. Si no hay, abre otra
+   * mientras el pool y el total lo permitan (cerrando una ociosa de otro pool
+   * si hace falta); si no, espera a que alguna se libere, hasta FM_POOL_WAIT_MS.
+   */
+  private async acquire(dbName: string, use: FmSessionUse): Promise<string> {
+    this.assertAllowed(dbName);
+    const key = this.sessionKey(dbName, use);
+    let pool = this.pools.get(key);
+    if (!pool) {
+      pool = { dbName, idle: [], size: 0 };
+      this.pools.set(key, pool);
+    }
+    const deadline = Date.now() + this.poolWaitMs;
+
+    for (;;) {
+      const token = pool.idle.pop();
+      if (token) return token;
+
+      if (
+        pool.size < this.poolSize[use] &&
+        (this.totalSessions < this.maxSessions || this.closeIdleSession())
+      ) {
+        pool.size++;
+        this.totalSessions++;
+        try {
+          return await this.authFileMaker(dbName, use);
+        } catch (error) {
+          pool.size--;
+          this.totalSessions--;
+          this.wakeWaiters();
+          throw error;
+        }
+      }
+      await this.waitForSession(deadline, dbName);
+    }
+  }
+
+  /** Devuelve la sesión al pool y despierta a quien la espere. */
+  private release(key: string, token: string): void {
+    this.pools.get(key)?.idle.push(token);
+    this.wakeWaiters();
+  }
+
+  /**
+   * Saca del pool una sesión que ya no sirve (401) o quedó en estado
+   * desconocido (timeout, red). ponytail: no se cierra en FileMaker; la
+   * cierra él solo a los 15 minutos sin uso.
+   */
+  private discard(key: string): void {
+    const pool = this.pools.get(key);
+    if (pool) pool.size--;
+    this.totalSessions--;
+    this.wakeWaiters();
+  }
+
+  /** Cierra una sesión ociosa de cualquier pool para dejar lugar a otra. */
+  private closeIdleSession(): boolean {
+    for (const pool of this.pools.values()) {
+      const token = pool.idle.pop();
+      if (!token) continue;
+      pool.size--;
+      this.totalSessions--;
+      // Sin esperar: si falla, FileMaker la cierra al expirar.
+      this.fetchWithTimeout(
+        this.databaseUrl(pool.dbName, `/sessions/${encodeURIComponent(token)}`),
+        { method: 'DELETE' },
+      ).catch(() => undefined);
+      return true;
+    }
+    return false;
+  }
+
+  private waitForSession(deadline: number, dbName: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () => {
+          this.waiters.delete(waiter);
+          this.logger.warn('Sin sesión de FileMaker disponible a tiempo', {
+            tenant: dbName,
+          });
+          reject(
+            new ServiceUnavailableException(
+              'FileMaker está ocupado, intenta de nuevo',
+            ),
+          );
+        },
+        Math.max(0, deadline - Date.now()),
+      );
+      const waiter = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      this.waiters.add(waiter);
+    });
+  }
+
+  // ponytail: despierta a todos y cada uno vuelve a intentar; con pools de
+  // pocas sesiones basta. Una cola por pool si hubiera decenas esperando.
+  private wakeWaiters(): void {
+    const waiters = [...this.waiters];
+    this.waiters.clear();
+    waiters.forEach((wake) => wake());
   }
 
   /**
    * Único punto de salida hacia la Data API para operaciones con token:
-   * reutiliza (u obtiene) el token de la BD, reautentica una sola vez si
-   * FileMaker responde 401 (token expirado o inválido) y convierte cualquier
-   * error de FileMaker en una excepción, en vez de devolverlo como datos.
+   * toma una sesión del pool, reautentica una sola vez si FileMaker responde
+   * 401 (token expirado o inválido) y convierte cualquier error de FileMaker
+   * en una excepción, en vez de devolverlo como datos. El timeout cuenta desde
+   * que la llamada tiene sesión, no mientras espera en fila.
    * @param noRecordsResult Si se indica, el código FM 401 ("no records match")
    * se devuelve como este resultado vacío en lugar de lanzar.
    * @param use La sesión de FileMaker que atiende la operación.
@@ -220,22 +328,26 @@ export class FileMakerService {
     noRecordsResult?: T,
     use: FmSessionUse = 'erp',
   ): Promise<T> {
-    const send = async (): Promise<Response> => {
-      const token = await this.authFileMaker(dbName, use);
-      return this.fetchWithTimeout(this.databaseUrl(dbName, path), {
+    const key = this.sessionKey(dbName, use);
+    const send = (token: string): Promise<Response> =>
+      this.fetchWithTimeout(this.databaseUrl(dbName, path), {
         ...init,
         headers: { ...init.headers, Authorization: `Bearer ${token}` },
       });
-    };
 
+    let token: string | undefined;
     let response: Response;
     try {
-      response = await send();
+      token = await this.acquire(dbName, use);
+      response = await send(token);
       if (response.status === 401) {
-        this.tokens.delete(this.sessionKey(dbName, use));
-        response = await send();
+        this.discard(key);
+        token = undefined;
+        token = await this.acquire(dbName, use);
+        response = await send(token);
       }
     } catch (error) {
+      if (token) this.discard(key);
       if (error instanceof HttpException) throw error;
       this.logger.error('No se pudo conectar con FileMaker', error as Error, {
         tenant: dbName,
@@ -245,6 +357,8 @@ export class FileMakerService {
         'No se pudo conectar con FileMaker',
       );
     }
+    // La respuesta ya llegó: la sesión queda libre mientras se lee el cuerpo.
+    if (token) this.release(key, token);
 
     let body: unknown;
     try {
