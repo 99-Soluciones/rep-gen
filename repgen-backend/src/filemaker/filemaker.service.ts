@@ -76,9 +76,11 @@ export class FileMakerService {
       erp: num('FM_POOL_ERP', 3),
       reportes: num('FM_POOL_REPORTES', 2),
     };
-    // ponytail: límite en memoria; sirve con una sola instancia del backend
-    // (instance_count: 1). Con más, repartirlo entre ellas o llevarlo a Redis.
-    this.maxSessions = num('FM_MAX_SESSIONS', 20);
+    // Red de seguridad, no un límite de licencia: FileMaker Server acepta hasta
+    // 1000 sesiones de la Data API. Lo que cuida al servidor es el tamaño de
+    // cada pool. ponytail: límite en memoria; sirve con una sola instancia del
+    // backend (instance_count: 1). Con más, repartirlo o llevarlo a Redis.
+    this.maxSessions = num('FM_MAX_SESSIONS', 100);
     this.poolWaitMs = num('FM_POOL_WAIT_MS', 60000);
 
     // ponytail: lista en una variable; se vuelve un mapa tenant → credenciales
