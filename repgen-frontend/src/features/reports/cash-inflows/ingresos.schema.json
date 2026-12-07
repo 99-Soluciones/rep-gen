@@ -98,125 +98,125 @@
       "dataType": "number",
       "columnClass": "Bancos"
     },
-    "Artículo SKU": {
+    "Concepto SKU": {
       "field": "articuloSku",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Marca": {
+    "Concepto Marca": {
       "field": "articuloMarca",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Nombre": {
+    "Concepto Nombre": {
       "field": "articuloNombre",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Nombre Completo": {
+    "Concepto Nombre Completo": {
       "field": "articuloNombreCompleto",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "anchoMinimo": 240
     },
-    "Artículo Presentación": {
+    "Concepto Presentación": {
       "field": "articuloPresentacion",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Cuenta Contable": {
+    "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "oculta": true
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista",
-      "defaultHeader": "Artículo Categoría 1",
+      "defaultHeader": "Concepto Categoría 1",
       "labelSlot": "articulo.categoria1"
     },
     "categoriadeProducto2": {
       "field": "categoriadeProducto2",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista",
-      "defaultHeader": "Artículo Categoría 2",
+      "defaultHeader": "Concepto Categoría 2",
       "labelSlot": "articulo.categoria2"
     },
     "categoriadeProducto3": {
       "field": "categoriadeProducto3",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista",
-      "defaultHeader": "Artículo Categoría 3",
+      "defaultHeader": "Concepto Categoría 3",
       "labelSlot": "articulo.categoria3"
     },
     "categoriadeProducto4": {
       "field": "categoriadeProducto4",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista",
-      "defaultHeader": "Artículo Categoría 4",
+      "defaultHeader": "Concepto Categoría 4",
       "labelSlot": "articulo.categoria4"
     },
-    "Artículo Clave de Producto o Servicio": {
+    "Concepto Clave de Producto o Servicio": {
       "field": "claveDeProductoOServicio",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Cantidad": {
+    "Concepto Cantidad": {
       "field": "cantidad",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Unidad de Venta": {
+    "Concepto Unidad de Venta": {
       "field": "unidadDeVenta",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Unidad de Contenido": {
+    "Concepto Unidad de Contenido": {
       "field": "unidadDeContenido",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Contenido Unitario": {
+    "Concepto Contenido Unitario": {
       "field": "contenidoUnitario",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Contenido Subtotal": {
+    "Concepto Contenido Subtotal": {
       "field": "contenidoSubTotal",
       "dataType": "number",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Precio Unitario": {
+    "Concepto Precio Unitario": {
       "field": "precioUnitario",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
-    "Artículo Tipo de Concepto": {
+    "Concepto Tipo": {
       "field": "tipoDeConcepto",
       "dataType": "text",
-      "columnClass": "Artículos",
+      "columnClass": "Conceptos",
       "filtro": "lista"
     },
-    "Artículo Método de Adquisición": {
+    "Concepto Método de Adquisición": {
       "field": "metodoDeAdquisicion",
       "dataType": "text",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
     "Costo Directo (Unitario) (MXN)": {
       "field": "costoDirectoUnitarioMxn",
       "dataType": "currency",
-      "columnClass": "Artículos"
+      "columnClass": "Conceptos"
     },
     "Importe sin Descuento (MXN)": {
       "field": "importeSinDescuentoMxn",
@@ -499,25 +499,25 @@
       "Banco Forma de Pago",
       "Banco Moneda",
       "Banco Tipo de Cambio",
-      "Artículo SKU",
-      "Artículo Marca",
-      "Artículo Nombre",
-      "Artículo Nombre Completo",
-      "Artículo Presentación",
-      "Artículo Cuenta Contable",
+      "Concepto SKU",
+      "Concepto Marca",
+      "Concepto Nombre",
+      "Concepto Nombre Completo",
+      "Concepto Presentación",
+      "Concepto Cuenta Contable",
       "categoriadeProducto1",
       "categoriadeProducto2",
       "categoriadeProducto3",
       "categoriadeProducto4",
-      "Artículo Clave de Producto o Servicio",
-      "Artículo Cantidad",
-      "Artículo Unidad de Venta",
-      "Artículo Unidad de Contenido",
-      "Artículo Contenido Unitario",
-      "Artículo Contenido Subtotal",
-      "Artículo Precio Unitario",
-      "Artículo Tipo de Concepto",
-      "Artículo Método de Adquisición",
+      "Concepto Clave de Producto o Servicio",
+      "Concepto Cantidad",
+      "Concepto Unidad de Venta",
+      "Concepto Unidad de Contenido",
+      "Concepto Contenido Unitario",
+      "Concepto Contenido Subtotal",
+      "Concepto Precio Unitario",
+      "Concepto Tipo",
+      "Concepto Método de Adquisición",
       "Costo Directo (Unitario) (MXN)",
       "Importe sin Descuento (MXN)",
       "Descuento Monto (MXN)",

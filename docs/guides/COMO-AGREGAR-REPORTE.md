@@ -284,7 +284,7 @@ Carpeta plana `repgen-frontend/src/features/reports/<nombre>/` (como `banks/`):
 
 Nombres de columnas (los cuida `shared/nombres-columnas.test.ts`, que revisa todos los `*.schema.json`):
 
-- `<Entidad> <Dato>`: "Cliente Clasificación 1", "Factura Método de Pago", "Banco Nombre". Entidades: Cliente, Cliente/Proveedor, Factura, Artículo, Banco, Pago, Bodega, Venta, Devolución, Ingreso, Egreso. Una entidad nueva se agrega a la lista del test.
+- `<Entidad> <Dato>`: "Cliente Clasificación 1", "Factura Método de Pago", "Banco Nombre". Entidades: Cliente, Cliente/Proveedor, Factura, Concepto, Banco, Pago, Bodega, Venta, Devolución, Ingreso, Egreso. Una entidad nueva se agrega a la lista del test.
 - Sin entidad solo los importes y tasas del renglón (Importe, Descuento, IVA, IEPS, ISR, Costo, Ganancia, Margen) y los datos del renglón mismo ("Tipo de Renglón", "Fecha Corte").
 - Si el `field` ya existe en otro reporte, se copia su encabezado tal cual; el mismo dato se llama igual en todos.
 - Palabras separadas y con acentos ("Tipo de Cambio", no "TipoDeCambio").
@@ -292,7 +292,7 @@ Nombres de columnas (los cuida `shared/nombres-columnas.test.ts`, que revisa tod
 
 Categorías (`columnClass`, secciones del modal Columnas; el mismo test exige una de la lista en cada columna):
 
-- La entidad del encabezado, en plural: Facturas (incluye Compra/Venta/Devolución), Clientes, Proveedores, Clientes/Proveedores, Artículos, Pagos, Bancos (incluye Ingreso ID / Egreso ID), Bodegas, Conciliación.
+- La entidad del encabezado, en plural: Facturas (incluye Compra/Venta/Devolución), Clientes, Proveedores, Clientes/Proveedores, Conceptos (artículos y servicios), Pagos, Bancos (incluye Ingreso ID / Egreso ID), Bodegas, Conciliación.
 - Importes y tasas sin entidad → Importes. Rep de Venta / Cobranza / Compra → Representantes. Calle, Colonia, Delegación, Ciudad, Estado → Dirección.
 - Reportes a fecha de corte: Corte, Saldos, No Cobrar, No Pagar.
 

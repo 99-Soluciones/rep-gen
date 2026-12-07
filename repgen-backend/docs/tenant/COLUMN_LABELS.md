@@ -271,10 +271,10 @@ return meta.defaultHeader ?? encabezadoFallback;
 | `cliente.clasificacion2` | `clasificacion2` | Cliente Clasificación 2 |
 | `cliente.clasificacion3` | `clasificacion3` | Cliente Clasificación 3 |
 | `cliente.clasificacion4` | `clasificacion4` | Cliente Clasificación 4 |
-| `articulo.categoria1` | `categoriadeProducto1` | Artículo Categoría 1 |
-| `articulo.categoria2` | `categoriadeProducto2` | Artículo Categoría 2 |
-| `articulo.categoria3` | `categoriadeProducto3` | Artículo Categoría 3 |
-| `articulo.categoria4` | `categoriadeProducto4` | Artículo Categoría 4 |
+| `articulo.categoria1` | `categoriadeProducto1` | Concepto Categoría 1 |
+| `articulo.categoria2` | `categoriadeProducto2` | Concepto Categoría 2 |
+| `articulo.categoria3` | `categoriadeProducto3` | Concepto Categoría 3 |
+| `articulo.categoria4` | `categoriadeProducto4` | Concepto Categoría 4 |
 
 Los **valores de las celdas** vienen del reporte de ventas; los **encabezados** vienen de column labels.
 

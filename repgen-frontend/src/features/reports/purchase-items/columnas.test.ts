@@ -34,6 +34,6 @@ describe("columnas de Compras por concepto", () => {
     );
     const categoria = (field: string) => conEtiquetas.find((c) => c.field === field)?.headerName;
     expect(categoria("categoriadeProducto1")).toBe("Tipo De Venta");
-    expect(categoria("categoriadeProducto2")).toBe("Artículo Categoría 2");
+    expect(categoria("categoriadeProducto2")).toBe("Concepto Categoría 2");
   });
 });
