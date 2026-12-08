@@ -161,6 +161,39 @@ interface TablaDinamicaProps<T> {
   filasVisibles: number;
 }
 
+// Progreso simulado: el endpoint es una sola petición sin avance real, así que
+// la barra sigue 95·(1 − e^(−t/12 s)) y nunca llega a 100 mientras carga
+// (~55 % a los 10 s, ~90 % a los 35 s). Se monta solo durante la carga, así que
+// cada carga empieza en 0 sin reiniciar nada.
+// ponytail: curva fija; si se quiere avance real, exponer foundCount por SSE.
+const progresoSimulado = (ms: number) =>
+  Math.floor(95 * (1 - Math.exp(-ms / 12_000)));
+
+const ProgresoCarga = () => {
+  const [porcentaje, setPorcentaje] = useState(0);
+  useEffect(() => {
+    const inicio = Date.now();
+    const id = setInterval(
+      () => setPorcentaje(progresoSimulado(Date.now() - inicio)),
+      200,
+    );
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <>
+      <progress
+        max={100}
+        value={porcentaje}
+        aria-label="Progreso de carga"
+        className="w-64 h-2 mb-2 overflow-hidden rounded-full bg-gray-200 [&::-webkit-progress-bar]:bg-gray-200 [&::-webkit-progress-value]:bg-blue-600 [&::-webkit-progress-value]:transition-all [&::-moz-progress-bar]:bg-blue-600 motion-reduce:[&::-webkit-progress-value]:transition-none"
+      />
+      <span className="text-sm font-semibold text-gray-700 tabular-nums">
+        Cargando registros… {porcentaje} %
+      </span>
+    </>
+  );
+};
+
 export interface AccionSinRegistros {
   etiqueta: string;
   onClick: () => void;
@@ -358,30 +391,7 @@ const TablaDinamica = <T,>({
                 role="status"
                 className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center"
               >
-                <svg
-                  className="animate-spin motion-reduce:animate-none h-10 w-10 text-blue-600 mb-2"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                  ></circle>
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  ></path>
-                </svg>
-                <span className="text-sm font-semibold text-gray-700">
-                  Cargando registros…
-                </span>
+                <ProgresoCarga />
               </div>
             )}
             {error && !estaCargando && (
