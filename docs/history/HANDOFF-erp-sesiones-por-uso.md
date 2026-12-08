@@ -49,7 +49,7 @@ Una sesión de la Data API atiende en fila. Medido en el servidor real con `scri
 ### Antes de desplegar
 
 - [ ] Fijar `FM_REQUEST_TIMEOUT_MS` en DigitalOcean. El default del código es 120 s desde 2026-11 (antes 15 s, que cortaba un reporte de 50 s); conviene dejarlo explícito. Ver `repgen-backend/.env.example`.
-- [ ] Confirmar que el servidor y la licencia acepten hasta 24 sesiones de la Data API (antes, hasta 12).
+- [x] ~~Confirmar que el servidor y la licencia acepten hasta 24 sesiones de la Data API (antes, hasta 12).~~ No hace falta: FileMaker Server acepta hasta 1000 sesiones de la Data API desde 19.6 y las ociosas casi no cuestan ([foro de Claris](https://community.claris.com/en/s/question/0D5Vy00000ujyo2KAA/influence-on-performance-with-large-number-of-data-api-calls)). Lo que limita es el CPU con sesiones activas; ver los pools en `repgen-backend/.env.example`.
 
 ### Después de actualizar a FileMaker Server 26 (semana del 2026-11-02)
 

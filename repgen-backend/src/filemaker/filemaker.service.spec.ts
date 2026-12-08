@@ -5,6 +5,7 @@ import { LoggerService } from '../common/logger';
 import {
   ForbiddenException,
   InternalServerErrorException,
+  ServiceUnavailableException,
 } from '@nestjs/common';
 
 /** Todas las bases que usan los tests; con espacios para probar el recorte. */
@@ -42,6 +43,18 @@ describe('FileMakerService', () => {
     service = module.get<FileMakerService>(FileMakerService);
     jest.clearAllMocks();
   });
+
+  /** Servicio con algunas variables de entorno distintas a las del beforeEach. */
+  const withConfig = (overrides: Record<string, unknown>) =>
+    new FileMakerService(
+      {
+        get: (key: string) =>
+          key in overrides
+            ? overrides[key]
+            : ((mockConfig.get as jest.Mock)(key) as unknown),
+      } as unknown as ConfigService,
+      mockLogger,
+    );
 
   it('authFileMaker should return token when fetch ok', async () => {
     global.fetch = jest.fn().mockResolvedValueOnce({
@@ -360,19 +373,178 @@ describe('FileMakerService', () => {
       ]);
     });
 
-    it('concurrent calls of the same use share one login', async () => {
+    it('with a pool of one, concurrent calls share one session', async () => {
+      const pooled = withConfig({ FM_POOL_REPORTES: '1' });
       const fetchMock = jest.fn((url: string) =>
         Promise.resolve(isLogin(url) ? tokenResponse('tOne') : findResponse),
       );
       global.fetch = fetchMock as unknown as typeof fetch;
 
       await Promise.all([
-        service.findRecords('dbU', 'l', [{ f: 'v' }], 1, 10, 'reportes'),
-        service.findRecords('dbU', 'l', [{ f: 'w' }], 1, 10, 'reportes'),
+        pooled.findRecords('dbU', 'l', [{ f: 'v' }], 1, 10, 'reportes'),
+        pooled.findRecords('dbU', 'l', [{ f: 'w' }], 1, 10, 'reportes'),
       ]);
 
       const logins = fetchMock.mock.calls.filter(([url]) => isLogin(url));
       expect(logins).toHaveLength(1);
+    });
+  });
+
+  describe('session pool', () => {
+    /** Sesiones numeradas t1, t2…; cada find responde con lo que devuelva `find`. */
+    const routedFetch = (
+      find: (url: string, init: RequestInit) => Promise<unknown> = () =>
+        Promise.resolve(findResponse),
+    ) => {
+      let n = 0;
+      return jest.fn((url: string, init: RequestInit) =>
+        url.endsWith('/sessions')
+          ? Promise.resolve(tokenResponse(`t${++n}`))
+          : find(url, init),
+      );
+    };
+    const tokenResponse = (token: string) => ({
+      ok: true,
+      json: () => ({ response: { token } }),
+    });
+    const findResponse = {
+      ok: true,
+      status: 200,
+      json: () => ({ response: { data: [] } }),
+    };
+    /** Find que tarda `ms` y, como fetch, se cancela con la señal de abort. */
+    const slowFind = (ms: number) => (_url: string, init: RequestInit) =>
+      new Promise((resolve, reject) => {
+        const timer = setTimeout(() => resolve(findResponse), ms);
+        init.signal?.addEventListener('abort', () => {
+          clearTimeout(timer);
+          reject(new Error('aborted'));
+        });
+      });
+    const isLogin = (url: string) => url.endsWith('/sessions');
+    const bearer = (init: RequestInit) =>
+      (init.headers as Record<string, string>).Authorization;
+    const finds = (fetchMock: jest.Mock) =>
+      (fetchMock.mock.calls as [string, RequestInit][]).filter(
+        ([url, init]) => !isLogin(url) && init.method !== 'DELETE',
+      );
+    const report = (svc: FileMakerService, db = 'dbS') =>
+      svc.findRecords(db, 'l', [{ f: 'v' }], 1, 10, 'reportes');
+
+    it('opens up to the pool size and reuses sessions after that', async () => {
+      const fetchMock = routedFetch();
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      await Promise.all([report(service), report(service), report(service)]);
+
+      const logins = fetchMock.mock.calls.filter(([url]) => isLogin(url));
+      expect(logins).toHaveLength(2);
+      const tokens = new Set(finds(fetchMock).map(([, init]) => bearer(init)));
+      expect(tokens).toEqual(new Set(['Bearer t1', 'Bearer t2']));
+    });
+
+    it('a 401 replaces only the session that failed', async () => {
+      let expired: string | undefined;
+      const fetchMock = routedFetch((_url, init) => {
+        if (!expired && bearer(init) === 'Bearer t1') {
+          expired = bearer(init);
+          return Promise.resolve({ ok: false, status: 401, json: () => ({}) });
+        }
+        return Promise.resolve(findResponse);
+      });
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      // Abre t1 y t2; t1 expira en su primer uso.
+      await Promise.all([report(service), report(service)]);
+      await report(service);
+      await report(service);
+
+      const logins = fetchMock.mock.calls.filter(([url]) => isLogin(url));
+      // t1 se descartó y se reemplazó por t3; t2 siguió en uso.
+      expect(logins).toHaveLength(3);
+      const used = finds(fetchMock).map(([, init]) => bearer(init));
+      expect(used).toContain('Bearer t2');
+      expect(used.filter((t) => t === 'Bearer t1')).toHaveLength(1);
+    });
+
+    it('erp calls do not wait for a running report', async () => {
+      const fetchMock = routedFetch((url) =>
+        url.includes('/layouts/lento/')
+          ? slowFind(200)(url, {})
+          : Promise.resolve(findResponse),
+      );
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      const reporte = service.findRecords(
+        'dbS',
+        'lento',
+        [{ f: 'v' }],
+        1,
+        10,
+        'reportes',
+      );
+      const start = Date.now();
+      await service.findRecords('dbS', 'rapido', [{ f: 'v' }]);
+      expect(Date.now() - start).toBeLessThan(100);
+      await reporte;
+    });
+
+    it('the timeout counts from when the call has a session', async () => {
+      // Cada find tarda 60 ms y el límite es 100 ms; el segundo espera 60 ms
+      // en fila, así que con el reloj desde el envío habría pasado de 100.
+      const pooled = withConfig({
+        FM_POOL_REPORTES: '1',
+        FM_REQUEST_TIMEOUT_MS: 100,
+      });
+      global.fetch = routedFetch(slowFind(60)) as unknown as typeof fetch;
+
+      await expect(
+        Promise.all([report(pooled), report(pooled)]),
+      ).resolves.toHaveLength(2);
+    });
+
+    it('answers 503 when no session frees up in time', async () => {
+      const pooled = withConfig({
+        FM_POOL_REPORTES: '1',
+        FM_POOL_WAIT_MS: '20',
+      });
+      global.fetch = routedFetch(slowFind(100)) as unknown as typeof fetch;
+
+      const first = report(pooled);
+      await expect(report(pooled)).rejects.toBeInstanceOf(
+        ServiceUnavailableException,
+      );
+      await first;
+    });
+
+    it('closes an idle session of another tenant when at the global cap', async () => {
+      const pooled = withConfig({ FM_MAX_SESSIONS: '1' });
+      const fetchMock = routedFetch();
+      global.fetch = fetchMock as unknown as typeof fetch;
+
+      await report(pooled, 'dbA');
+      await report(pooled, 'dbB');
+
+      const closed = (fetchMock.mock.calls as [string, RequestInit][]).filter(
+        ([, init]) => init.method === 'DELETE',
+      );
+      expect(closed.map(([url]) => url)).toEqual([
+        'https://fm.example.com/fmi/data/vLatest/databases/dbA/sessions/t1',
+      ]);
+    });
+
+    it('waits when the global cap is reached and no session is idle', async () => {
+      const pooled = withConfig({
+        FM_MAX_SESSIONS: '1',
+        FM_POOL_WAIT_MS: '20',
+      });
+      global.fetch = routedFetch(slowFind(100)) as unknown as typeof fetch;
+
+      const busy = report(pooled, 'dbA');
+      await expect(report(pooled, 'dbB')).rejects.toBeInstanceOf(
+        ServiceUnavailableException,
+      );
+      await busy;
     });
   });
 
