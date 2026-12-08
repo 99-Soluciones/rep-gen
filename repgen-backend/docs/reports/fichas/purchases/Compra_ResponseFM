@@ -35,7 +35,7 @@
           "poFactura_|BODEGA_|_x_bodegaReceptorID::bodega_nombre": "SANS General",
           "saldo_fecha_pagoLimite": "10/09/2026",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre": "BBVA Egresos",
-          "_idu_moneda|v0_18_1": "MXN",
+          "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "09/10/2026",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
@@ -70,7 +70,7 @@
           "poFactura_|BODEGA_|_x_bodegaReceptorID::bodega_nombre": "",
           "saldo_fecha_pagoLimite": "10/15/2026",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre": "BBVA Egresos",
-          "_idu_moneda|v0_18_1": "MXN",
+          "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/13/2026",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
@@ -105,7 +105,7 @@
           "poFactura_|BODEGA_|_x_bodegaReceptorID::bodega_nombre": "SANS General",
           "saldo_fecha_pagoLimite": "10/16/2026",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre": "BBVA Egresos",
-          "_idu_moneda|v0_18_1": "MXN",
+          "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "",
           "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"

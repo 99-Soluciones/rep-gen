@@ -71,7 +71,7 @@
         "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": {
           "type": "string"
         },
-        "saldo.FechaLimitePago": {
+        "saldo_FechaLimitePago": {
           "type": "string"
         },
         "saldo_fecha_liquidacion_bancoITM_noCobrar": {

@@ -30,7 +30,7 @@ export const FAC = {
   ventaId: '__id_venta',
   saldo: 'saldo_Pendiente_GranTotal',
   estatusSaldo: 'saldo_isPendiente_Cobrado_NoCobrar_Cancelado',
-  fechaLimite: 'saldo.FechaLimitePago',
+  fechaLimite: 'saldo_FechaLimitePago',
   fechaNoCobrar: 'saldo_fecha_liquidacion_bancoITM_noCobrar',
   /** IVA / IEPS de la factura "No cobrar"; vacío en las demás. */
   noCobrarIva: 'monto_contraIVA',

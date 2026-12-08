@@ -113,7 +113,7 @@
             "string"
           ]
         },
-        "saldo.FechaLimitePago": {
+        "saldo_FechaLimitePago": {
           "type": [
             "number",
             "string"
@@ -319,7 +319,7 @@
         "__id_venta",
         "saldo_Pendiente_GranTotal",
         "saldo_isPendiente_Cobrado_NoCobrar_Cancelado",
-        "saldo.FechaLimitePago",
+        "saldo_FechaLimitePago",
         "saldo_fecha_liquidacion_bancoITM_noCobrar",
         "saldo_fecha_liquidacion_ingresoITM_v0_22_1r",
         "credit_dias",
@@ -579,7 +579,7 @@
                   "string"
                 ]
               },
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": {
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": {
                 "type": [
                   "number",
                   "string"
@@ -705,7 +705,7 @@
                   "string"
                 ]
               },
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": {
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": {
                 "type": [
                   "number",
                   "string"
@@ -734,7 +734,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM",
               "venta_|poFactura_|_x_ventaID::_id_po",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo",
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo",
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS",
@@ -754,7 +754,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1",
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1",
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal",
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna"
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa"
             ],
             "additionalProperties": true
           }

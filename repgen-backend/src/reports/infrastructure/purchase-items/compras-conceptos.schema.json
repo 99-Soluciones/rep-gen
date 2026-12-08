@@ -215,7 +215,7 @@
             "string"
           ]
         },
-        "poItm_|poFACTURA_|_x_facturaIDU::_idu_moneda|v0_18_1": {
+        "poItm_|poFACTURA_|_x_facturaIDU::_idu_moneda_v0_18_1": {
           "type": [
             "number",
             "string"
@@ -300,7 +300,7 @@
         "poItm_|BODEGA_|_x_facturaIDU::bodega_nombre",
         "poItm_|poFACTURA_|_x_facturaIDU::entrega_is_Entregado_Pendiente",
         "poItm_|poFACTURA_|_x_facturaIDU::saldo_fecha_pagoLimite",
-        "poItm_|poFACTURA_|_x_facturaIDU::_idu_moneda|v0_18_1",
+        "poItm_|poFACTURA_|_x_facturaIDU::_idu_moneda_v0_18_1",
         "poItm_|poFACTURA_|_x_facturaIDU::tc_tipoCambioValor_v0_18_1",
         "qty_Ordered",
         "recibir_fecha",

@@ -134,8 +134,8 @@ Columnas de B2 que **no** se replican:
 - "Periodo Inicio / Final": es el rango pedido.
 
 Campos del layout que no van a la respuesta: `_id_banco` (solo filtra),
-`I:_concil_id_*`/`E:_concil_id_*` sobrantes, `I:special.Texto`,
-`E:special.Razon`, `I:cfdiNotaCredOrCargo_SerieFolio_v0_20_2r`,
+`I:_concil_id_*`/`E:_concil_id_*` sobrantes, `I:special_Texto`,
+`E:special_Razon`, `I:cfdiNotaCredOrCargo_SerieFolio_v0_20_2r`,
 `E:cfdi_serieFolio_v0_18_1` (vacíos en toda la muestra; se revisan con el
 segundo juego), `II:__idu_ingreso_itm`, `II:_id_relacionado_Egreso`,
 `EI:_id_relacionado_Ingreso`, `EI:_idu_relacionado_PoFactura`,

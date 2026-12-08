@@ -115,7 +115,7 @@
                   "string"
                 ]
               },
-              "contBanco.ITM|contEGRESO_|_x_bancoItmID::special.Razon": {
+              "contBanco.ITM|contEGRESO_|_x_bancoItmID::special_Razon": {
                 "type": [
                   "number",
                   "string"
@@ -145,7 +145,7 @@
                   "string"
                 ]
               },
-              "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_ingresoIDtransfer|v0.18.1": {
+              "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_ingresoIDtransfer_v0_18_1": {
                 "type": [
                   "number",
                   "string"
@@ -189,12 +189,12 @@
               }
             },
             "required": [
-              "contBanco.ITM|contEGRESO_|_x_bancoItmID::special.Razon",
+              "contBanco.ITM|contEGRESO_|_x_bancoItmID::special_Razon",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::isT_Abierto_Cerrado",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::cfdi_serieFolio_v0_18_1",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::__id_egreso",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::monto_MXN_GranTotal",
-              "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_ingresoIDtransfer|v0.18.1",
+              "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_ingresoIDtransfer_v0_18_1",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_cliente",
               "contBanco.ITM|contEGRESO_|_x_bancoItmID::_concil_id_prov",
               "contBanco.ITM|PROV.egreso|_x_bancoItmID::fiscal_RFC",
@@ -278,7 +278,7 @@
                   "string"
                 ]
               },
-              "contBanco.ITM|contINGRESO_|_x_bancoItmID::special.Texto": {
+              "contBanco.ITM|contINGRESO_|_x_bancoItmID::special_Texto": {
                 "type": [
                   "number",
                   "string"
@@ -290,7 +290,7 @@
                   "string"
                 ]
               },
-              "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_egresoIDtransfer|v0.18.1": {
+              "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_egresoIDtransfer_v0_18_1": {
                 "type": [
                   "number",
                   "string"
@@ -342,9 +342,9 @@
             "required": [
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::cfdiNotaCredOrCargo_SerieFolio_v0_20_2r",
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::isT_Abierto_Cerrado",
-              "contBanco.ITM|contINGRESO_|_x_bancoItmID::special.Texto",
+              "contBanco.ITM|contINGRESO_|_x_bancoItmID::special_Texto",
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_cliente",
-              "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_egresoIDtransfer|v0.18.1",
+              "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_egresoIDtransfer_v0_18_1",
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::_concil_id_prov",
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::__id_ingreso",
               "contBanco.ITM|contINGRESO_|_x_bancoItmID::monto_MXN_GranTotal",

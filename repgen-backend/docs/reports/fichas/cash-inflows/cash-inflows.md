@@ -198,7 +198,7 @@ se conoce, es el campo que ya usan Ventas o CxC.
 | 58    | Ganancia Bruta (MXN)             | `gananciaBrutaMxn`            | number | P      | F C   | calculado: importe con descuento − costo subtotal   | sobre los montos prorrateados |
 | 59    | Costo Tasa                       | `costoTasa`                   | number | P      | F C   | calculado: costo subtotal ÷ importe con descuento   | |
 | 60    | Margen Tasa                      | `margenTasa`                  | number | P      | F C   | calculado: 1 − `costoTasa`                          | |
-| 61    | Artículo Nombre (repetido)       | `articuloPresentacion`        | text   | P      | C     | `venta_\|inv_Presentation_\|_x_ventaID::nombreInterna` (portal `Conceptos`) | nombre de la presentación ("Botella .355 ml"); se renombra |
+| 61    | Artículo Nombre (repetido)       | `articuloPresentacion`        | text   | P      | C     | `venta_\|inv_Presentation_\|_x_ventaID::pres_nombre_externa` (portal `Conceptos`) | nombre de la presentación ("Botella .355 ml"); se renombra |
 | 62–65 | Cliente Colonia / Delegacion / Ciudad / Estado | `clienteColonia`, `clienteDelegacion`, `clienteCiudad`, `clienteEstado` | text | P S | F C | como Ventas | ocultas por defecto |
 | 66    | Cliente ID                       | `clienteId`                   | number | P S    | F C   | `…::___id_cliente`                                  | |
 | 67    | Cliente Rep de Venta             | `clienteRepDeVenta`           | text   | P S    | F C   | como CxC                                            | el vigente del cliente |
@@ -433,7 +433,7 @@ en un pago aplicado.
 
 **Decidido (12/11/2026, borrador aprobado):** lo que salió al armar el
 borrador queda como lo usa el borrador. Los puntos 3 y 4 ya no aplican: el
-layout se amplió con `venta_|inv_Presentation_|_x_ventaID::nombreInterna` y
+layout se amplió con `venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa` y
 `area_fechaVenta`, y las dos columnas van en la respuesta.
 
 1. `facturaEstatus`: `Liquidado` · `Vigente` · `No Cobrar` · `Cancelada`, desde

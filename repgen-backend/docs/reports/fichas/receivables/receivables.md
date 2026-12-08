@@ -122,10 +122,10 @@ en abonos y por `CLIENTE.egreso` / `prefCliente.egreso` en cargos.
 | 15    | Factura Fecha                       | `facturaFecha`             | date     | F      | `cfdi_FacturaFechaTimbrar`                                                                               |                                                                                          |
 | 16    | Factura Metodo Pago                 | `facturaMetodoPago`        | text     | F      | `_idu_cdfi_metoPago`                                                                                     | PPD / PUE                                                                                |
 | 17    | Factura Días de Crédito             | `facturaDiasCredito`       | number   | F      | `credit_dias`                                                                                            | días de la venta (no los vigentes del cliente)                                           |
-| 18    | Factura Fecha de Vencimiento        | `facturaFechaVencimiento`  | date     | F      | `saldo.FechaLimitePago`                                                                                  |                                                                                          |
+| 18    | Factura Fecha de Vencimiento        | `facturaFechaVencimiento`  | date     | F      | `saldo_FechaLimitePago`                                                                                  |                                                                                          |
 | 19    | Factura Fecha de Liquidación        | —                          |          |        | `saldo_fecha_liquidacion_*`                                                                              | **excluido**: solo se usa en la búsqueda; vacía en toda la muestra                       |
 | 19b   | Factura Días Vencida (nuevo)        | `facturaDiasVencida`       | number   | F      | calculado: corte − vencimiento                                                                           | días naturales si está vencida; `0` si está por vencer                                   |
-| 20    | Factura Status                      | `facturaEstatus`           | text     | F      | calculado: `saldo.FechaLimitePago` vs. corte                                                             | `Vencida` · `Por vencer` · `No cobrar`                                                                 |
+| 20    | Factura Status                      | `facturaEstatus`           | text     | F      | calculado: `saldo_FechaLimitePago` vs. corte                                                             | `Vencida` · `Por vencer` · `No cobrar`                                                                 |
 | 21    | Factura Rep Venta                   | `facturaRepDeVenta`        | text     | F      | `USER_\|_x_repVent::_idu_user_name`                                                                      | el de la factura                                                                         |
 | 22    | Factura Rep Cobranza                | `facturaRepDeCobranza`     | text     | F      | `USER.repCobranza_::_idu_user_name`                                                                      |                                                                                          |
 | 23    | Factura Saldo Pendiente             | `facturaSaldoPendiente`    | number   | F      | calculado: saldo de hoy + pagos de `PagosVenta` > corte                                                   | = vencido + por vencer                                                                   |
@@ -192,7 +192,7 @@ une sus condiciones con Y, y las peticiones entre sí con O.
 | 4        | `area__is_…_Cancelada` = `Cancelada` y `cfdi_CANCEL_timestamp_v0_23_1r` `> corte 23:59:59` | canceladas **después** del corte (su saldo de hoy es 0) |
 | omitir   | `area__is_…_Cancelada` = `Cancelada` y `cfdi_CANCEL_timestamp_v0_23_1r` `≤ corte 23:59:59` | canceladas en o antes del corte             |
 
-- Se filtra por **fecha de timbrado**, no por `saldo.FechaLimitePago`: una
+- Se filtra por **fecha de timbrado**, no por `saldo_FechaLimitePago`: una
   factura emitida antes del corte se debe aunque todavía no venza. La fecha
   límite solo decide vencida / por vencer (paso 3). Una factura timbrada
   después del corte no existía ese día.
@@ -287,7 +287,7 @@ versión anterior (vencimiento 01/11/2026, corte 01/11/2026 → "Por Vencer").
 
 **Facturas**
 
-- `facturaFechaVencimiento` = `saldo.FechaLimitePago`. Si viene vacío
+- `facturaFechaVencimiento` = `saldo_FechaLimitePago`. Si viene vacío
   (**decidido**): `facturaFecha` + `facturaDiasCredito` días.
 - `facturaEstatus` = `No cobrar` si al corte ya estaba marcada así (ver abajo);
   si no, `Vencida` / `Por vencer`, con la misma regla del tipo.
@@ -460,7 +460,7 @@ registros cubran pagos antes y después del corte.
 - [ ] factura con saldo cero (no debe salir)
 - [ ] factura cancelada antes del corte (no debe salir)
 - [ ] venta sin UUID con saldo (no debe salir)
-- [ ] factura sin `saldo.FechaLimitePago` (vencimiento calculado)
+- [ ] factura sin `saldo_FechaLimitePago` (vencimiento calculado)
 - [ ] abono con saldo por complementar (uno normal y uno menor a $1, ambos salen)
 - [ ] abono depositado después del corte (no sale)
 - [ ] abono en dólares con una aplicación (saldo convertido a MXN)
