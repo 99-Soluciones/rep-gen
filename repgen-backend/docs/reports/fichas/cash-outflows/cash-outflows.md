@@ -120,8 +120,8 @@ los mismos montos. Proveedor por `contEGRESO_::_concil_id_prov` en los 10
 "sin aplicar". El portal tiene nombre de objeto (`contEgreso.ITM`).
 
 **Pagos: falta corregir.** Montos bien: en las 27 facturas el pago del portal
-y la suma de `sub.MXN.GranTotal` de los conceptos dan el gran total, y los
-folios de banco coinciden con el CSV. El layout ya trae los `sub.MXN.*`
+y la suma de `sub_MXN_GranTotal` de los conceptos dan el gran total, y los
+folios de banco coinciden con el CSV. El layout ya trae los `sub_MXN_*`
 (no hace falta multiplicar `unit_*` × cantidad).
 
 | #   | Qué                                                                                              | Por qué                                                                                                                                                                                                                           |

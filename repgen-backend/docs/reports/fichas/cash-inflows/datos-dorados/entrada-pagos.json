@@ -29,7 +29,7 @@
           "__id_venta": 2238,
           "saldo_Pendiente_GranTotal": 8609.6,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Pendiente",
-          "saldo.FechaLimitePago": "11/25/2025",
+          "saldo_FechaLimitePago": "11/25/2025",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "",
           "credit_dias": 0,
@@ -140,7 +140,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-LWC--001",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-LWC--001",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.25642315,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 990.770778,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 3548.2758624,
@@ -160,7 +160,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 4116.00000038,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Lata .355 L",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Lata .355 L",
               "modId": "0"
             },
             {
@@ -186,7 +186,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "1",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "1",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 4.630797855,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 171.339520635,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1428.96551742,
@@ -206,7 +206,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1657.60000021,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -232,7 +232,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "S-H-LGR--2.1",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "S-H-LGR--2.1",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 2.480910045,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 119.08368216,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1737.9310344,
@@ -252,7 +252,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 2015.9999999,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -278,7 +278,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "S-H-STT--2",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "S-H-STT--2",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 2.90843761,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 209.40750792,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 2780.68965552,
@@ -298,7 +298,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 3225.6000004,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -324,7 +324,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "S-H-IPA--8",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "S-H-IPA--8",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 7.718620515,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 1566.879964545,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 7840.00000098,
@@ -344,7 +344,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 9094.40000114,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -388,7 +388,7 @@
           "__id_venta": 2892,
           "saldo_Pendiente_GranTotal": 0,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Cobrado",
-          "saldo.FechaLimitePago": "05/27/2026",
+          "saldo_FechaLimitePago": "05/27/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "10/09/2026",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "10/16/2026",
           "credit_dias": 30,
@@ -473,7 +473,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.362641845,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 1572.92382996,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 5068.96551672,
@@ -493,7 +493,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 5879.9999994,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -537,7 +537,7 @@
           "__id_venta": 3217,
           "saldo_Pendiente_GranTotal": 5.03,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "NoCobrar",
-          "saldo.FechaLimitePago": "08/19/2026",
+          "saldo_FechaLimitePago": "08/19/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "10/16/2026",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "",
           "credit_dias": 30,
@@ -609,7 +609,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-GLD-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-GLD-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 7.49989543,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 1259.98243224,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 5322.41379264,
@@ -629,7 +629,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 6173.99999946,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -655,7 +655,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-004",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-004",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.360892905,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 4013.2285944,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 14482.7586192,
@@ -675,7 +675,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 16799.99999827,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -719,7 +719,7 @@
           "__id_venta": 3472,
           "saldo_Pendiente_GranTotal": 0,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Cobrado",
-          "saldo.FechaLimitePago": "10/08/2026",
+          "saldo_FechaLimitePago": "10/08/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "10/02/2026",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "10/08/2026",
           "credit_dias": 15,
@@ -791,7 +791,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-005",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-005",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.406079645,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 225.74591148,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 827.58619878,
@@ -811,7 +811,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 959.99999059,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -855,7 +855,7 @@
           "__id_venta": 3476,
           "saldo_Pendiente_GranTotal": 0,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Cobrado",
-          "saldo.FechaLimitePago": "09/23/2026",
+          "saldo_FechaLimitePago": "09/23/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "10/05/2026",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "10/08/2026",
           "credit_dias": 0,
@@ -927,7 +927,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-005",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-005",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.406079645,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 338.61886722,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1241.379324,
@@ -947,7 +947,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1440.00001584,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "1"
             },
             {
@@ -973,7 +973,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-STT-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-STT-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.51708545,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 204.4100508,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 910.344816,
@@ -993,7 +993,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1055.99998656,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1019,7 +1019,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-GLD-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-GLD-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 7.49989543,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 89.99874516,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 434.4827586,
@@ -1039,7 +1039,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 503.99999998,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -1083,7 +1083,7 @@
           "__id_venta": 3560,
           "saldo_Pendiente_GranTotal": 0.23,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Pendiente",
-          "saldo.FechaLimitePago": "10/14/2026",
+          "saldo_FechaLimitePago": "10/14/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "",
           "credit_dias": 0,
@@ -1168,7 +1168,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-005",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-005",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.406079645,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 225.74591148,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 827.58620688,
@@ -1188,7 +1188,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 959.99999998,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1214,7 +1214,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-ULTRA-001",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-ULTRA-001",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 10.74172064,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 386.70194304,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1179.31034484,
@@ -1234,7 +1234,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1368.00000001,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1260,7 +1260,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-GLD-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-GLD-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 7.49989543,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 269.99623548,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1303.56,
@@ -1280,7 +1280,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1512.1296,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1306,7 +1306,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-MALA-004",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-MALA-004",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.18072011,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 196.33728264,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 0.08275862,
@@ -1326,7 +1326,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 0.096,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1352,7 +1352,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-MALA-004",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-MALA-004",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.18072011,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 294.50592396,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1375.8620688,
@@ -1372,7 +1372,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1595.99999981,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1398,7 +1398,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-STT-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-STT-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.51708545,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 306.6150762,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 1582.75862064,
@@ -1418,7 +1418,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 1835.99999994,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -1462,7 +1462,7 @@
           "__id_venta": 3590,
           "saldo_Pendiente_GranTotal": 0,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Cobrado",
-          "saldo.FechaLimitePago": "10/16/2026",
+          "saldo_FechaLimitePago": "10/16/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "10/14/2026",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "10/14/2026",
           "credit_dias": 0,
@@ -1534,7 +1534,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-GLD-4",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-GLD-4",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.027067235,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 16.05413447,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 0.01,
@@ -1554,7 +1554,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 0.01,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1580,7 +1580,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-MALA-004",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-MALA-004",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.18072011,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 16.36144022,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 0.01,
@@ -1600,7 +1600,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 0.01,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1626,7 +1626,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-005",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-005",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.406079645,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 18.81215929,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 0.01,
@@ -1646,7 +1646,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 0.01,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]
@@ -1690,7 +1690,7 @@
           "__id_venta": 3699,
           "saldo_Pendiente_GranTotal": 66037.46,
           "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "Pendiente",
-          "saldo.FechaLimitePago": "11/04/2026",
+          "saldo_FechaLimitePago": "11/04/2026",
           "saldo_fecha_liquidacion_bancoITM_noCobrar": "",
           "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "",
           "credit_dias": 0,
@@ -1775,7 +1775,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-IPA-006",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-IPA-006",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 9.268641395,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 5505.57298863,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 25363.8,
@@ -1795,7 +1795,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 29422.008,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "1"
             },
             {
@@ -1821,7 +1821,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-GLD-4",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-GLD-4",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.027067235,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 2841.58180119,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 15498.12,
@@ -1841,7 +1841,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 17977.8192,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1867,7 +1867,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-MALA-004",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-MALA-004",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.18072011,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 2895.97491894,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 15193.68,
@@ -1887,7 +1887,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 17624.6688,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             },
             {
@@ -1913,7 +1913,7 @@
               "venta_|venta.ITM_|_x_ventaID::_idu_poITM": "",
               "venta_|poFactura_|_x_ventaID::_id_po": "",
               "venta_|poFactura_|_x_ventaID::comprobanteDisplay_Fecha_v0_18_1": "",
-              "venta_|LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r": "P-STT-003",
+              "venta_|LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r": "P-STT-003",
               "venta_|venta.ITM_|_x_ventaID::unit_margin_costo": 8.51708545,
               "venta_|venta.ITM_|_x_ventaID::sub_margin_costo": 2095.2030207,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_conDiscount_sinIEPS": 11079.84,
@@ -1933,7 +1933,7 @@
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorIVAret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_tax_favorISRret_v0_18_1": 0,
               "venta_|venta.ITM_|_x_ventaID::sub_mont_GranTotal": 12852.6144,
-              "venta_|inv_Presentation_|_x_ventaID::nombreInterna": "Botella .355 ml",
+              "venta_|inv_Presentation_|_x_ventaID::pres_nombre_externa": "Botella .355 ml",
               "modId": "0"
             }
           ]

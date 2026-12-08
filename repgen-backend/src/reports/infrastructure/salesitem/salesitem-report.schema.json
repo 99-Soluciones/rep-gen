@@ -473,7 +473,7 @@
                         "number"
                     ]
                 },
-                "venta.itm|LOT_|_x_lotProdIDU::lotTenent_displaySerieMasNumber_v0_20_1r": {
+                "venta.itm|LOT_|_x_lotProdIDU::serie_display_serie_y_folio_v0_20_1r": {
                     "type": [
                         "string",
                         "number"

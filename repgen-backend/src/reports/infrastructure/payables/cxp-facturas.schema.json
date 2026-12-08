@@ -104,7 +104,7 @@
         "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre": {
           "type": "string"
         },
-        "_idu_moneda|v0_18_1": {
+        "_idu_moneda_v0_18_1": {
           "type": "string"
         },
         "tc_tipoCambioValor_v0_18_1": {

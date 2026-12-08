@@ -21,7 +21,7 @@ export const FAC = {
   folio: 'cfdi_folio',
   fechaFactura: 'cfdi_fecha',
   observaciones: 'factura_observaciones_v0_18_1',
-  moneda: '_idu_moneda|v0_18_1',
+  moneda: '_idu_moneda_v0_18_1',
   tipoCambio: 'tc_tipoCambioValor_v0_18_1',
   granTotal: 'monto_MXN_GranTotal',
   /** Lo pagado hoy; el saldo es gran total − pagado (el campo de saldo no es confiable en Pagos). */

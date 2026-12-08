@@ -35,7 +35,7 @@
                     "poFactura_|BODEGA_|_x_bodegaReceptorID::bodega_nombre": "",
                     "saldo_fecha_pagoLimite": "",
                     "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre": "",
-                    "_idu_moneda|v0_18_1": "",
+                    "_idu_moneda_v0_18_1": "",
                     "tc_tipoCambioValor_v0_18_1": 0,
                     "cfdi_fecha": "",
                     "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "",

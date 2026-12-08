@@ -29,7 +29,7 @@
                     "__id_venta": 0,
                     "saldo_Pendiente_GranTotal": 0,
                     "saldo_isPendiente_Cobrado_NoCobrar_Cancelado": "",
-                    "saldo.FechaLimitePago": "",
+                    "saldo_FechaLimitePago": "",
                     "saldo_fecha_liquidacion_bancoITM_noCobrar": "",
                     "saldo_fecha_liquidacion_ingresoITM_v0_22_1r": "",
                     "credit_dias": 0,

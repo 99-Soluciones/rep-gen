@@ -112,7 +112,7 @@ export const salesitemFieldMapJson = {
       prefClasificacion2: `${relations.inv.ITM._pref}::classify2_name_v0_20_0`,
       prefClasificacion3: `${relations.inv.ITM._pref}::classify3_name_v0_20_0`,
       prefClasificacion4: `${relations.inv.ITM._pref}::classify4_name_v0_20_0`,
-      serieMasNumber: `${relations.LOT._}::lotTenent_displaySerieMasNumber_v0_20_1r`,
+      serieMasNumber: `${relations.LOT._}::serie_display_serie_y_folio_v0_20_1r`,
       satUnitVentaNombre: `${relations.sat.UNITventa}::unitNombre`,
       nombreSATps: `${relations.sat.PS}::itm_Nombre`,
     },

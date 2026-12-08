@@ -82,7 +82,7 @@ export const CONCEPTOS = {
   marca: `${INV}itm_Marca`,
   nombre: `${INV}itm_Name`,
   nombreCompleto: `${INV}itm_Name_Display`,
-  presentacion: `${V}inv_Presentation_|_x_ventaID::nombreInterna`,
+  presentacion: `${V}inv_Presentation_|_x_ventaID::pres_nombre_externa`,
   cuentaContable: `${INV}cuentaContable_ingresoOrInventario_v0_27_1`,
   clasificacion: (n: number) =>
     `${V}invITM_classify${n}|_x_ventaID::name_v0_20_0`,
@@ -108,7 +108,7 @@ export const CONCEPTOS = {
   ordenCompraId: `${PO}_id_po`,
   ordenCompraSerieFolio: `${PO}comprobanteDisplay_serieFolio_v0_18_1`,
   ordenCompraFecha: `${PO}comprobanteDisplay_Fecha_v0_18_1`,
-  lote: `${V}LOT_|_x_ventaID::lotTenent_displaySerieMasNumber_v0_20_1r`,
+  lote: `${V}LOT_|_x_ventaID::serie_display_serie_y_folio_v0_20_1r`,
 } as const;
 
 const B = 'contBanco.ITM|';

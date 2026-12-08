@@ -19,7 +19,7 @@ export const COMPRA = {
   area: `${F}area_is_Cotizacion_noAprobado_Pagos_Cerrado`,
   saldoMxn: `${F}saldo_MXN_pendiente_GranTotal_saldoGeneral`,
   fechaLimiteDePago: `${F}saldo_fecha_pagoLimite`,
-  moneda: `${F}_idu_moneda|v0_18_1`,
+  moneda: `${F}_idu_moneda_v0_18_1`,
   tipoCambio: `${F}tc_tipoCambioValor_v0_18_1`,
 } as const;
 
