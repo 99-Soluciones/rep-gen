@@ -151,10 +151,15 @@ function renglones(record: RawRecord): Fila[] {
   const fd = record.fieldData as Campos;
   const portales = record.portalData as Campos | null;
   const banco = getPortalRows(portales, BANCO.portal)[0] ?? {};
+  // No bancarizado (_id_banco = 0): el abono es nota de crédito, el cargo nota de cargo.
+  const noBancarizado = id(fd[MOV.idBanco]) === null;
+  const nombreNota = numero(fd[MOV.abono])
+    ? 'Nota de crédito'
+    : 'Nota de cargo';
   const movimiento = {
     bancoFolioTransaccion: id(fd[MOV.id]) ?? 0,
     bancoFecha: fecha(fd[MOV.fecha]),
-    bancoNombre: texto(banco[BANCO.nombre]),
+    bancoNombre: noBancarizado ? nombreNota : texto(banco[BANCO.nombre]),
     bancoNumeroCuenta: texto(banco[BANCO.cuenta]),
     bancoCuentaContable: texto(fd[MOV.cuentaContable]),
     bancoMoneda: texto(banco[BANCO.moneda]),
@@ -170,12 +175,26 @@ function renglones(record: RawRecord): Fila[] {
   };
   const compIngreso = getPortalRows(portales, COMP_INGRESO.portal);
   const compEgreso = getPortalRows(portales, COMP_EGRESO.portal);
+  /** En no bancarizados el concepto lleva serie-folio y UUID de la nota. */
+  const conNota = (c: Campos, f: Lado) =>
+    noBancarizado
+      ? {
+          ...movimiento,
+          bancoConcepto: [
+            movimiento.bancoConcepto,
+            texto(c[f.notaSerieFolio]),
+            texto(c[f.notaUuid]),
+          ]
+            .filter(Boolean)
+            .join(' '),
+        }
+      : movimiento;
   const filas = [
     ...getPortalRows(portales, INGRESO.portal).flatMap((c) =>
-      renglonesConciliacion(movimiento, c, true, compIngreso),
+      renglonesConciliacion(conNota(c, INGRESO), c, true, compIngreso),
     ),
     ...getPortalRows(portales, EGRESO.portal).flatMap((c) =>
-      renglonesConciliacion(movimiento, c, false, compEgreso),
+      renglonesConciliacion(conNota(c, EGRESO), c, false, compEgreso),
     ),
   ];
   return filas.length

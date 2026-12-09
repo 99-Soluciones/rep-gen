@@ -90,18 +90,27 @@ export function cleanData(rawData: RawRecord[]): ReportBankRecord[] {
     const proveedorPorIngresos = getPortalRows(portals, 'proveedorIngreso');
     const proveedorPorEgresos = getPortalRows(portals, 'proveedorEgreso');
 
-    if (datosBanco.length > 0) {
-      cleanedRecord.nombre_banco =
-        banco?.nombre && mappedRecord.idBanco !== 0
-          ? getString(banco?.nombre)
-          : 'Nota de credito' + getString(ingreso?.notaCreditoSerieFolio);
+    if (mappedRecord.idBanco === 0) {
+      // No bancarizado: el portal Banco viene vacío. El abono es nota de
+      // crédito (portal contIngreso); el cargo, nota de cargo (contEgreso).
+      const esAbono = cleanedRecord.abono !== 0;
+      const nota = esAbono ? ingreso : egreso;
+      cleanedRecord.nombre_banco = esAbono
+        ? 'Nota de crédito'
+        : 'Nota de cargo';
+      cleanedRecord.moneda = 'MXN';
+      cleanedRecord.concepto = [
+        cleanedRecord.concepto,
+        getString(nota?.notaCreditoSerieFolio),
+        getString(nota?.notaUuid),
+      ]
+        .filter(Boolean)
+        .join(' ');
+    } else if (datosBanco.length > 0) {
+      cleanedRecord.nombre_banco = getString(banco?.nombre);
       cleanedRecord.numero_cuenta = getString(banco?.cuentaNumero);
       cleanedRecord.cuentaContable = getString(banco?.cuentaContable);
-
-      cleanedRecord.moneda =
-        banco?.moneda && mappedRecord.idBanco !== 0
-          ? getString(banco?.moneda)
-          : 'MXN';
+      cleanedRecord.moneda = getString(banco?.moneda) || 'MXN';
     }
 
     if (ingresos.length > 0) {

@@ -89,13 +89,13 @@ Prefijos: `B:` = `contBanco.ITM|contBANCO_|_x_bancoID::` (portal `Banco`),
 | --- | ------------------------------------------------------ | ---------------------------------- | ----------------------------------- | ------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | 1   | Transaccion \| ID                                      | `bancoFolioTransaccion`            | Banco Transacción ID                | number | `__id_bancoITM`                                                                               |                                                         |
 | 2   | Transaccion \| Fecha                                   | `bancoFecha`                       | Banco Fecha                         | date   | `_fecha`                                                                                      |                                                         |
-| 3   | Banco \| Nombre y Numero                               | `bancoNombre`                      | Banco Nombre                        | text   | `B:datos_nombre`                                                                              | FM las junta: "BBVA Ingresos - 0120047430"              |
+| 3   | Banco \| Nombre y Numero                               | `bancoNombre`                      | Banco Nombre                        | text   | `B:datos_nombre`                                                                              | FM las junta: "BBVA Ingresos - 0120047430". No bancarizado (`_id_banco = 0`): "Nota de crédito" si es abono, "Nota de cargo" si es cargo |
 | 4   | (ídem)                                                 | `bancoNumeroCuenta`                | Banco Número de Cuenta              | text   | `B:datos_cuentaNumero`                                                                        |                                                         |
 | 5   | Banco \| Cuenta Contable                               | `bancoCuentaContable`              | Banco Cuenta Contable               | text   | fieldData `contBanco.ITM\|satCUENTA_\|_satCuentaIDU::cuenta_codigoAg_v0_21_2_1`               | `B:cuentaContable_Temp_v0_20_2r` viene vacío: no se usa |
 | 6   | Banco \| Moneda                                        | `bancoMoneda`                      | Banco Moneda                        | text   | `B:_idu_moneda`                                                                               |                                                         |
 | 7   | Banco \| TC a MXN                                      | `bancoTipoDeCambio`                | Banco Tipo de Cambio                | number | `tc_tipoCambioValor_v0_26_1`                                                                  |                                                         |
 | 8   | —                                                      | `bancoFormaPago`                   | Banco Forma de Pago                 | text   | `_idu_formaPago_v0_22_1`                                                                      | no está en B2; sí en Bancos                             |
-| 9   | Transaccion \| Concepto Bancaria                       | `bancoConcepto`                    | Banco Concepto                      | text   | `mConceptoDeBancoTexto_v0_20_0`                                                               | `\r` → espacio                                          |
+| 9   | Transaccion \| Concepto Bancaria                       | `bancoConcepto`                    | Banco Concepto                      | text   | `mConceptoDeBancoTexto_v0_20_0`                                                               | `\r` → espacio. No bancarizado: se le agrega serie-folio y UUID de la nota del renglón (`I:cfdiNotaCredOrCargo_SerieFolio_v0_20_2r` + `I:cfdiNotaCred_UUID_v0_18_1` / `E:cfdi_serieFolio_v0_18_1` + `E:cfdiNotaCargo_UUID_v0_22_1r`), separados por espacio y sin los vacíos |
 | 10  | Transaccion \| Monto Abono                             | `bancoAbono`                       | Banco Abono                         | number | `monto_ORIG_abono_v0_22_1`                                                                    | moneda del banco; vacío → `null`                        |
 | 11  | Transaccion \| Monto Cargo                             | `bancoCargo`                       | Banco Cargo                         | number | `monto_ORIG_cargo_v0_22_1`                                                                    | ídem                                                    |
 | 12  | Transaccion \| Saldo Corriente                         | `bancoSaldoResultante`             | Banco Saldo Resultante              | number | `monto_ORIG_bancoRunningSaldo`                                                                |                                                         |
@@ -133,11 +133,9 @@ Columnas de B2 que **no** se replican:
 - "Conciliacion \| Cuenta Contable": en B2 trae nombres corridos o nada (130 de 135 vacíos).
 - "Periodo Inicio / Final": es el rango pedido.
 
-Campos del layout que no van a la respuesta: `_id_banco` (solo filtra),
-`I:_concil_id_*`/`E:_concil_id_*` sobrantes, `I:special_Texto`,
-`E:special_Razon`, `I:cfdiNotaCredOrCargo_SerieFolio_v0_20_2r`,
-`E:cfdi_serieFolio_v0_18_1` (vacíos en toda la muestra; se revisan con el
-segundo juego), `II:__idu_ingreso_itm`, `II:_id_relacionado_Egreso`,
+Campos del layout que no van a la respuesta: `_id_banco` (filtra y marca los
+no bancarizados), `I:_concil_id_*`/`E:_concil_id_*` sobrantes, `I:special_Texto`,
+`E:special_Razon`, `II:__idu_ingreso_itm`, `II:_id_relacionado_Egreso`,
 `EI:_id_relacionado_Ingreso`, `EI:_idu_relacionado_PoFactura`,
 `*:app_tc_complemento_v0_28_1`, y los campos sueltos de serie/folio/fecha del
 REP y de la factura que solo sirven para armar `pagoFolio` y `facturaSerieFolio`.
@@ -280,6 +278,9 @@ En `repgen-backend/src/reports/infrastructure/bank-complements/__golden__/`:
 - [x] "Factura PUE" en ingreso (7383, 7403, 7407, 7530) y en egreso (7369)
 - [x] Sin identificar: abono (7488) y cargo (7526)
 - [x] Concepto con `\r` (7562, 7563) y concepto vacío (7369, 7377, 7522)
-- [ ] Transferencia entre bancos (ingreso y egreso), nota de crédito no bancarizada
-      (`_id_banco = 0`), movimiento en USD, egreso con REP de proveedor, egreso a
+- [ ] Transferencia entre bancos (ingreso y egreso), nota de crédito / de cargo no
+      bancarizada (`_id_banco = 0`; la regla ya está en el mapper y en
+      `bank-complements.mapper.spec.ts`, casos reales 28214 y 28208 de
+      septiembre 2026; los UUID de nota son opcionales en el schema hasta
+      recapturar), movimiento en USD, egreso con REP de proveedor, egreso a
       cliente: **no hay en octubre BBVA** → segundo juego `__golden__/reciente/`.

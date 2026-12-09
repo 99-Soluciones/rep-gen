@@ -181,6 +181,12 @@
                   "string"
                 ]
               },
+              "contBanco.ITM|contEGRESO_|_x_bancoItmID::cfdiNotaCargo_UUID_v0_22_1r": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
               "modId": {
                 "type": [
                   "number",
@@ -327,6 +333,12 @@
                 ]
               },
               "contBanco.ITM|CLIENTE.ingreso|_x_bancoItmID::fiscal_RazonSocial": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "contBanco.ITM|contINGRESO_|_x_bancoItmID::cfdiNotaCred_UUID_v0_18_1": {
                 "type": [
                   "number",
                   "string"

@@ -9,6 +9,8 @@ const P = 'contBanco.ITM|';
 /** Campos del movimiento de banco (fieldData). */
 export const MOV = {
   id: '__id_bancoITM',
+  /** 0 = movimiento no bancarizado (nota de crédito o de cargo). */
+  idBanco: '_id_banco',
   fecha: '_fecha',
   formaPago: '_idu_formaPago_v0_22_1',
   concepto: 'mConceptoDeBancoTexto_v0_20_0',
@@ -41,6 +43,8 @@ export const INGRESO = {
   clienteId: `${I}_concil_id_cliente`,
   proveedorId: `${I}_concil_id_prov`,
   transferenciaId: `${I}_concil_id_egresoIDtransfer_v0_18_1`,
+  notaSerieFolio: `${I}cfdiNotaCredOrCargo_SerieFolio_v0_20_2r`,
+  notaUuid: `${I}cfdiNotaCred_UUID_v0_18_1`,
   nombre: `${CI}destLocal_dirNombreComercial`,
   razonSocial: `${CI}fiscal_RazonSocial`,
   rfc: `${CI}fiscal_RFC`,
@@ -57,6 +61,8 @@ export const EGRESO = {
   clienteId: `${E}_concil_id_cliente`,
   proveedorId: `${E}_concil_id_prov`,
   transferenciaId: `${E}_concil_id_ingresoIDtransfer_v0_18_1`,
+  notaSerieFolio: `${E}cfdi_serieFolio_v0_18_1`,
+  notaUuid: `${E}cfdiNotaCargo_UUID_v0_22_1r`,
   nombre: `${PE}local_NombreComercial`,
   razonSocial: `${PE}fiscal_RazonSocial`,
   rfc: `${PE}fiscal_RFC`,
