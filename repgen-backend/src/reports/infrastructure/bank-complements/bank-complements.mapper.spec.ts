@@ -121,6 +121,53 @@ describe('bank-complements cleanData', () => {
     expect(cleanData([r])[0].bancoConcepto).toBe('PAGO FACTURA 3235 REF');
   });
 
+  /** Deja el registro como no bancarizado: _id_banco = 0 y portal Banco vacío. */
+  const noBancarizado = (r: RawRecord, valores: Fila): RawRecord => {
+    Object.assign(r.fieldData, { [MOV.idBanco]: 0, ...valores });
+    (r.portalData as Record<string, Fila[]>).Banco = [];
+    return r;
+  };
+
+  it('abono no bancarizado: "Nota de crédito" y serie-folio + UUID de cada ingreso', () => {
+    const r = noBancarizado(registro(7388), {
+      [MOV.concepto]: '',
+      [MOV.abono]: 0.04,
+      [MOV.cargo]: '',
+    });
+    Object.assign(portal(r, 'contIngreso')[0], {
+      [INGRESO.notaSerieFolio]: 'CRE-6172',
+      [INGRESO.notaUuid]: 'fdbe6cba-a2c4-4c1e-90c4-ff86f3c21e4c',
+    });
+    const filas = cleanData([r]);
+    expect(filas.map((f) => f.bancoNombre)).toEqual(
+      filas.map(() => 'Nota de crédito'),
+    );
+    const primerIngreso = portal(r, 'contIngreso')[0][INGRESO.id];
+    expect(
+      filas.find((f) => f.ingresoId === primerIngreso)?.bancoConcepto,
+    ).toBe('CRE-6172 fdbe6cba-a2c4-4c1e-90c4-ff86f3c21e4c');
+    // El otro ingreso del movimiento no trae nota: su concepto no hereda la del primero.
+    expect(
+      filas.find((f) => f.ingresoId !== primerIngreso)?.bancoConcepto,
+    ).toBe('');
+  });
+
+  it('cargo no bancarizado: "Nota de cargo"; conserva el concepto y omite el UUID vacío', () => {
+    const r = noBancarizado(registro(7360), {
+      [MOV.concepto]: 'AJUSTE',
+      [MOV.abono]: '',
+      [MOV.cargo]: 97.37,
+    });
+    Object.assign(portal(r, 'contEgreso')[0], {
+      [EGRESO.notaSerieFolio]: 'NCRED-3',
+      [EGRESO.notaUuid]: '',
+    });
+    expect(cleanData([r])[0]).toMatchObject({
+      bancoNombre: 'Nota de cargo',
+      bancoConcepto: 'AJUSTE NCRED-3',
+    });
+  });
+
   it('movimiento sin conciliar: un renglón "Sin identificar" con todo en null', () => {
     const [fila, ...resto] = cleanData([registro(7526)]);
     expect(resto).toEqual([]);

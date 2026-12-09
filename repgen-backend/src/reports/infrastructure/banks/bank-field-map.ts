@@ -22,11 +22,13 @@ export const bankFieldMapJson = {
     },
     ingreso: {
       notaCreditoSerieFolio: `${relations.contIngreso._}::cfdiNotaCredOrCargo_SerieFolio_v0_20_2r`,
+      notaUuid: `${relations.contIngreso._}::cfdiNotaCred_UUID_v0_18_1`,
       estado: `${relations.contIngreso._}::isT_Abierto_Cerrado`,
       estadoAlt: `${relations.contIngreso._}::isT.Abierto|Cerrado`,
     },
     egreso: {
       notaCreditoSerieFolio: `${relations.contEgreso._}::cfdi_serieFolio_v0_18_1`,
+      notaUuid: `${relations.contEgreso._}::cfdiNotaCargo_UUID_v0_22_1r`,
       estado: `${relations.contEgreso._}::isT_Abierto_Cerrado`,
       estadoAlt: `${relations.contEgreso._}::isT.Abierto|Cerrado`,
     },
