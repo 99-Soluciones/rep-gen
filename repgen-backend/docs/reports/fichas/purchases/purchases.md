@@ -77,8 +77,9 @@ de la factura) cuando es el mismo dato.
 | 6  | `proveedorRfc` | Proveedor RFC | text | `P:fiscal_RFC` | |
 | 7  | `proveedorCuentaContable` | Proveedor Cuenta Contable | text | `P:cuentaContable_Temp_v0_20_2r` | `\r` → espacio |
 | 8  | `facturaUuid` | Factura UUID | text | `cfdi_UUID` | `""` sin CFDI |
-| 9  | `facturaSerieFolio` | Factura Serie y Folio | text | `cfdi_serie_v0_15_1` + "-" + `cfdi_folio` | sin CFDI → `null` |
-| 10 | `facturaFecha` | Factura Fecha | date | `cfdi_fecha` | sin CFDI → `null` |
+| 9  | `facturaSerieFolio` | Factura Serie y Folio | text | `comprobanteDisplay_serieFolio_v0_18_1` | sin/falta comprobante → ese texto |
+| 10 | `facturaFecha` | Factura Fecha | date | `comprobanteDisplay_Fecha_v0_18_1` | sin/falta comprobante → `null` |
+| 10b | `facturaTipoComprobante` | Factura Tipo de Comprobante | text | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
 | 11 | `facturaObservaciones` | Factura Observaciones | text | `factura_observaciones_v0_18_1` | `\r` → espacio |
 | 12 | `facturaEstatus` | Factura Estatus | text | `area_is_Cotizacion_noAprobado_Pagos_Cerrado` + `saldo_fecha_pagoLimite` | igual que Conceptos (Liquidado / Vencida / Vigente) |
 | 13 | `facturaSaldoActual` | Factura Saldo Actual | currency | `saldo_MXN_pendiente_GranTotal_saldoGeneral` | |
@@ -182,3 +183,19 @@ Totales del borrador: Resultado (Σ `facturaGranTotalMxn`) = 271,933.51,
 igual al "una vez por compra" de los datos dorados de Conceptos; importe
 con descuento 243,236.16; IVA 31,285.73; IVA retenido 282.54; ISR retenido
 2,305.85; saldo 172,398.04.
+
+## Comprobante de la compra (decidido 09/12/2026)
+
+Serie-folio y fecha ya no salen del CFDI sino del comprobante enlazado (XML o
+PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
+`comprobanteCompra` (`infrastructure/shared/compras.ts`), en este orden:
+
+| Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
+|---|---|---|---|
+| `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| resto | PDF | ídem | ídem |
+
+Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
+queda sustituido por esta regla.

@@ -42,13 +42,20 @@ describe('purchase-items cleanData — reglas de la ficha', () => {
     expect(fila(r).facturaEstatus).toBe('Vigente');
   });
 
-  it('compra sin CFDI: folio y fecha de factura en null, UUID vacío', () => {
-    const f = fila(registro(1587));
-    expect([f.facturaSerieFolio, f.facturaFecha, f.facturaUuid]).toEqual([
-      null,
-      null,
-      '',
-    ]);
+  it('falta comprobante: el texto va en serie-folio, sin fecha', () => {
+    const f = fila(
+      registro(1587, {
+        [COMPRA.sinComprobante]: '',
+        [COMPRA.faltaComprobante]: 1,
+        [COMPRA.comprobanteSerieFolio]: '',
+        [COMPRA.comprobanteFecha]: '',
+      }),
+    );
+    expect([
+      f.facturaSerieFolio,
+      f.facturaFecha,
+      f.facturaTipoComprobante,
+    ]).toEqual(['Falta comprobante', null, 'Falta comprobante']);
   });
 
   it('compra en USD: el gran total original es MXN entre el tipo de cambio', () => {

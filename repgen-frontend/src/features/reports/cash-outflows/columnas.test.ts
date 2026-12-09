@@ -13,7 +13,7 @@ describe("columnas de Flujo de efectivo - Egresos", () => {
       "proveedor",
       "compraId",
       "facturaSerieFolio",
-      "pagoGranTotalMxn",
+      "facturaTipoComprobante",
     ]);
   });
 

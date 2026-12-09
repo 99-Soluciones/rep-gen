@@ -115,8 +115,9 @@ En Ban., el proveedor sale por la relación del egreso en cargos
 | 7     | Proveedor Cuenta Contable                 | `proveedorCuentaContable`      | text   | F C A   | `P:` / `PE:` / `PI:` `cuentaContable_Temp_v0_20_2r` | `
 ` → espacio. **Revisar**: en `sans` trae nombres de empresa, no cuentas |
 | 8     | Proveedor Acuerdos                        | `proveedorAcuerdos`            | text   | F C A   | `P:` / `PE:` / `PI:` `local_informacionAcuerdos_v0_21_1` (**falta en Bancos**) | `\r` → espacio                                                                                 |
-| 9     | Factura Serie y Folio                     | `facturaSerieFolio`            | text   | F       | `cfdi_serie_v0_15_1` + "-" + `cfdi_folio`                           | sin CFDI → `null` (el ERP pone `[OC#n] Falta CFDI`; la OC va en `compraId`). `Sin Serie-4579` es una factura con CFDI cuya serie es "Sin Serie": sale igual que en el ERP |
-| 10    | Factura Fecha                             | `facturaFecha`                 | date   | F       | `cfdi_fecha`                                                        | sin CFDI → `null`                                                                              |
+| 9     | Factura Serie y Folio                     | `facturaSerieFolio`            | text   | F       | `comprobanteDisplay_serieFolio_v0_18_1`                           | sin/falta comprobante → ese texto (el ERP pone `[OC#n] Falta CFDI`; la OC va en `compraId`). `Sin Serie-4579` es una factura con CFDI cuya serie es "Sin Serie": sale igual que en el ERP |
+| 10    | Factura Fecha                             | `facturaFecha`                 | date   | F       | `comprobanteDisplay_Fecha_v0_18_1`                                                        | sin/falta comprobante → `null`                                                                              |
+| 10b | Factura Tipo de Comprobante                             | `facturaTipoComprobante`                 | text   | F       | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
 | 11    | Factura UUID                              | `facturaUuid`                  | text   | F       | `cfdi_UUID`                                                         | `""` sin CFDI                                                                                  |
 | 12    | Factura Observaciones                     | `facturaObservaciones`         | text   | F       | `factura_observaciones_v0_18_1`                                     | `\r` → espacio                                                                                 |
 | 13    | Factura Moneda                            | `facturaMoneda`                | text   | F       | `_idu_moneda\|v0_18_1`                                              |                                                                                                |
@@ -523,3 +524,19 @@ con un script aparte a partir de los `esperado.json` aprobados. Casos:
 - Proveedor solo con "No pagar", también de centavos.
 - Compra sin proveedor (OC 1): fila "SIN PROVEEDOR".
 - Cargos no identificados juntos al final.
+
+## Comprobante de la compra (decidido 09/12/2026)
+
+Serie-folio y fecha ya no salen del CFDI sino del comprobante enlazado (XML o
+PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
+`comprobanteCompra` (`infrastructure/shared/compras.ts`), en este orden:
+
+| Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
+|---|---|---|---|
+| `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| resto | PDF | ídem | ídem |
+
+Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
+queda sustituido por esta regla.

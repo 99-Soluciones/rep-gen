@@ -6,7 +6,7 @@ import type {
 } from '../../domain/payables';
 import { getPortalRows } from '../../../common/utils';
 import { fecha, id, numero, redondear, unaLinea } from '../shared/fm-parsers';
-import { granTotalOriginal, serieFolioCompra } from '../shared/compras';
+import { comprobanteCompra, granTotalOriginal } from '../shared/compras';
 import facturasSchema from './cxp-facturas.schema.json';
 import bancosSchema from './cxp-bancos.schema.json';
 import {
@@ -64,6 +64,7 @@ const VACIO: Fila = {
   proveedorAcuerdos: null,
   facturaSerieFolio: null,
   facturaFecha: null,
+  facturaTipoComprobante: null,
   facturaUuid: null,
   facturaObservaciones: null,
   facturaMoneda: null,
@@ -134,7 +135,6 @@ function mapFactura(record: RawRecord, corte: string): ConOrden | null {
   // Sin plazo, se debe desde la aprobación.
   const limite = fecha(f[FAC.fechaLimite]) ?? aprobada;
   const vencida = limite < corte;
-  const conCfdi = !!unaLinea(f[FAC.uuid]);
 
   const fila: Fila = {
     ...VACIO,
@@ -149,12 +149,7 @@ function mapFactura(record: RawRecord, corte: string): ConOrden | null {
     proveedorRfc: unaLinea(f[FAC.rfc]),
     proveedorCuentaContable: unaLinea(f[FAC.cuentaContable]),
     proveedorAcuerdos: unaLinea(f[FAC.acuerdos]),
-    facturaSerieFolio: serieFolioCompra(
-      f[FAC.uuid],
-      unaLinea(f[FAC.serie]),
-      unaLinea(f[FAC.folio]),
-    ),
-    facturaFecha: conCfdi ? fecha(f[FAC.fechaFactura]) : null,
+    ...comprobanteCompra(f, FAC),
     facturaUuid: unaLinea(f[FAC.uuid]),
     facturaObservaciones: unaLinea(f[FAC.observaciones]),
     facturaMoneda: unaLinea(f[FAC.moneda]),

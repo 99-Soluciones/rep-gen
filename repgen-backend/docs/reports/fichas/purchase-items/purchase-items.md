@@ -92,8 +92,9 @@ Sin prefijo = campo de `poITM`.
 | 6  | — | `proveedorRfc` | Proveedor RFC | text | `P:fiscal_RFC` | no está en el CSV |
 | 7  | Proveedor Cuenta Contable | `proveedorCuentaContable` | Proveedor Cuenta Contable | text | `P:cuentaContable_Temp_v0_20_2r` | `\r` → espacio |
 | 8  | Factura UUID | `facturaUuid` | Factura UUID | text | `F:cfdi_UUID` | `""` si falta CFDI |
-| 9  | Factura Folio | `facturaSerieFolio` | Factura Serie y Folio | text | `F:cfdi_serie_v0_15_1` + "-" + `F:cfdi_folio` | sin CFDI → `null` |
-| 10 | Factura Fecha | `facturaFecha` | Factura Fecha | date | `F:cfdi_fecha` | sin CFDI → `null` |
+| 9  | Factura Folio | `facturaSerieFolio` | Factura Serie y Folio | text | `F:comprobanteDisplay_serieFolio_v0_18_1` | sin/falta comprobante → ese texto |
+| 10 | Factura Fecha | `facturaFecha` | Factura Fecha | date | `F:comprobanteDisplay_Fecha_v0_18_1` | sin/falta comprobante → `null` |
+| 10b | Factura Tipo de Comprobante | `facturaTipoComprobante` | Tipo de comprobante | text | `F:cfdi_serie_v0_15_1` / `F:cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
 | 11 | Factura Gran Total (MXN) | `facturaGranTotalMxn` | Factura Gran Total (MXN) | currency | `F:monto_MXN_GranTotal` | se repite por concepto |
 | 12 | Factura Observaciones | `facturaObservaciones` | Factura Observaciones | text | `F:factura_observaciones_v0_18_1` | `\r` → espacio |
 | 13 | Factura Status Actual | `facturaEstatus` | Factura Estatus | text | `F:area_is_Cotizacion_noAprobado_Pagos_Cerrado` + `F:saldo_fecha_pagoLimite` | ver decisión 4 |
@@ -258,3 +259,19 @@ Totales del borrador: Resultado (Σ `articuloGranTotalMxn`) = 233,137.14;
 Stock 183,099.54, Gasto 50,037.60; Σ `facturaGranTotalMxn` una vez por
 compra = 271,933.51 (la diferencia, 38,796.37, es la OC 1749); saldo una
 vez por compra = 172,398.04.
+
+## Comprobante de la compra (decidido 09/12/2026)
+
+Serie-folio y fecha ya no salen del CFDI sino del comprobante enlazado (XML o
+PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
+`comprobanteCompra` (`infrastructure/shared/compras.ts`), en este orden:
+
+| Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
+|---|---|---|---|
+| `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| resto | PDF | ídem | ídem |
+
+Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
+queda sustituido por esta regla.

@@ -116,7 +116,7 @@ describe("ReporteCompras", () => {
     expect(encabezadoMock).toHaveBeenCalledWith(
       expect.objectContaining({ titulo: "Reporte de Compras" }),
     );
-    expect(ultimaTabla().definicionesColumnas).toHaveLength(28);
+    expect(ultimaTabla().definicionesColumnas).toHaveLength(29);
     // Cada fila es una compra: nada se cuenta "una vez por compra".
     expect(ultimaTabla().totales.unaVezPor).toBeUndefined();
 

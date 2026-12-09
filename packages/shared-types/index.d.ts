@@ -299,9 +299,11 @@ export interface ReportPayablesRecord {
   proveedorRfc: string | null;
   proveedorCuentaContable: string | null;
   proveedorAcuerdos: string | null;
-  /** Sin CFDI: null (la OC va en compraId). */
+  /** Con 'Sin comprobante' / 'Falta comprobante' trae ese texto (la OC va en compraId). */
   facturaSerieFolio: string | null;
   facturaFecha: string | null;
+  /** 'XML' | 'PDF' | 'Sin comprobante' | 'Falta comprobante'; null en renglones sin factura. */
+  facturaTipoComprobante: string | null;
   facturaUuid: string | null;
   facturaObservaciones: string | null;
   facturaMoneda: string | null;
@@ -519,6 +521,8 @@ export interface ReportCashOutflowRecord {
   facturaUuid: string | null;
   facturaSerieFolio: string | null;
   facturaFecha: string | null;
+  /** 'XML' | 'PDF' | 'Sin comprobante' | 'Falta comprobante'; null en renglones sin factura. */
+  facturaTipoComprobante: string | null;
   /** Completo, sin prorratear. */
   facturaGranTotalMxn: number | null;
   facturaObservaciones: string | null;
@@ -640,6 +644,8 @@ export interface ReportPurchaseItemRecord {
   facturaUuid: string;
   facturaSerieFolio: string | null;
   facturaFecha: string | null;
+  /** 'XML' | 'PDF' | 'Sin comprobante' | 'Falta comprobante'; null en renglones sin factura. */
+  facturaTipoComprobante: string | null;
   facturaGranTotalMxn: number | null;
   facturaObservaciones: string;
   facturaEstatus: EstatusCompra;
@@ -691,6 +697,8 @@ export interface ReportPurchaseRecord {
   facturaUuid: string;
   facturaSerieFolio: string | null;
   facturaFecha: string | null;
+  /** 'XML' | 'PDF' | 'Sin comprobante' | 'Falta comprobante'; null en renglones sin factura. */
+  facturaTipoComprobante: string | null;
   facturaObservaciones: string;
   facturaEstatus: EstatusCompra;
   facturaSaldoActual: number | null;

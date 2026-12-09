@@ -11,9 +11,13 @@ export const COMPRA = {
   repDeCompra:
     'poFactura_|USER.repComp_|_x_repCompID::userData_nombre_Completo',
   uuid: 'cfdi_UUID',
-  fechaCfdi: 'cfdi_fecha',
+  /** Serie y folio del CFDI: solo dicen si el comprobante es XML. */
   folio: 'cfdi_folio',
   serie: 'cfdi_serie_v0_15_1',
+  sinComprobante: 'comprobante_isBsinComprobanteNoVaTener_v0_18_1',
+  faltaComprobante: 'comprobante_isBfaltaComprobante_v0_18_1',
+  comprobanteSerieFolio: 'comprobanteDisplay_serieFolio_v0_18_1',
+  comprobanteFecha: 'comprobanteDisplay_Fecha_v0_18_1',
   observaciones: 'factura_observaciones_v0_18_1',
   area: 'area_is_Cotizacion_noAprobado_Pagos_Cerrado',
   saldoMxn: 'saldo_MXN_pendiente_GranTotal_saldoGeneral',

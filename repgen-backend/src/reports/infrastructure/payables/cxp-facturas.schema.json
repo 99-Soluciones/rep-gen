@@ -29,6 +29,10 @@
         "cfdi_UUID": {
           "type": "string"
         },
+        "comprobante_isBsinComprobanteNoVaTener_v0_18_1": { "type": ["number", "string"] },
+        "comprobante_isBfaltaComprobante_v0_18_1": { "type": ["number", "string"] },
+        "comprobanteDisplay_serieFolio_v0_18_1": { "type": ["number", "string"] },
+        "comprobanteDisplay_Fecha_v0_18_1": { "type": ["number", "string"] },
         "cfdi_folio": {
           "type": [
             "number",

@@ -120,7 +120,7 @@ describe("ReporteComprasConceptos", () => {
     expect(encabezadoMock).toHaveBeenCalledWith(
       expect.objectContaining({ titulo: "Reporte de Compras" }),
     );
-    expect(ultimaTabla().definicionesColumnas).toHaveLength(44);
+    expect(ultimaTabla().definicionesColumnas).toHaveLength(45);
     expect(ultimaTabla().totales.unaVezPor?.campos).toEqual([
       "facturaGranTotalMxn",
       "facturaSaldoActual",
