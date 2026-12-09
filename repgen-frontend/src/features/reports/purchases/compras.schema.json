@@ -22,6 +22,12 @@
       "dataType": "text",
       "columnClass": "Facturas"
     },
+    "Factura Tipo de Comprobante": {
+      "field": "facturaTipoComprobante",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Facturas"
+    },
     "Factura Fecha": {
       "field": "facturaFecha",
       "dataType": "date",
@@ -170,6 +176,7 @@
       "Compra ID",
       "Proveedor Nombre Comercial",
       "Factura Serie y Folio",
+      "Factura Tipo de Comprobante",
       "Factura Fecha",
       "Factura Estatus",
       "Importe con Descuento (MXN)",

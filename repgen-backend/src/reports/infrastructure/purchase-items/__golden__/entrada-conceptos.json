@@ -53,7 +53,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538107",
@@ -103,7 +107,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "09/10/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-11403"
           },
           "portalData": {},
           "recordId": "538369",
@@ -153,7 +161,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "09/07/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-123943832"
           },
           "portalData": {},
           "recordId": "538404",
@@ -203,7 +215,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "09/07/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-123943832"
           },
           "portalData": {},
           "recordId": "538405",
@@ -253,7 +269,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538412",
@@ -303,7 +323,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000002",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Ingresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Mes ",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538446",
@@ -353,7 +377,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000002",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Ingresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Mes ",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538447",
@@ -403,7 +431,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000002",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Ingresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Mes ",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538448",
@@ -453,7 +485,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000002",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Ingresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Mes ",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538449",
@@ -503,7 +539,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000002",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Ingresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Mes ",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "MON",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538450",
@@ -553,7 +593,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/06/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "TF-23939"
           },
           "portalData": {},
           "recordId": "538472",
@@ -603,7 +647,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/06/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "TF-23939"
           },
           "portalData": {},
           "recordId": "538473",
@@ -653,7 +701,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/13/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "A-97"
           },
           "portalData": {},
           "recordId": "538485",
@@ -703,7 +755,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/05/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "A-541"
           },
           "portalData": {},
           "recordId": "538498",
@@ -753,7 +809,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538523",
@@ -803,7 +863,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Kilogramo",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "09/10/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-11403"
           },
           "portalData": {},
           "recordId": "538531",
@@ -853,7 +917,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Litro",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "LTR"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "LTR",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "09/10/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-11403"
           },
           "portalData": {},
           "recordId": "538532",
@@ -903,7 +971,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/28/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "IGL MTY-3761"
           },
           "portalData": {},
           "recordId": "538544",
@@ -953,7 +1025,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/28/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "IGL MTY-3761"
           },
           "portalData": {},
           "recordId": "538545",
@@ -1003,7 +1079,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad de servicio",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "E48",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/28/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "IGL MTY-3761"
           },
           "portalData": {},
           "recordId": "538546",
@@ -1053,7 +1133,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "Tarjeta Clara",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "XUN"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "XUN",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/27/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "FETL-1105"
           },
           "portalData": {},
           "recordId": "538552",
@@ -1103,7 +1187,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "Caja Chica",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Unidad",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "XUN"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "XUN",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/29/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "A-1237"
           },
           "portalData": {},
           "recordId": "538553",
@@ -1153,7 +1241,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/20/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "PO-20261001"
           },
           "portalData": {},
           "recordId": "538613",
@@ -1203,7 +1295,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/20/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "PO-20261001"
           },
           "portalData": {},
           "recordId": "538614",
@@ -1253,7 +1349,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/20/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "PO-20261001"
           },
           "portalData": {},
           "recordId": "538615",
@@ -1303,7 +1403,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Pieza",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "H87",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "10/20/2026",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": "PO-20261001"
           },
           "portalData": {},
           "recordId": "538616",
@@ -1353,7 +1457,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Kilogramo",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538623",
@@ -1403,7 +1511,11 @@
             "poItm_|contBANCO_|_x_facturaIDU::datos_cuentaNumero": "0000000001",
             "poItm_|contBANCO_|_x_facturaIDU::datos_nombre": "BBVA Egresos",
             "poItm_|sat.UNITventa_|_x_invItmID::unitNombre": "Kilogramo",
-            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM"
+            "poItm_|inv.ITM_|_x_invItmID::_idu_satUnitUso": "KGM",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBfaltaComprobante_v0_18_1": 0,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_Fecha_v0_18_1": "",
+            "poItm_|poFACTURA_|_x_facturaIDU::comprobanteDisplay_serieFolio_v0_18_1": ""
           },
           "portalData": {},
           "recordId": "538624",

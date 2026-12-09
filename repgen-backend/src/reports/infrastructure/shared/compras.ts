@@ -3,7 +3,7 @@
  * Fichas: docs/reports/fichas/purchases/ y docs/reports/fichas/purchase-items/
  */
 import type { EstatusCompra } from '@repgen/shared-types';
-import { redondear, texto } from './fm-parsers';
+import { fecha, redondear, texto, unaLinea } from './fm-parsers';
 
 /** Cerrado = liquidada; en Pagos, vencida si la fecha límite ya pasó (decisión 4 de Conceptos). */
 export function estatusCompra(
@@ -15,12 +15,50 @@ export function estatusCompra(
   return limite && limite < hoy ? 'Vencida' : 'Vigente';
 }
 
-/** Serie-folio del CFDI; sin CFDI (UUID vacío) no hay folio. */
-export const serieFolioCompra = (
-  uuid: unknown,
-  serie: unknown,
-  folio: unknown,
-): string | null => (texto(uuid) ? `${texto(serie)}-${texto(folio)}` : null);
+/** Nombres de campo (de poFACTURA_) que necesita `comprobanteCompra`. */
+export interface CamposComprobante {
+  serie: string;
+  folio: string;
+  sinComprobante: string;
+  faltaComprobante: string;
+  comprobanteSerieFolio: string;
+  comprobanteFecha: string;
+}
+
+/**
+ * Comprobante de la compra. Marcada "sin comprobante" o sin comprobante
+ * enlazado: el texto va en serie-folio y no hay fecha. Con comprobante, es XML
+ * si el CFDI trae serie o folio; si no, es un PDF enlazado.
+ */
+export function comprobanteCompra(
+  f: Record<string, unknown>,
+  c: CamposComprobante,
+): {
+  facturaSerieFolio: string | null;
+  facturaFecha: string | null;
+  facturaTipoComprobante: string;
+} {
+  const sinDocumento =
+    texto(f[c.sinComprobante]) === '1'
+      ? 'Sin comprobante'
+      : texto(f[c.faltaComprobante]) === '1'
+        ? 'Falta comprobante'
+        : null;
+  if (sinDocumento)
+    return {
+      facturaSerieFolio: sinDocumento,
+      facturaFecha: null,
+      facturaTipoComprobante: sinDocumento,
+    };
+  return {
+    // apiExport_Compra separa con " - " y los demás layouts con "-".
+    facturaSerieFolio:
+      unaLinea(f[c.comprobanteSerieFolio]).replace(' - ', '-') || null,
+    facturaFecha: fecha(f[c.comprobanteFecha]),
+    facturaTipoComprobante:
+      texto(f[c.serie]) || texto(f[c.folio]) ? 'XML' : 'PDF',
+  };
+}
 
 /** Gran total en la moneda de la compra; un tipo de cambio vacío o 0 es "sin conversión". */
 export const granTotalOriginal = (

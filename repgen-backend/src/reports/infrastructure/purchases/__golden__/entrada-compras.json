@@ -38,7 +38,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {},
         "recordId": "398471",
@@ -73,7 +77,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "09/10/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "09/10/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie - 11403"
         },
         "portalData": {},
         "recordId": "398585",
@@ -108,7 +116,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "09/07/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "09/07/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie - 123943832"
         },
         "portalData": {},
         "recordId": "398626",
@@ -143,7 +155,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {},
         "recordId": "398630",
@@ -178,7 +194,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000002"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000002",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/06/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {},
         "recordId": "398655",
@@ -213,7 +233,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/06/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/13/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "TF - 23939"
         },
         "portalData": {},
         "recordId": "398666",
@@ -248,7 +272,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/13/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/13/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "A - 97"
         },
         "portalData": {},
         "recordId": "398677",
@@ -283,7 +311,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/05/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/05/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "A - 541"
         },
         "portalData": {},
         "recordId": "398683",
@@ -318,7 +350,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 1,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {},
         "recordId": "398700",
@@ -353,7 +389,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/28/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/28/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "IGL MTY - 3761"
         },
         "portalData": {},
         "recordId": "398708",
@@ -388,7 +428,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/20/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001"
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "0000000001",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/20/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "PO - 20261001"
         },
         "portalData": {},
         "recordId": "398710",
@@ -423,7 +467,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/27/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": ""
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/27/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "FETL - 1105"
         },
         "portalData": {},
         "recordId": "398712",
@@ -458,7 +506,11 @@
           "_idu_moneda_v0_18_1": "MXN",
           "tc_tipoCambioValor_v0_18_1": 1,
           "cfdi_fecha": "10/29/2026",
-          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": ""
+          "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "10/29/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "A - 1237"
         },
         "portalData": {},
         "recordId": "398713",

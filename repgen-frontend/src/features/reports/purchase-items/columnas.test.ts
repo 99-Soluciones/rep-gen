@@ -9,15 +9,15 @@ describe("columnas de Compras por concepto", () => {
       "compraId",
       "proveedor",
       "facturaSerieFolio",
+      "facturaTipoComprobante",
       "facturaEstatus",
       "articuloNombre",
       "tipoDeConcepto",
-      "cantidad",
     ]);
   });
 
-  it("18 columnas visibles; RFC, UUID, banco y categorías empiezan ocultas", () => {
-    expect(columnas.filter((c) => !c.hide)).toHaveLength(18);
+  it("19 columnas visibles; RFC, UUID, banco y categorías empiezan ocultas", () => {
+    expect(columnas.filter((c) => !c.hide)).toHaveLength(19);
     const ocultas = columnas.filter((c) => c.hide).map((c) => c.field);
     expect(ocultas).toEqual(
       expect.arrayContaining(["proveedorRfc", "facturaUuid", "bancoNombre", "categoriadeProducto1"]),
@@ -25,7 +25,7 @@ describe("columnas de Compras por concepto", () => {
   });
 
   it("trae una columna por cada campo del contrato", () => {
-    expect(columnas).toHaveLength(44);
+    expect(columnas).toHaveLength(45);
   });
 
   it("las categorías usan el encabezado de Etiquetas de columnas", () => {

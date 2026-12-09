@@ -22,6 +22,12 @@
       "dataType": "text",
       "columnClass": "Facturas"
     },
+    "Factura Tipo de Comprobante": {
+      "field": "facturaTipoComprobante",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Facturas"
+    },
     "Factura Estatus": {
       "field": "facturaEstatus",
       "dataType": "text",
@@ -280,6 +286,7 @@
       "Compra ID",
       "Proveedor Nombre Comercial",
       "Factura Serie y Folio",
+      "Factura Tipo de Comprobante",
       "Factura Estatus",
       "Concepto Nombre",
       "Concepto Tipo",

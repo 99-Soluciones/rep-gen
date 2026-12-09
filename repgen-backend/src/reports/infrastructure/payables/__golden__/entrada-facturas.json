@@ -46,7 +46,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "Representante A",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {
           "PagosVenta": []
@@ -100,7 +104,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 629.18,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {
           "PagosVenta": [
@@ -162,7 +170,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "Representante C",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {
           "PagosVenta": []
@@ -216,7 +228,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 6600,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "12/27/2024",
+          "comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-0"
         },
         "portalData": {
           "PagosVenta": [
@@ -278,7 +294,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "01/23/2025",
+          "comprobanteDisplay_serieFolio_v0_18_1": "ABMEDF-80667"
         },
         "portalData": {
           "PagosVenta": []
@@ -332,7 +352,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "Nombre Comercial: Ejemplo 6\rOC 6"
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "Nombre Comercial: Ejemplo 6\rOC 6",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "08/07/2025",
+          "comprobanteDisplay_serieFolio_v0_18_1": "BPA-FACT--3284"
         },
         "portalData": {
           "PagosVenta": []
@@ -386,7 +410,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 1,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {
           "PagosVenta": []
@@ -440,7 +468,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 1168.14,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "06/22/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-7054"
         },
         "portalData": {
           "PagosVenta": [
@@ -502,7 +534,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 2168.95,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "07/16/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "Sin Serie-378"
         },
         "portalData": {
           "PagosVenta": [
@@ -564,7 +600,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "Representante C",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 0,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 1,
+          "comprobanteDisplay_Fecha_v0_18_1": "",
+          "comprobanteDisplay_serieFolio_v0_18_1": ""
         },
         "portalData": {
           "PagosVenta": []
@@ -618,7 +658,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 15017.5,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "07/16/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "MT-15633"
         },
         "portalData": {
           "PagosVenta": [
@@ -680,7 +724,11 @@
           "area_cerradoNoPagar_user_v0_21_3_5r": "",
           "area_isB_Aprobado": 1,
           "saldo_MXN_pagado_enPAGOS": 1645.91,
-          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": ""
+          "poFactura_|PROV_|_x_provID::local_informacionAcuerdos_v0_21_1": "",
+          "comprobante_isBfaltaComprobante_v0_18_1": 0,
+          "comprobante_isBsinComprobanteNoVaTener_v0_18_1": 0,
+          "comprobanteDisplay_Fecha_v0_18_1": "07/15/2026",
+          "comprobanteDisplay_serieFolio_v0_18_1": "FMCH-26070035"
         },
         "portalData": {
           "PagosVenta": [

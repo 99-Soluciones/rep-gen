@@ -88,12 +88,20 @@ describe('cash-outflows cleanData — reglas', () => {
     expect(estatus('Pagos', '11/26/2026')).toBe('Vigente');
   });
 
-  it('factura sin CFDI: folio y fecha en null', () => {
+  it('PDF enlazado: serie-folio y fecha salen del comprobante', () => {
     const f = factura(1851);
-    f.fieldData[FAC.uuid] = '';
+    Object.assign(f.fieldData, {
+      [FAC.serie]: '',
+      [FAC.folio]: '',
+      [FAC.sinComprobante]: '',
+      [FAC.faltaComprobante]: '',
+      [FAC.comprobanteSerieFolio]: 'B-77',
+      [FAC.comprobanteFecha]: '11/20/2026',
+    });
     const [fila] = porFactura([f]);
-    expect(fila.facturaSerieFolio).toBeNull();
-    expect(fila.facturaFecha).toBeNull();
+    expect(fila.facturaSerieFolio).toBe('B-77');
+    expect(fila.facturaFecha).toBe('2026-11-20');
+    expect(fila.facturaTipoComprobante).toBe('PDF');
   });
 
   it('tipo de gasto normalizado; un gasto no lleva bodega ni entrega', () => {

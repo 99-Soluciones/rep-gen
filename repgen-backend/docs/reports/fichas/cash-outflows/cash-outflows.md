@@ -201,8 +201,9 @@ los de Compras por concepto para proveedor y artículo. Ejemplo:
 | 3     | Proveedor Cuenta Contable                 | `proveedorCuentaContable`                     | text   | P S    | F C   | `PROV::cuentaContable_Temp_v0_20_2r`                                                 | ver anomalía 3                                                                                                                              |
 | 4     | Factura #OC                               | `compraId`                                    | number | P      | F C   | `poFactura_\|PO_\|_x_po::__id_po`                                                    | sin el prefijo `OC# `, como Compras                                                                                                         |
 | 5     | Factura UUID                              | `facturaUuid`                                 | text   | P      | F C   | `cfdi_UUID`                                                                          |                                                                                                                                             |
-| 6     | Factura Folio                             | `facturaSerieFolio`                           | text   | P      | F C   | `cfdi_serie_v0_15_1` + `cfdi_folio`                                                  | `Sin Serie-125812818` como Compras                                                                                                          |
-| 7     | Factura Fecha                             | `facturaFecha`                                | date   | P      | F C   | `cfdi_fecha`                                                                         | puede ser posterior al pago (Laboratorio, 24/11 vs 13/11)                                                                                   |
+| 6     | Factura Folio                             | `facturaSerieFolio`                           | text   | P      | F C   | `comprobanteDisplay_serieFolio_v0_18_1`                                                  | `Sin Serie-125812818` como Compras                                                                                                          |
+| 7     | Factura Fecha                             | `facturaFecha`                                | date   | P      | F C   | `comprobanteDisplay_Fecha_v0_18_1`                                                                         | puede ser posterior al pago (Laboratorio, 24/11 vs 13/11)                                                                                   |
+| 7b | Factura Tipo de Comprobante                             | `facturaTipoComprobante`                                | text   | P      | F C   | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
 | 8     | Factura Gran Total (MXN)                  | `facturaGranTotalMxn`                         | number | P      | F C   | `monto_MXN_GranTotal`                                                                | completo, no prorrateado                                                                                                                    |
 | 9     | Factura Observaciones                     | `facturaObservaciones`                        | text   | P      | F C   | `factura_observaciones_v0_18_1`                                                      |                                                                                                                                             |
 | 10    | Factura Status Actual (hoy)               | `facturaEstatus`                              | text   | P      | F C   | regla de Compras                                                                     | **de hoy**                                                                                                                                  |
@@ -476,3 +477,19 @@ lo que ya está compartido.
 - ~~Copiar `datos-dorados/` a `__golden__/`~~ Hecho (26/11/2026).
 
 Verificación: `pnpm test`, `pnpm lint`, `pnpm build`, `pnpm typecheck:shared`.
+
+## Comprobante de la compra (decidido 09/12/2026)
+
+Serie-folio y fecha ya no salen del CFDI sino del comprobante enlazado (XML o
+PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
+`comprobanteCompra` (`infrastructure/shared/compras.ts`), en este orden:
+
+| Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
+|---|---|---|---|
+| `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| resto | PDF | ídem | ídem |
+
+Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
+queda sustituido por esta regla.

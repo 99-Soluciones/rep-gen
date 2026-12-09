@@ -47,6 +47,10 @@
             "string"
           ]
         },
+        "comprobante_isBsinComprobanteNoVaTener_v0_18_1": { "type": ["number", "string"] },
+        "comprobante_isBfaltaComprobante_v0_18_1": { "type": ["number", "string"] },
+        "comprobanteDisplay_serieFolio_v0_18_1": { "type": ["number", "string"] },
+        "comprobanteDisplay_Fecha_v0_18_1": { "type": ["number", "string"] },
         "cfdi_folio": {
           "type": [
             "number",
@@ -201,7 +205,10 @@
         "poFactura_|cont.BANCO_|_x_bancoID::datos_nombre",
         "_idu_moneda_v0_18_1",
         "tc_tipoCambioValor_v0_18_1",
-        "cfdi_fecha",
+        "comprobante_isBsinComprobanteNoVaTener_v0_18_1",
+        "comprobante_isBfaltaComprobante_v0_18_1",
+        "comprobanteDisplay_serieFolio_v0_18_1",
+        "comprobanteDisplay_Fecha_v0_18_1",
         "poFactura_|cont.BANCO_|_x_bancoID::datos_cuentaNumero"
       ],
       "additionalProperties": true

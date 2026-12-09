@@ -17,9 +17,9 @@ import {
   unaLinea,
 } from '../shared/fm-parsers';
 import {
+  comprobanteCompra,
   estatusCompra,
   granTotalOriginal,
-  serieFolioCompra,
   tipoConceptoCompra,
 } from '../shared/compras';
 import { enRango, type DateRange } from '../shared/sales-utils';
@@ -65,6 +65,7 @@ const SOLO_APLICADO = {
   facturaUuid: null,
   facturaSerieFolio: null,
   facturaFecha: null,
+  facturaTipoComprobante: null,
   facturaGranTotalMxn: null,
   facturaObservaciones: null,
   facturaEstatus: null,
@@ -182,7 +183,6 @@ function filasDePagos(
     const conceptos = getPortalRows(portales, CONCEPTOS.portal);
     const granTotal = n(f[FAC.granTotal]);
     const tc = tipoCambio(f[FAC.tipoCambio]);
-    const conCfdi = texto(f[FAC.uuid]) !== '';
 
     for (const p of getPortalRows(portales, PAGOS_COMPRA.portal)) {
       const folio = id(p[PAGOS_COMPRA.bancoFolio]);
@@ -208,12 +208,7 @@ function filasDePagos(
         ...SOLO_APLICADO,
         compraId: id(f[FAC.compraId]),
         facturaUuid: texto(f[FAC.uuid]),
-        facturaSerieFolio: serieFolioCompra(
-          f[FAC.uuid],
-          f[FAC.serie],
-          f[FAC.folio],
-        ),
-        facturaFecha: conCfdi ? fecha(f[FAC.fechaCfdi]) : null,
+        ...comprobanteCompra(f, FAC),
         facturaGranTotalMxn: redondear(granTotal),
         facturaObservaciones: unaLinea(f[FAC.observaciones]),
         facturaEstatus: estatusCompra(

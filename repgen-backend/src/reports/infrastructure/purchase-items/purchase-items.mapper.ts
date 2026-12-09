@@ -11,9 +11,9 @@ import {
   unaLinea,
 } from '../shared/fm-parsers';
 import {
+  comprobanteCompra,
   estatusCompra,
   granTotalOriginal,
-  serieFolioCompra,
   tipoConceptoCompra,
 } from '../shared/compras';
 import type { DateRange } from '../shared/sales-utils';
@@ -47,7 +47,6 @@ const porCantidad = (cantidad: number | null, unitario: unknown) => {
 function fila(f: Campos, hoy: string): Fila {
   const tipo = tipoConceptoCompra(f[CONCEPTO.tipo]);
   const gasto = tipo === 'Gasto';
-  const conCfdi = texto(f[COMPRA.uuid]) !== '';
   const granTotal = numero(f[COMPRA.granTotalMxn]);
   const tipoCambio = numero(f[COMPRA.tipoCambio]);
   const limite = fecha(f[COMPRA.fechaLimiteDePago]);
@@ -67,12 +66,7 @@ function fila(f: Campos, hoy: string): Fila {
     proveedorRfc: texto(f[PROVEEDOR.rfc]),
     proveedorCuentaContable: unaLinea(f[PROVEEDOR.cuentaContable]),
     facturaUuid: texto(f[COMPRA.uuid]),
-    facturaSerieFolio: serieFolioCompra(
-      f[COMPRA.uuid],
-      f[COMPRA.serie],
-      f[COMPRA.folio],
-    ),
-    facturaFecha: conCfdi ? fecha(f[COMPRA.fechaCfdi]) : null,
+    ...comprobanteCompra(f, COMPRA),
     facturaGranTotalMxn: granTotal,
     facturaObservaciones: unaLinea(f[COMPRA.observaciones]),
     facturaEstatus: estatusCompra(texto(f[COMPRA.area]), limite, hoy),
