@@ -195,6 +195,27 @@ describe("FiltroFechas", () => {
       expect(props.setFechaDesde).not.toHaveBeenCalled();
     });
 
+    it("‹ › del panel mueven el borrador y esperan a «Aplicar»", () => {
+      render(<FiltroFechas {...props} fechaDesde="2026-10-01" fechaHasta="2026-10-16" />);
+      fireEvent.click(screen.getByRole("button", { name: /^Fechas:/ }));
+      const flecha = (nombre: string) => screen.getByRole("button", { name: new RegExp(`^Mover fechas al periodo ${nombre}`) });
+
+      fireEvent.click(flecha("anterior"));
+      expect(screen.getByLabelText("Fecha desde")).toHaveValue("01/09/2026");
+      expect(screen.getByLabelText("Fecha hasta")).toHaveValue("30/09/2026");
+      expect((screen.getByLabelText("Periodo") as HTMLSelectElement).value).toBe("mes_anterior");
+      expect(props.setFechaDesde).not.toHaveBeenCalled();
+
+      fireEvent.click(flecha("siguiente"));
+      expect(screen.getByLabelText("Fecha hasta")).toHaveValue("16/10/2026");
+      expect(flecha("siguiente")).toHaveAttribute("aria-disabled", "true"); // no pasa de hoy
+
+      fireEvent.click(flecha("anterior"));
+      fireEvent.click(screen.getByRole("button", { name: "Aplicar" }));
+      expect(props.setFechaDesde).toHaveBeenCalledWith("2026-09-01");
+      expect(props.setFechaHasta).toHaveBeenCalledWith("2026-09-30");
+    });
+
     it("Enter en Periodo aplica, y Aplicar sin cambios sigue enfocable y dice por qué", () => {
       render(<FiltroFechas {...props} fechaDesde="2026-10-01" fechaHasta="2026-10-16" />);
       fireEvent.click(screen.getByRole("button", { name: /^Fechas:/ }));

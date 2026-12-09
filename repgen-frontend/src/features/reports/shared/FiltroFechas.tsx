@@ -43,7 +43,8 @@ const FiltroFechas = (props: FiltroFechasProps) => {
   const mismoAnio = fechaDesde.slice(0, 4) === fechaHasta.slice(0, 4);
   const rango = `${formatearFecha(fechaDesde).slice(0, mismoAnio ? 5 : undefined)} – ${formatearFecha(fechaHasta)}`;
 
-  // ‹ › aplican directo (un clic explícito): el periodo de al lado del mismo tamaño.
+  // ‹ › de la barra aplican directo (un clic explícito): el periodo de al lado del
+  // mismo tamaño. Las del panel hacen lo mismo sobre el borrador y esperan a «Aplicar».
   const anterior = desplazarRango({ desde: fechaDesde, hasta: fechaHasta }, -1);
   const siguiente = desplazarRango({ desde: fechaDesde, hasta: fechaHasta }, 1);
   const irA = (destino: Rango | null) => {
@@ -199,6 +200,34 @@ const FormularioFechas = ({
     borradorFechas.fechaDesde === fechaDesde &&
     borradorFechas.fechaHasta === fechaHasta;
 
+  // ‹ › del panel: mueven el borrador al periodo de al lado; no consultan.
+  const rangoBorrador: Rango = { desde: borradorFechas.fechaDesde, hasta: borradorFechas.fechaHasta };
+  const borradorValido = rangoBorrador.desde && rangoBorrador.hasta && rangoBorrador.desde <= rangoBorrador.hasta;
+  const flechaBorrador = (direccion: -1 | 1) => {
+    const destino = borradorValido ? desplazarRango(rangoBorrador, direccion) : null;
+    const nombre = direccion === -1 ? "anterior" : "siguiente";
+    const Icono = direccion === -1 ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          if (!destino) return;
+          setError(null);
+          setBorradorFechas({ fechaDesde: destino.desde, fechaHasta: destino.hasta });
+        }}
+        aria-disabled={destino ? undefined : true}
+        aria-label={
+          destino
+            ? `Mover fechas al periodo ${nombre}: del ${formatearFecha(destino.desde)} al ${formatearFecha(destino.hasta)}`
+            : `Mover fechas al periodo ${nombre}: no disponible`
+        }
+        className="flex h-[34px] w-8 shrink-0 items-center justify-center rounded-md border border-gray-300 text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 aria-disabled:cursor-not-allowed aria-disabled:text-gray-300 aria-disabled:hover:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      >
+        <Icono className="h-4 w-4" aria-hidden="true" />
+      </button>
+    );
+  };
+
   const claseCampo = (campo: "desde" | "hasta") =>
     `w-full rounded-md border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
       conError(campo) ? "border-red-600" : "border-gray-300"
@@ -219,7 +248,9 @@ const FormularioFechas = ({
       {...popover}
       className="popover-anclado flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg"
     >
-      <label className="flex flex-col gap-1">
+      <div className="flex items-end gap-1">
+      {flechaBorrador(-1)}
+      <label className="flex min-w-0 flex-1 flex-col gap-1">
         <span className={claseEtiqueta}>Periodo</span>
         <select
           // Al abrir, el foco entra en la primera decisión.
@@ -242,6 +273,8 @@ const FormularioFechas = ({
           ))}
         </select>
       </label>
+      {flechaBorrador(1)}
+      </div>
       <div className="grid grid-cols-2 gap-2">
         <label className="flex min-w-0 flex-col gap-1">
           <span className={claseEtiqueta}>Desde</span>
