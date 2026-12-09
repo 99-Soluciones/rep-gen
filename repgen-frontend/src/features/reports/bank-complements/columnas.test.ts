@@ -15,7 +15,10 @@ describe("columnas de Bancos con complementos", () => {
     ]);
   });
 
-  it("trae una columna por cada campo del contrato", () => {
-    expect(columnasBancosComplementos).toHaveLength(38);
+  it("trae una columna por cada campo del contrato, menos los ID de ingreso y egreso", () => {
+    expect(columnasBancosComplementos).toHaveLength(36);
+    const campos = columnasBancosComplementos.map((c) => c.field);
+    expect(campos).not.toContain("ingresoId");
+    expect(campos).not.toContain("egresoId");
   });
 });

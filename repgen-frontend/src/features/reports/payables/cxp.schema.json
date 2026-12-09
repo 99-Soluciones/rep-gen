@@ -222,18 +222,6 @@
       "dataType": "currency",
       "columnClass": "Bancos"
     },
-    "Egreso ID": {
-      "field": "egresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
-    },
-    "Ingreso ID": {
-      "field": "ingresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
-    },
     "Compra Tiene Productos": {
       "field": "compraTieneProductos",
       "dataType": "text",
@@ -302,8 +290,6 @@
       "Banco Cargo Saldo No Aplicado (A Favor)",
       "Banco Abono Saldo No Aplicado (En Contra)",
       "Banco Cargo Monto sin Identificar",
-      "Egreso ID",
-      "Ingreso ID",
       "Compra Tiene Productos",
       "Bodega Entrega Estatus",
       "Bodega Fecha Estimada de Entrega",
