@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { usePopoverAnclado } from "../../../shared/utils/usePopoverAnclado";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { formatearFecha, obtenerFechaHoyFormateada } from "../../../shared/utils/fechas";
 import type { PeriodoVista } from "@repgen/shared-types";
 import { detectarPeriodo, PERIODOS, resolverPeriodo, type Rango } from "./ConfiguracionesColumnas/vista";
 import { desplazarRango } from "./desplazarRango";
+import CampoFecha from "./CampoFecha";
 
 interface FiltroFechasProps {
   fechaDesde: string;
@@ -27,21 +29,12 @@ const FiltroFechas = (props: FiltroFechasProps) => {
   const [abierto, setAbierto] = useState(false);
   const grupoRef = useRef<HTMLDivElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
+  const popover = usePopoverAnclado(grupoRef, () => setAbierto(false));
 
   const cerrar = (devolverFoco = true) => {
     setAbierto(false);
     if (devolverFoco) botonRef.current?.focus();
   };
-
-  // Clic fuera cierra sin aplicar, como cualquier panel desplegable.
-  useEffect(() => {
-    if (!abierto) return;
-    const cerrarFuera = (event: PointerEvent) => {
-      if (!grupoRef.current?.contains(event.target as Node)) setAbierto(false);
-    };
-    document.addEventListener("pointerdown", cerrarFuera);
-    return () => document.removeEventListener("pointerdown", cerrarFuera);
-  }, [abierto]);
 
   const periodo = PERIODOS.find(
     ({ valor }) => valor === detectarPeriodo({ desde: fechaDesde, hasta: fechaHasta }),
@@ -50,7 +43,8 @@ const FiltroFechas = (props: FiltroFechasProps) => {
   const mismoAnio = fechaDesde.slice(0, 4) === fechaHasta.slice(0, 4);
   const rango = `${formatearFecha(fechaDesde).slice(0, mismoAnio ? 5 : undefined)} – ${formatearFecha(fechaHasta)}`;
 
-  // ‹ › aplican directo (un clic explícito): el periodo de al lado del mismo tamaño.
+  // ‹ › de la barra aplican directo (un clic explícito): el periodo de al lado del
+  // mismo tamaño. Las del panel hacen lo mismo sobre el borrador y esperan a «Aplicar».
   const anterior = desplazarRango({ desde: fechaDesde, hasta: fechaHasta }, -1);
   const siguiente = desplazarRango({ desde: fechaDesde, hasta: fechaHasta }, 1);
   const irA = (destino: Rango | null) => {
@@ -118,7 +112,14 @@ const FiltroFechas = (props: FiltroFechasProps) => {
       </button>
       </div>
 
-      {abierto && <FormularioFechas {...props} onCerrar={cerrar} />}
+      {abierto && (
+        <FormularioFechas
+          {...props}
+          onCerrar={cerrar}
+          // Clic fuera cierra sin aplicar: lo resuelve el navegador (popover="auto").
+          popover={popover}
+        />
+      )}
     </div>
   );
 };
@@ -135,7 +136,11 @@ const FormularioFechas = ({
   fechaHasta,
   setFechaHasta,
   onCerrar,
-}: FiltroFechasProps & { onCerrar: (devolverFoco?: boolean) => void }) => {
+  popover,
+}: FiltroFechasProps & {
+  onCerrar: (devolverFoco?: boolean) => void;
+  popover: ReturnType<typeof usePopoverAnclado>;
+}) => {
   const [borradorFechas, setBorradorFechas] = useState({
     fechaDesde,
     fechaHasta,
@@ -195,6 +200,34 @@ const FormularioFechas = ({
     borradorFechas.fechaDesde === fechaDesde &&
     borradorFechas.fechaHasta === fechaHasta;
 
+  // ‹ › del panel: mueven el borrador al periodo de al lado; no consultan.
+  const rangoBorrador: Rango = { desde: borradorFechas.fechaDesde, hasta: borradorFechas.fechaHasta };
+  const borradorValido = rangoBorrador.desde && rangoBorrador.hasta && rangoBorrador.desde <= rangoBorrador.hasta;
+  const flechaBorrador = (direccion: -1 | 1) => {
+    const destino = borradorValido ? desplazarRango(rangoBorrador, direccion) : null;
+    const nombre = direccion === -1 ? "anterior" : "siguiente";
+    const Icono = direccion === -1 ? ChevronLeft : ChevronRight;
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          if (!destino) return;
+          setError(null);
+          setBorradorFechas({ fechaDesde: destino.desde, fechaHasta: destino.hasta });
+        }}
+        aria-disabled={destino ? undefined : true}
+        aria-label={
+          destino
+            ? `Mover fechas al periodo ${nombre}: del ${formatearFecha(destino.desde)} al ${formatearFecha(destino.hasta)}`
+            : `Mover fechas al periodo ${nombre}: no disponible`
+        }
+        className="flex h-[34px] w-8 shrink-0 items-center justify-center rounded-md border border-gray-300 text-blue-600 transition-colors hover:bg-blue-50 hover:text-blue-700 aria-disabled:cursor-not-allowed aria-disabled:text-gray-300 aria-disabled:hover:bg-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      >
+        <Icono className="h-4 w-4" aria-hidden="true" />
+      </button>
+    );
+  };
+
   const claseCampo = (campo: "desde" | "hasta") =>
     `w-full rounded-md border px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
       conError(campo) ? "border-red-600" : "border-gray-300"
@@ -212,9 +245,12 @@ const FormularioFechas = ({
         const destino = evento.relatedTarget;
         if (destino && !evento.currentTarget.parentElement?.contains(destino)) onCerrar(false);
       }}
-      className="absolute left-0 top-full z-50 mt-2 flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg"
+      {...popover}
+      className="popover-anclado flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-lg"
     >
-      <label className="flex flex-col gap-1">
+      <div className="flex items-end gap-1">
+      {flechaBorrador(-1)}
+      <label className="flex min-w-0 flex-1 flex-col gap-1">
         <span className={claseEtiqueta}>Periodo</span>
         <select
           // Al abrir, el foco entra en la primera decisión.
@@ -237,37 +273,37 @@ const FormularioFechas = ({
           ))}
         </select>
       </label>
+      {flechaBorrador(1)}
+      </div>
       <div className="grid grid-cols-2 gap-2">
         <label className="flex min-w-0 flex-col gap-1">
           <span className={claseEtiqueta}>Desde</span>
-          <input
+          <CampoFecha
             ref={desdeRef}
-            type="date"
             aria-label="Fecha desde"
             aria-invalid={conError("desde") || undefined}
             aria-describedby={conError("desde") ? "fechas-error" : undefined}
             max={borradorFechas.fechaHasta || obtenerFechaHoyFormateada()}
             value={borradorFechas.fechaDesde}
-            onChange={(e) => {
+            onChange={(fecha) => {
               setError(null);
-              setBorradorFechas((prev) => ({ ...prev, fechaDesde: e.target.value }));
+              setBorradorFechas((prev) => ({ ...prev, fechaDesde: fecha }));
             }}
             className={claseCampo("desde")}
           />
         </label>
         <label className="flex min-w-0 flex-col gap-1">
           <span className={claseEtiqueta}>Hasta</span>
-          <input
-            type="date"
+          <CampoFecha
             aria-label="Fecha hasta"
             aria-invalid={conError("hasta") || undefined}
             aria-describedby={conError("hasta") ? "fechas-error" : undefined}
             min={borradorFechas.fechaDesde}
             max={obtenerFechaHoyFormateada()}
             value={borradorFechas.fechaHasta}
-            onChange={(e) => {
+            onChange={(fecha) => {
               setError(null);
-              setBorradorFechas((prev) => ({ ...prev, fechaHasta: e.target.value }));
+              setBorradorFechas((prev) => ({ ...prev, fechaHasta: fecha }));
             }}
             className={claseCampo("hasta")}
           />

@@ -103,7 +103,7 @@ const ReporteVentas = ({ reportType }: { reportType?: VentasRouteType }) => {
     <div className="flex flex-col w-full xl:h-full">
       <EncabezadoReporte
         titulo="Reporte de Ventas"
-        tituloPagina={`Ventas · ${currentType === "facturas" ? "Facturas" : "Conceptos"}`}
+        tituloPagina={`Ventas | ${currentType === "facturas" ? "Facturas" : "Conceptos"}`}
         encabezadoExtra={<TabsVentas reportType={currentType} />}
       />
 

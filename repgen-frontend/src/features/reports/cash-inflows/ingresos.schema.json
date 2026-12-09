@@ -1,0 +1,559 @@
+{
+  "columns": {
+    "Tipo de Renglón": {
+      "field": "tipoRenglon",
+      "dataType": "text",
+      "columnClass": "Pagos",
+      "filtro": "lista"
+    },
+    "Pago Fecha": {
+      "field": "pagoFecha",
+      "dataType": "date",
+      "columnClass": "Pagos"
+    },
+    "Banco Nombre": {
+      "field": "bancoNombre",
+      "dataType": "text",
+      "columnClass": "Bancos",
+      "filtro": "lista"
+    },
+    "Banco Transacción ID": {
+      "field": "bancoFolioTransaccion",
+      "dataType": "text",
+      "columnClass": "Bancos"
+    },
+    "Cliente Nombre Comercial": {
+      "field": "cliente",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "anchoMinimo": 200
+    },
+    "Factura Serie y Folio": {
+      "field": "facturaSerieFolio",
+      "dataType": "text",
+      "columnClass": "Facturas"
+    },
+    "Pago Gran Total (MXN)": {
+      "field": "pagoGranTotalMxn",
+      "dataType": "currency",
+      "columnClass": "Pagos"
+    },
+    "Pago Tasa": {
+      "field": "pagoTasa",
+      "dataType": "percent",
+      "columnClass": "Pagos"
+    },
+    "Factura Gran Total (MXN)": {
+      "field": "facturaGranTotalMxn",
+      "dataType": "currency",
+      "columnClass": "Facturas"
+    },
+    "Factura Estatus": {
+      "field": "facturaEstatus",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "filtro": "lista"
+    },
+    "Factura Saldo Actual": {
+      "field": "facturaSaldoActual",
+      "dataType": "currency",
+      "columnClass": "Facturas"
+    },
+    "Factura Fecha": {
+      "field": "facturaFecha",
+      "dataType": "date",
+      "columnClass": "Facturas"
+    },
+    "Factura Fecha de Captura": {
+      "field": "facturaFechaDeCaptura",
+      "dataType": "date",
+      "columnClass": "Facturas"
+    },
+    "Factura Método de Pago": {
+      "field": "facturaMetodoPago",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "filtro": "lista"
+    },
+    "Factura Uso CFDI": {
+      "field": "facturaUsoCfdi",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "filtro": "lista"
+    },
+    "Banco Forma de Pago": {
+      "field": "bancoFormaPago",
+      "dataType": "text",
+      "columnClass": "Bancos",
+      "filtro": "lista"
+    },
+    "Banco Moneda": {
+      "field": "bancoMoneda",
+      "dataType": "text",
+      "columnClass": "Bancos",
+      "filtro": "lista"
+    },
+    "Banco Tipo de Cambio": {
+      "field": "bancoTipoDeCambio",
+      "dataType": "number",
+      "columnClass": "Bancos"
+    },
+    "Concepto SKU": {
+      "field": "articuloSku",
+      "dataType": "text",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Marca": {
+      "field": "articuloMarca",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Nombre": {
+      "field": "articuloNombre",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Nombre Completo": {
+      "field": "articuloNombreCompleto",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "anchoMinimo": 240
+    },
+    "Concepto Presentación": {
+      "field": "articuloPresentacion",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Cuenta Contable": {
+      "field": "articuloCuentaContable",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "oculta": true
+    },
+    "categoriadeProducto1": {
+      "field": "categoriadeProducto1",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista",
+      "defaultHeader": "Concepto Categoría 1",
+      "labelSlot": "articulo.categoria1"
+    },
+    "categoriadeProducto2": {
+      "field": "categoriadeProducto2",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista",
+      "defaultHeader": "Concepto Categoría 2",
+      "labelSlot": "articulo.categoria2"
+    },
+    "categoriadeProducto3": {
+      "field": "categoriadeProducto3",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista",
+      "defaultHeader": "Concepto Categoría 3",
+      "labelSlot": "articulo.categoria3"
+    },
+    "categoriadeProducto4": {
+      "field": "categoriadeProducto4",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista",
+      "defaultHeader": "Concepto Categoría 4",
+      "labelSlot": "articulo.categoria4"
+    },
+    "Concepto Clave de Producto o Servicio": {
+      "field": "claveDeProductoOServicio",
+      "dataType": "text",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Cantidad": {
+      "field": "cantidad",
+      "dataType": "number",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Unidad de Venta": {
+      "field": "unidadDeVenta",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Unidad de Contenido": {
+      "field": "unidadDeContenido",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Contenido Unitario": {
+      "field": "contenidoUnitario",
+      "dataType": "number",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Contenido Subtotal": {
+      "field": "contenidoSubTotal",
+      "dataType": "number",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Precio Unitario": {
+      "field": "precioUnitario",
+      "dataType": "currency",
+      "columnClass": "Conceptos"
+    },
+    "Concepto Tipo": {
+      "field": "tipoDeConcepto",
+      "dataType": "text",
+      "columnClass": "Conceptos",
+      "filtro": "lista"
+    },
+    "Concepto Método de Adquisición": {
+      "field": "metodoDeAdquisicion",
+      "dataType": "text",
+      "columnClass": "Conceptos"
+    },
+    "Costo Directo (Unitario) (MXN)": {
+      "field": "costoDirectoUnitarioMxn",
+      "dataType": "currency",
+      "columnClass": "Conceptos"
+    },
+    "Importe sin Descuento (MXN)": {
+      "field": "importeSinDescuentoMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "Descuento Monto (MXN)": {
+      "field": "descuentoMontoMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "Importe con Descuento (MXN)": {
+      "field": "importeConDescuentoMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "IVA (MXN)": {
+      "field": "ivaMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "IEPS (MXN)": {
+      "field": "iepsMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "IVA Retenido (MXN)": {
+      "field": "ivaRetenidoMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "ISR Retenido (MXN)": {
+      "field": "isrRetenidoMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "Costo Directo (Subtotal) (MXN)": {
+      "field": "costoDirectoSubTotalMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "Ganancia Bruta (MXN)": {
+      "field": "gananciaBrutaMxn",
+      "dataType": "currency",
+      "columnClass": "Importes"
+    },
+    "Costo Tasa": {
+      "field": "costoTasa",
+      "dataType": "percent",
+      "columnClass": "Importes"
+    },
+    "Margen Tasa": {
+      "field": "margenTasa",
+      "dataType": "percent",
+      "columnClass": "Importes"
+    },
+    "Cliente Razón Social": {
+      "field": "clienteRazonSocial",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "anchoMinimo": 200
+    },
+    "Cliente RFC": {
+      "field": "clienteRfc",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "oculta": true
+    },
+    "Cliente Cuenta Contable": {
+      "field": "clienteCuentaContable",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "oculta": true
+    },
+    "clasificacion1": {
+      "field": "clasificacion1",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 1",
+      "labelSlot": "cliente.clasificacion1"
+    },
+    "clasificacion2": {
+      "field": "clasificacion2",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 2",
+      "labelSlot": "cliente.clasificacion2"
+    },
+    "clasificacion3": {
+      "field": "clasificacion3",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 3",
+      "labelSlot": "cliente.clasificacion3"
+    },
+    "clasificacion4": {
+      "field": "clasificacion4",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 4",
+      "labelSlot": "cliente.clasificacion4"
+    },
+    "Cliente Rep de Venta": {
+      "field": "clienteRepDeVenta",
+      "dataType": "text",
+      "columnClass": "Representantes",
+      "filtro": "lista"
+    },
+    "Cliente Crédito Autorizado (MXN)": {
+      "field": "creditoGranTotalMxn",
+      "dataType": "currency",
+      "columnClass": "Clientes"
+    },
+    "Cliente Colonia": {
+      "field": "clienteColonia",
+      "dataType": "text",
+      "columnClass": "Dirección",
+      "oculta": true
+    },
+    "Cliente Delegación": {
+      "field": "clienteDelegacion",
+      "dataType": "text",
+      "columnClass": "Dirección",
+      "oculta": true
+    },
+    "Cliente Ciudad": {
+      "field": "clienteCiudad",
+      "dataType": "text",
+      "columnClass": "Dirección",
+      "oculta": true
+    },
+    "Cliente Estado": {
+      "field": "clienteEstado",
+      "dataType": "text",
+      "columnClass": "Dirección",
+      "oculta": true
+    },
+    "Cliente ID": {
+      "field": "clienteId",
+      "dataType": "text",
+      "columnClass": "Clientes",
+      "oculta": true
+    },
+    "Factura Rep de Venta": {
+      "field": "facturaRepDeVenta",
+      "dataType": "text",
+      "columnClass": "Representantes",
+      "filtro": "lista"
+    },
+    "Cliente Rep de Cobranza": {
+      "field": "facturaRepDeCobranza",
+      "dataType": "text",
+      "columnClass": "Representantes",
+      "filtro": "lista"
+    },
+    "Factura Observaciones en CFDI": {
+      "field": "observacionesEnCfdi",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "anchoMinimo": 240
+    },
+    "Factura Moneda": {
+      "field": "facturaMoneda",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "filtro": "lista"
+    },
+    "Factura Tipo de Cambio": {
+      "field": "facturaTipoDeCambio",
+      "dataType": "number",
+      "columnClass": "Facturas"
+    },
+    "Factura Gran Total (Moneda Original)": {
+      "field": "facturaGranTotalOriginal",
+      "dataType": "currency",
+      "columnClass": "Facturas",
+      "currencyField": "facturaMoneda"
+    },
+    "Bodega Nombre": {
+      "field": "bodegaNombre",
+      "dataType": "text",
+      "columnClass": "Bodegas",
+      "filtro": "lista"
+    },
+    "Bodega ID": {
+      "field": "bodegaId",
+      "dataType": "text",
+      "columnClass": "Bodegas",
+      "oculta": true
+    },
+    "Factura UUID": {
+      "field": "facturaUuid",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "oculta": true
+    },
+    "Venta ID": {
+      "field": "ventaId",
+      "dataType": "text",
+      "columnClass": "Facturas",
+      "oculta": true
+    }
+  },
+  "reportTypes": {
+    "factura": [
+      "Tipo de Renglón",
+      "Pago Fecha",
+      "Banco Nombre",
+      "Banco Transacción ID",
+      "Cliente Nombre Comercial",
+      "Factura Serie y Folio",
+      "Pago Gran Total (MXN)",
+      "Pago Tasa",
+      "Factura Gran Total (MXN)",
+      "Factura Estatus",
+      "Factura Saldo Actual",
+      "Factura Fecha",
+      "Factura Fecha de Captura",
+      "Factura Método de Pago",
+      "Factura Uso CFDI",
+      "Banco Forma de Pago",
+      "Banco Moneda",
+      "Banco Tipo de Cambio",
+      "Importe sin Descuento (MXN)",
+      "Descuento Monto (MXN)",
+      "Importe con Descuento (MXN)",
+      "IVA (MXN)",
+      "IEPS (MXN)",
+      "IVA Retenido (MXN)",
+      "ISR Retenido (MXN)",
+      "Costo Directo (Subtotal) (MXN)",
+      "Ganancia Bruta (MXN)",
+      "Costo Tasa",
+      "Margen Tasa",
+      "Cliente Razón Social",
+      "Cliente RFC",
+      "Cliente Cuenta Contable",
+      "clasificacion1",
+      "clasificacion2",
+      "clasificacion3",
+      "clasificacion4",
+      "Cliente Rep de Venta",
+      "Cliente Crédito Autorizado (MXN)",
+      "Cliente Colonia",
+      "Cliente Delegación",
+      "Cliente Ciudad",
+      "Cliente Estado",
+      "Cliente ID",
+      "Factura Rep de Venta",
+      "Cliente Rep de Cobranza",
+      "Factura Observaciones en CFDI",
+      "Factura Moneda",
+      "Factura Tipo de Cambio",
+      "Factura Gran Total (Moneda Original)",
+      "Bodega Nombre",
+      "Bodega ID",
+      "Factura UUID",
+      "Venta ID"
+    ],
+    "concepto": [
+      "Tipo de Renglón",
+      "Pago Fecha",
+      "Banco Nombre",
+      "Banco Transacción ID",
+      "Cliente Nombre Comercial",
+      "Factura Serie y Folio",
+      "Pago Gran Total (MXN)",
+      "Pago Tasa",
+      "Factura Gran Total (MXN)",
+      "Factura Estatus",
+      "Factura Saldo Actual",
+      "Factura Fecha",
+      "Factura Fecha de Captura",
+      "Factura Método de Pago",
+      "Factura Uso CFDI",
+      "Banco Forma de Pago",
+      "Banco Moneda",
+      "Banco Tipo de Cambio",
+      "Concepto SKU",
+      "Concepto Marca",
+      "Concepto Nombre",
+      "Concepto Nombre Completo",
+      "Concepto Presentación",
+      "Concepto Cuenta Contable",
+      "categoriadeProducto1",
+      "categoriadeProducto2",
+      "categoriadeProducto3",
+      "categoriadeProducto4",
+      "Concepto Clave de Producto o Servicio",
+      "Concepto Cantidad",
+      "Concepto Unidad de Venta",
+      "Concepto Unidad de Contenido",
+      "Concepto Contenido Unitario",
+      "Concepto Contenido Subtotal",
+      "Concepto Precio Unitario",
+      "Concepto Tipo",
+      "Concepto Método de Adquisición",
+      "Costo Directo (Unitario) (MXN)",
+      "Importe sin Descuento (MXN)",
+      "Descuento Monto (MXN)",
+      "Importe con Descuento (MXN)",
+      "IVA (MXN)",
+      "IEPS (MXN)",
+      "IVA Retenido (MXN)",
+      "ISR Retenido (MXN)",
+      "Costo Directo (Subtotal) (MXN)",
+      "Ganancia Bruta (MXN)",
+      "Costo Tasa",
+      "Margen Tasa",
+      "Cliente Razón Social",
+      "Cliente RFC",
+      "Cliente Cuenta Contable",
+      "clasificacion1",
+      "clasificacion2",
+      "clasificacion3",
+      "clasificacion4",
+      "Cliente Rep de Venta",
+      "Cliente Crédito Autorizado (MXN)",
+      "Cliente Colonia",
+      "Cliente Delegación",
+      "Cliente Ciudad",
+      "Cliente Estado",
+      "Cliente ID",
+      "Factura Rep de Venta",
+      "Cliente Rep de Cobranza",
+      "Factura Observaciones en CFDI",
+      "Factura Moneda",
+      "Factura Tipo de Cambio",
+      "Factura Gran Total (Moneda Original)",
+      "Bodega Nombre",
+      "Bodega ID",
+      "Factura UUID",
+      "Venta ID"
+    ]
+  }
+}

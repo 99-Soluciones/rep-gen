@@ -10,7 +10,7 @@ import { LoggerService } from '../common/logger/logger.service';
 @Injectable()
 export class AuthService {
   private readonly master_key: string;
-  private readonly isProduction: boolean;
+  private readonly isDevelopment: boolean;
   constructor(
     private jwtService: JwtService,
     private fileMakerService: FileMakerService,
@@ -18,8 +18,9 @@ export class AuthService {
     private configService: ConfigService,
   ) {
     this.master_key = this.configService.get<string>('MASTER_KEY') ?? '';
-    this.isProduction =
-      this.configService.get<string>('NODE_ENV') === 'production';
+    // Lista blanca: si NODE_ENV falta o trae un typo, la master key queda apagada.
+    this.isDevelopment =
+      this.configService.get<string>('NODE_ENV') === 'development';
   }
   /**
    * De momento, simula la validación de un token proporcionado por FileMaker. En una implementación real,
@@ -33,12 +34,26 @@ export class AuthService {
     dbName: string,
   ): Promise<ValidateTokenResult> {
     try {
-      // La master key es solo para desarrollo: emite un JWT para cualquier tenant.
-      if (!this.isProduction && this.master_key && token === this.master_key) {
+      // Solo bases de FM_DATABASES, con su nombre canónico (las cachés por
+      // tenant usan el nombre del JWT). Mismo 401 que un token inválido para
+      // no revelar qué bases existen.
+      const canonicalDb = this.fileMakerService.resolveDatabase(dbName);
+      if (!canonicalDb) {
+        this.logger.warn('Login con una base no permitida', { tenant: dbName });
+        throw new UnauthorizedException(
+          'Token no válido o no encontrado en FileMaker',
+        );
+      }
+      dbName = canonicalDb;
+
+      // La master key es solo para desarrollo: emite un JWT para cualquier tenant permitido.
+      if (this.isDevelopment && this.master_key && token === this.master_key) {
+        // id 0 = sin usuario en FileMaker (sus vistas no chocan con las de nadie).
+        // Los permisos se deciden por role, nunca por id.
         const payload = {
-          id: 2,
+          id: 0,
           name: 'Developer',
-          role: 'api_user',
+          role: 'dev',
           tenant: dbName,
         };
         const accessToken = await this.jwtService.signAsync(payload);
@@ -113,6 +128,24 @@ export class AuthService {
           apiAuthFieldMapJson.data.id_usuario
         ],
       );
+      // Number('') es 0: un id_usuario vacío nunca debe parecerse al id del DEV.
+      if (!Number.isInteger(userID) || userID <= 0) {
+        throw new UnauthorizedException('El token no tiene un usuario válido');
+      }
+
+      // Borrar ANTES de firmar es el canje: FileMaker solo deja borrar un
+      // registro una vez, así que de dos peticiones simultáneas con el mismo
+      // token solo una obtiene el JWT. Si no se pudo borrar, no hay sesión.
+      try {
+        await this.fileMakerService.deleteRecord(dbName, 'api_auth', recordID);
+      } catch (delError) {
+        this.logger.error(
+          'No se pudo canjear (borrar) el token en FileMaker',
+          delError as Error,
+          { tenant: dbName, recordId: recordID },
+        );
+        throw new UnauthorizedException('Token ya utilizado o no canjeable');
+      }
 
       const payload = {
         id: userID,
@@ -122,19 +155,6 @@ export class AuthService {
       };
 
       const accessToken = await this.jwtService.signAsync(payload);
-
-      try {
-        await this.fileMakerService.deleteRecord(dbName, 'api_auth', recordID);
-      } catch (delError) {
-        this.logger.error(
-          'Error al eliminar el token validado en FileMaker',
-          delError as Error,
-          {
-            tenant: dbName,
-            recordId: recordID,
-          },
-        );
-      }
 
       return {
         accessToken,

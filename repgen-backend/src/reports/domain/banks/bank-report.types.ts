@@ -30,10 +30,13 @@ export interface BankMappedRecord {
   };
   ingreso: {
     notaCreditoSerieFolio: string;
+    notaUuid: string;
     estado: string;
     estadoAlt: string;
   };
   egreso: {
+    notaCreditoSerieFolio: string;
+    notaUuid: string;
     estado: string;
     estadoAlt: string;
   };

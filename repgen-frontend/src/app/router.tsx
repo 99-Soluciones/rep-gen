@@ -17,9 +17,32 @@ import { hayTrabajoSinGuardar, salir } from "../shared/utils/salidaProtegida";
 const cargarBancos = () => import("../features/reports/banks/ReporteBancos");
 const cargarVentas = () => import("../features/reports/sales/ReporteVentas");
 const ReporteBancos = lazy(cargarBancos);
+const cargarCxc = () => import("../features/reports/receivables/ReporteCuentasPorCobrar");
+const cargarIngresos = () => import("../features/reports/cash-inflows/ReporteFlujoIngresos");
+const cargarBancosComplementos = () =>
+  import("../features/reports/bank-complements/ReporteBancosComplementos");
 const ReporteVentas = lazy(cargarVentas);
+const ReporteCuentasPorCobrar = lazy(cargarCxc);
+const ReporteFlujoIngresos = lazy(cargarIngresos);
+const cargarEgresos = () => import("../features/reports/cash-outflows/ReporteFlujoEgresos");
+const ReporteFlujoEgresos = lazy(cargarEgresos);
+const cargarComprasConceptos = () =>
+  import("../features/reports/purchase-items/ReporteComprasConceptos");
+const ReporteBancosComplementos = lazy(cargarBancosComplementos);
+const ReporteComprasConceptos = lazy(cargarComprasConceptos);
+const cargarCompras = () => import("../features/reports/purchases/ReporteCompras");
+const ReporteCompras = lazy(cargarCompras);
+const cargarCxp = () => import("../features/reports/payables/ReporteCuentasPorPagar");
+const ReporteCuentasPorPagar = lazy(cargarCxp);
 void cargarBancos().catch(() => {});
 void cargarVentas().catch(() => {});
+void cargarCxc().catch(() => {});
+void cargarIngresos().catch(() => {});
+void cargarEgresos().catch(() => {});
+void cargarBancosComplementos().catch(() => {});
+void cargarComprasConceptos().catch(() => {});
+void cargarCompras().catch(() => {});
+void cargarCxp().catch(() => {});
 
 const CargandoReporte = () => (
   <p role="status" className="p-6 text-sm text-gray-600">
@@ -76,10 +99,34 @@ const crearRouter = (reporteInicio: string | null) => {
       ),
       children: [
         { path: "/", element: <Navigate to={`/${rutaInicio || "bancos"}`} /> },
-        { path: "/bancos", element: <ReporteBancos /> },
+        { path: "/bancos", element: <Navigate to="/bancos/movimientos" replace /> },
+        { path: "/bancos/movimientos", element: <ReporteBancos /> },
+        { path: "/bancos/complementos", element: <ReporteBancosComplementos /> },
         { path: "/ventas", element: <Navigate to="/ventas/facturas" replace /> },
         { path: "/ventas/:reportType", element: <ReporteVentas /> },
-        { path: "/cuentas_por_cobrar", element: <ComingSoon /> },
+        {
+          path: "/cuentas_por_cobrar",
+          element: <Navigate to="/cuentas_por_cobrar/facturas" replace />,
+        },
+        { path: "/cuentas_por_cobrar/:reportType", element: <ReporteCuentasPorCobrar /> },
+        {
+          path: "/cuentas_por_pagar",
+          element: <Navigate to="/cuentas_por_pagar/facturas" replace />,
+        },
+        { path: "/cuentas_por_pagar/:reportType", element: <ReporteCuentasPorPagar /> },
+        {
+          path: "/flujo_efectivo_ingresos",
+          element: <Navigate to="/flujo_efectivo_ingresos/facturas" replace />,
+        },
+        { path: "/flujo_efectivo_ingresos/:reportType", element: <ReporteFlujoIngresos /> },
+        {
+          path: "/flujo_efectivo_egresos",
+          element: <Navigate to="/flujo_efectivo_egresos/facturas" replace />,
+        },
+        { path: "/flujo_efectivo_egresos/:reportType", element: <ReporteFlujoEgresos /> },
+        { path: "/compras", element: <Navigate to="/compras/general" replace /> },
+        { path: "/compras/general", element: <ReporteCompras /> },
+        { path: "/compras/conceptos", element: <ReporteComprasConceptos /> },
         { path: "/inventarios", element: <ComingSoon /> },
         {
           path: "*",

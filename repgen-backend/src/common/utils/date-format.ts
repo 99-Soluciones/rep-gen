@@ -45,3 +45,15 @@ export class DateFormatUtils {
     return Math.floor(timeDiff / (1000 * 3600 * 24));
   }
 }
+
+/** Hoy en México (YYYY-MM-DD). */
+export const hoyEnMexico = (ahora = new Date()): string =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(
+    ahora,
+  );
+
+/** YYYY-MM-DD -> MM/DD/YYYY, el formato de fecha que espera el find de FileMaker. */
+export const toFileMakerDate = (isoDate: string): string => {
+  const [year, month, day] = isoDate.split('-');
+  return `${month}/${day}/${year}`;
+};

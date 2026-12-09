@@ -1,0 +1,256 @@
+{
+  "columns": {
+    "Banco Fecha": {
+      "field": "bancoFecha",
+      "dataType": "date",
+      "columnClass": "Bancos"
+    },
+    "Banco Transacción ID": {
+      "field": "bancoFolioTransaccion",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Nombre": {
+      "field": "bancoNombre",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Bancos"
+    },
+    "Banco Número de Cuenta": {
+      "field": "bancoNumeroCuenta",
+      "dataType": "text",
+      "filtro": "lista",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Cuenta Contable": {
+      "field": "bancoCuentaContable",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Moneda": {
+      "field": "bancoMoneda",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Bancos"
+    },
+    "Banco Tipo de Cambio": {
+      "field": "bancoTipoDeCambio",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Forma de Pago": {
+      "field": "bancoFormaPago",
+      "dataType": "text",
+      "filtro": "lista",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Concepto": {
+      "field": "bancoConcepto",
+      "dataType": "text",
+      "anchoMinimo": 240,
+      "columnClass": "Bancos"
+    },
+    "Banco Abono": {
+      "field": "bancoAbono",
+      "dataType": "currency",
+      "currencyField": "bancoMoneda",
+      "columnClass": "Bancos"
+    },
+    "Banco Cargo": {
+      "field": "bancoCargo",
+      "dataType": "currency",
+      "currencyField": "bancoMoneda",
+      "columnClass": "Bancos"
+    },
+    "Banco Saldo Resultante": {
+      "field": "bancoSaldoResultante",
+      "dataType": "currency",
+      "currencyField": "bancoMoneda",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Saldo por Identificar": {
+      "field": "bancoSaldoPorIdentificar",
+      "dataType": "currency",
+      "currencyField": "bancoMoneda",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Saldo por Complementar": {
+      "field": "bancoSaldoPorComplementar",
+      "dataType": "currency",
+      "currencyField": "bancoMoneda",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Texto al Complementar": {
+      "field": "bancoTextoComplemento",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Tipo de Transacción": {
+      "field": "tipoTransaccion",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Conciliación"
+    },
+    "Conciliación Estado": {
+      "field": "conciliacionEstado",
+      "dataType": "text",
+      "filtro": "lista",
+      "oculta": true,
+      "columnClass": "Conciliación"
+    },
+    "Conciliación Monto Total": {
+      "field": "conciliacionMontoTotal",
+      "dataType": "currency",
+      "columnClass": "Conciliación"
+    },
+    "Conciliación Monto Complementado": {
+      "field": "conciliacionMontoComplementado",
+      "dataType": "currency",
+      "oculta": true,
+      "columnClass": "Conciliación"
+    },
+    "Conciliación Saldo por Complementar": {
+      "field": "conciliacionSaldoPorComplementar",
+      "dataType": "currency",
+      "columnClass": "Conciliación"
+    },
+    "Cliente/Proveedor ID": {
+      "field": "clienteProveedorId",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Clientes/Proveedores"
+    },
+    "Banco Transferencia ID": {
+      "field": "bancoTransferenciaId",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Cliente/Proveedor Nombre Comercial": {
+      "field": "clienteProveedor",
+      "dataType": "text",
+      "columnClass": "Clientes/Proveedores"
+    },
+    "Cliente/Proveedor Razón Social": {
+      "field": "clienteProveedorRazonSocial",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Clientes/Proveedores"
+    },
+    "Cliente/Proveedor RFC": {
+      "field": "clienteProveedorRfc",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Clientes/Proveedores"
+    },
+    "Pago Gran Total (MXN)": {
+      "field": "pagoGranTotalMxn",
+      "dataType": "currency",
+      "columnClass": "Pagos"
+    },
+    "Pago Fecha": {
+      "field": "pagoFecha",
+      "dataType": "date",
+      "columnClass": "Pagos"
+    },
+    "Pago Periodo Fiscal": {
+      "field": "pagoPeriodoFiscal",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Pagos"
+    },
+    "Pago Folio": {
+      "field": "pagoFolio",
+      "dataType": "text",
+      "columnClass": "Pagos"
+    },
+    "Pago UUID": {
+      "field": "pagoUuid",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Pagos"
+    },
+    "Factura Serie y Folio": {
+      "field": "facturaSerieFolio",
+      "dataType": "text",
+      "columnClass": "Facturas"
+    },
+    "Factura Fecha": {
+      "field": "facturaFecha",
+      "dataType": "date",
+      "columnClass": "Facturas"
+    },
+    "Factura Gran Total (MXN)": {
+      "field": "facturaGranTotal",
+      "dataType": "currency",
+      "columnClass": "Facturas"
+    },
+    "Factura UUID": {
+      "field": "facturaUuid",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Facturas"
+    },
+    "Factura Método de Pago": {
+      "field": "facturaMetodoPago",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Facturas"
+    },
+    "Venta ID": {
+      "field": "ventaId",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Facturas"
+    }
+  },
+  "reportTypes": {
+    "default": [
+      "Banco Fecha",
+      "Banco Nombre",
+      "Banco Concepto",
+      "Banco Abono",
+      "Banco Cargo",
+      "Banco Moneda",
+      "Tipo de Transacción",
+      "Cliente/Proveedor Nombre Comercial",
+      "Pago Gran Total (MXN)",
+      "Pago Folio",
+      "Pago Fecha",
+      "Pago Periodo Fiscal",
+      "Factura Serie y Folio",
+      "Factura Fecha",
+      "Factura Gran Total (MXN)",
+      "Factura Método de Pago",
+      "Conciliación Monto Total",
+      "Conciliación Saldo por Complementar",
+      "Banco Transacción ID",
+      "Banco Número de Cuenta",
+      "Banco Cuenta Contable",
+      "Banco Tipo de Cambio",
+      "Banco Forma de Pago",
+      "Banco Saldo Resultante",
+      "Banco Saldo por Identificar",
+      "Banco Saldo por Complementar",
+      "Banco Texto al Complementar",
+      "Conciliación Estado",
+      "Conciliación Monto Complementado",
+      "Cliente/Proveedor ID",
+      "Banco Transferencia ID",
+      "Cliente/Proveedor Razón Social",
+      "Cliente/Proveedor RFC",
+      "Pago UUID",
+      "Factura UUID",
+      "Venta ID"
+    ]
+  }
+}

@@ -31,6 +31,8 @@ interface VentasSchema {
 
 const esquemaVentas = schema as VentasSchema;
 
+const FIJAS_IZQUIERDA = ["facturaSerie", "facturaFolio"];
+
 const constructorColumnas = new ColumnBuilder<VentasReportType, ReportSalesItemRecord>(
   esquemaVentas,
 );
@@ -40,10 +42,12 @@ export const construirColumnasVentas = (
   labelResolver?: LabelResolver,
 ): ColDef<ReportSalesItemRecord>[] => {
   return constructorColumnas.construirColumnas(reportType, labelResolver).map((columna) =>
-    // El folio es lo que se lee y se teclea al conciliar: queda fijo a la
-    // izquierda al desplazarse entre ~40-70 columnas. initialPinned (no pinned)
-    // para que "— Ninguna —" (resetColumnState) vuelva aquí y no pise lo que
-    // el usuario fije o suelte después.
-    columna.field === "facturaFolio" ? { ...columna, initialPinned: "left" } : columna,
+    // Serie y folio son lo que se lee y se teclea al conciliar: quedan fijos a
+    // la izquierda (en ese orden) al desplazarse entre ~40-70 columnas.
+    // initialPinned (no pinned) para que "Original" (resetColumnState) vuelva
+    // aquí y no pise lo que el usuario fije o suelte después.
+    FIJAS_IZQUIERDA.includes(columna.field ?? "")
+      ? { ...columna, initialPinned: "left" }
+      : columna,
   );
 };

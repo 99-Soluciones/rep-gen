@@ -11,9 +11,15 @@ describe('AuthService', () => {
   let service: AuthService;
 
   const mockJwtService = { signAsync: jest.fn() };
+  const allowed: Record<string, string> = {
+    testdb: 'testdb',
+    db: 'db',
+    dbempty: 'dbEmpty',
+  };
   const mockFileMakerService = {
     findRecords: jest.fn(),
     deleteRecord: jest.fn(),
+    resolveDatabase: (name: string) => allowed[name.toLowerCase()],
   };
   const mockLogger = {
     warn: jest.fn(),
@@ -33,6 +39,7 @@ describe('AuthService', () => {
           useValue: {
             get: jest.fn().mockImplementation((key: string) => {
               if (key === 'MASTER_KEY') return 'master-key-test';
+              if (key === 'NODE_ENV') return 'development';
               return null;
             }) as unknown as ConfigService,
           },
@@ -52,9 +59,9 @@ describe('AuthService', () => {
     const res = await service.validateTokenFileMaker(masterToken, dbName);
     expect(res.accessToken).toBe('signed-token');
     expect(res.user).toMatchObject({
-      id: 2,
+      id: 0,
       name: 'Developer',
-      role: 'api_user',
+      role: 'dev',
       tenant: dbName,
     });
   });
@@ -74,6 +81,50 @@ describe('AuthService', () => {
 
     await expect(
       productionService.validateTokenFileMaker('master-key-test', 'testdb'),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(mockJwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it('should reject a database outside FM_DATABASES without asking FileMaker, even with the master key', async () => {
+    const findRecords = jest.fn();
+    mockFileMakerService.findRecords = findRecords;
+
+    await expect(
+      service.validateTokenFileMaker('master-key-test', 'Otra Empresa'),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(
+      service.validateTokenFileMaker(
+        '77777777-7777-7777-7777-777777777777',
+        'Otra Empresa',
+      ),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
+    expect(findRecords).not.toHaveBeenCalled();
+    expect(mockJwtService.signAsync).not.toHaveBeenCalled();
+  });
+
+  it('should sign the JWT with the canonical database name', async () => {
+    mockJwtService.signAsync.mockResolvedValue('signed-token');
+
+    const res = await service.validateTokenFileMaker(
+      'master-key-test',
+      'DBEMPTY',
+    );
+    expect(res.user.tenant).toBe('dbEmpty');
+  });
+
+  it('should ignore the master key when NODE_ENV is unset', async () => {
+    const unsetConfig = {
+      get: (key: string) => ({ MASTER_KEY: 'master-key-test' })[key],
+    } as unknown as ConfigService;
+    const unsetService = new AuthService(
+      mockJwtService as unknown as JwtService,
+      mockFileMakerService as unknown as FileMakerService,
+      mockLogger as unknown as LoggerService,
+      unsetConfig,
+    );
+
+    await expect(
+      unsetService.validateTokenFileMaker('master-key-test', 'testdb'),
     ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(mockJwtService.signAsync).not.toHaveBeenCalled();
   });
@@ -145,6 +196,39 @@ describe('AuthService', () => {
     expect(res.user.id).toBe(45);
     expect(res.user.id).not.toBe('45');
   });
+
+  it.each(['', 0, 'abc'])(
+    'should reject without signing when id_usuario is %p',
+    async (badId) => {
+      mockFileMakerService.findRecords = jest.fn().mockResolvedValue({
+        response: {
+          data: [
+            {
+              fieldData: {
+                [apiAuthFieldMapJson.data.fecha_expiration]: new Date(
+                  Date.now() + 1000 * 60 * 60,
+                ).toISOString(),
+                [apiAuthFieldMapJson.data.nombre_usuario]: 'Sin id',
+                [apiAuthFieldMapJson.data.id_usuario]: badId,
+              },
+              recordId: '8',
+            },
+          ],
+        },
+      });
+      mockFileMakerService.deleteRecord = jest
+        .fn()
+        .mockResolvedValue(undefined);
+
+      await expect(
+        service.validateTokenFileMaker(
+          '88888888-8888-8888-8888-888888888888',
+          'testdb',
+        ),
+      ).rejects.toBeInstanceOf(UnauthorizedException);
+      expect(mockJwtService.signAsync).not.toHaveBeenCalled();
+    },
+  );
 
   it('should throw UnauthorizedException for invalid token format', async () => {
     const badToken = 'bad-token';
@@ -225,7 +309,7 @@ describe('AuthService', () => {
     ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
-  it('should return accessToken even if deleteRecord throws after sign', async () => {
+  it('should reject without signing if the token record cannot be deleted (already redeemed)', async () => {
     const token = '55555555-5555-5555-5555-555555555555';
     const dbName = 'testdb';
     const now = new Date(Date.now() + 1000 * 60 * 60).toISOString();
@@ -251,9 +335,10 @@ describe('AuthService', () => {
       .fn()
       .mockRejectedValue(new Error('delete failed'));
 
-    const res = await service.validateTokenFileMaker(token, dbName);
-    expect(res.accessToken).toBe('token-xyz');
+    await expect(
+      service.validateTokenFileMaker(token, dbName),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
     expect(mockFileMakerService.deleteRecord).toHaveBeenCalled();
-    expect(mockLogger.error).toHaveBeenCalled();
+    expect(mockJwtService.signAsync).not.toHaveBeenCalled();
   });
 });

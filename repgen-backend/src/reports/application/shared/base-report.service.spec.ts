@@ -12,7 +12,11 @@ import type {
   FileMakerCondition,
   FindRecordsResult,
 } from '../../../filemaker/ifilemaker';
-import { FileMakerService } from '../../../filemaker/filemaker.service';
+import {
+  FileMakerService,
+  type FmSessionUse,
+} from '../../../filemaker/filemaker.service';
+import { FM_PAGE_SIZE } from './report-query';
 
 class TestReportService extends BaseReportService<unknown, unknown> {}
 
@@ -38,7 +42,7 @@ describe('BaseReportService', () => {
     const findRecords = jest
       .fn<
         Promise<FindRecordsResult>,
-        [string, string, FileMakerCondition[], number?, number?]
+        [string, string, FileMakerCondition[], number?, number?, FmSessionUse?]
       >()
       .mockResolvedValue(findResult());
     const fileMakerService = { findRecords } as unknown as FileMakerService;
@@ -104,6 +108,35 @@ describe('BaseReportService', () => {
     expect(findRecords.mock.calls[0][2]).toEqual([{ date: FM_OCTOBER }]);
   });
 
+  it('queries FileMaker on the reports session', async () => {
+    const { service, findRecords } = makeService();
+
+    await service.fetchReport(OCTOBER, 'db', 123);
+
+    expect(findRecords.mock.calls[0][5]).toBe('reportes');
+  });
+
+  it('pages the find so a long range does not time out in FileMaker', async () => {
+    const { service, findRecords } = makeService();
+    const rows = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({
+        fieldData: {},
+        recordId: `${i}`,
+      }));
+    findRecords
+      .mockResolvedValueOnce(findResult(rows(FM_PAGE_SIZE)))
+      .mockResolvedValueOnce(findResult(rows(3)));
+
+    const result = await service.fetchReport(OCTOBER, 'db', 1);
+
+    expect(findRecords).toHaveBeenCalledTimes(2);
+    expect(findRecords.mock.calls.map((c) => [c[3], c[4]])).toEqual([
+      [1, FM_PAGE_SIZE],
+      [1 + FM_PAGE_SIZE, FM_PAGE_SIZE],
+    ]);
+    expect(result.data).toHaveLength(FM_PAGE_SIZE + 3);
+  });
+
   it('does not share cached results between users of the same tenant', async () => {
     const { service, findRecords } = makeService();
 
@@ -112,6 +145,16 @@ describe('BaseReportService', () => {
     await service.fetchReport(OCTOBER, 'db', 1);
 
     // user 2 must hit FileMaker with its own permissions; user 1's repeat is cached
+    expect(findRecords).toHaveBeenCalledTimes(2);
+  });
+
+  it('refresh skips the cache and replaces it', async () => {
+    const { service, findRecords } = makeService();
+
+    await service.fetchReport(OCTOBER, 'db', 1);
+    await service.fetchReport(OCTOBER, 'db', 1, true);
+    await service.fetchReport(OCTOBER, 'db', 1);
+
     expect(findRecords).toHaveBeenCalledTimes(2);
   });
 

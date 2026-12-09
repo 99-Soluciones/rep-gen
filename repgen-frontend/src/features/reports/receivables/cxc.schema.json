@@ -1,0 +1,281 @@
+{
+  "columns": {
+    "Fecha Corte": {
+      "field": "fechaCorte",
+      "dataType": "date",
+      "columnClass": "Corte"
+    },
+    "Tipo de Transacción": {
+      "field": "tipoTransaccion",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Corte"
+    },
+    "Cliente ID": {
+      "field": "clienteId",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Clientes"
+    },
+    "Cliente Nombre Comercial": {
+      "field": "cliente",
+      "dataType": "text",
+      "anchoMinimo": 220,
+      "columnClass": "Clientes"
+    },
+    "Cliente Razón Social": {
+      "field": "clienteRazonSocial",
+      "dataType": "text",
+      "columnClass": "Clientes"
+    },
+    "Cliente RFC": {
+      "field": "clienteRfc",
+      "dataType": "text",
+      "columnClass": "Clientes"
+    },
+    "Cliente Clasificación 1": {
+      "field": "clasificacion1",
+      "dataType": "text",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 1",
+      "labelSlot": "cliente.clasificacion1",
+      "columnClass": "Clientes"
+    },
+    "Cliente Clasificación 2": {
+      "field": "clasificacion2",
+      "dataType": "text",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 2",
+      "labelSlot": "cliente.clasificacion2",
+      "columnClass": "Clientes"
+    },
+    "Cliente Clasificación 3": {
+      "field": "clasificacion3",
+      "dataType": "text",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 3",
+      "labelSlot": "cliente.clasificacion3",
+      "columnClass": "Clientes"
+    },
+    "Cliente Clasificación 4": {
+      "field": "clasificacion4",
+      "dataType": "text",
+      "filtro": "lista",
+      "defaultHeader": "Cliente Clasificación 4",
+      "labelSlot": "cliente.clasificacion4",
+      "columnClass": "Clientes"
+    },
+    "Cliente Cuenta Contable": {
+      "field": "clienteCuentaContable",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Clientes"
+    },
+    "Cliente Rep de Venta": {
+      "field": "clienteRepDeVenta",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Representantes"
+    },
+    "Cliente Crédito Autorizado (MXN)": {
+      "field": "clienteCreditoAutorizado",
+      "dataType": "currency",
+      "columnClass": "Clientes"
+    },
+    "Cliente Rep de Cobranza": {
+      "field": "facturaRepDeCobranza",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Representantes"
+    },
+    "Venta ID": {
+      "field": "ventaId",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Facturas"
+    },
+    "Factura Serie y Folio": {
+      "field": "facturaSerieFolio",
+      "dataType": "text",
+      "columnClass": "Facturas"
+    },
+    "Factura Gran Total (MXN)": {
+      "field": "facturaGranTotal",
+      "dataType": "currency",
+      "columnClass": "Facturas"
+    },
+    "Factura UUID": {
+      "field": "facturaUuid",
+      "dataType": "text",
+      "oculta": true,
+      "columnClass": "Facturas"
+    },
+    "Factura Fecha": {
+      "field": "facturaFecha",
+      "dataType": "date",
+      "columnClass": "Facturas"
+    },
+    "Factura Método de Pago": {
+      "field": "facturaMetodoPago",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Facturas"
+    },
+    "Factura Días de Crédito": {
+      "field": "facturaDiasCredito",
+      "dataType": "number",
+      "columnClass": "Facturas"
+    },
+    "Factura Fecha Límite de Pago": {
+      "field": "facturaFechaVencimiento",
+      "dataType": "date",
+      "columnClass": "Facturas"
+    },
+    "Factura Estatus": {
+      "field": "facturaEstatus",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Facturas"
+    },
+    "Factura Días Vencida": {
+      "field": "facturaDiasVencida",
+      "dataType": "number",
+      "columnClass": "Facturas",
+      "oculta": true
+    },
+    "Factura Rep de Venta": {
+      "field": "facturaRepDeVenta",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Representantes"
+    },
+    "Factura Saldo Pendiente": {
+      "field": "facturaSaldoPendiente",
+      "dataType": "currency",
+      "columnClass": "Saldos"
+    },
+    "Factura Saldo Vencido": {
+      "field": "facturaSaldoVencido",
+      "dataType": "currency",
+      "columnClass": "Saldos"
+    },
+    "Factura Saldo por Vencer": {
+      "field": "facturaSaldoPorVencer",
+      "dataType": "currency",
+      "columnClass": "Saldos"
+    },
+    "Factura No Cobrar Gran Total": {
+      "field": "facturaNoCobrarGranTotal",
+      "dataType": "currency",
+      "columnClass": "No Cobrar"
+    },
+    "Factura No Cobrar IVA": {
+      "field": "facturaNoCobrarIva",
+      "dataType": "currency",
+      "columnClass": "No Cobrar"
+    },
+    "Factura No Cobrar IEPS": {
+      "field": "facturaNoCobrarIeps",
+      "dataType": "currency",
+      "columnClass": "No Cobrar"
+    },
+    "Factura No Cobrar Fecha": {
+      "field": "facturaNoCobrarFecha",
+      "dataType": "date",
+      "columnClass": "No Cobrar"
+    },
+    "Banco Transacción ID": {
+      "field": "bancoFolioTransaccion",
+      "dataType": "number",
+      "oculta": true,
+      "columnClass": "Bancos"
+    },
+    "Banco Nombre": {
+      "field": "bancoNombre",
+      "dataType": "text",
+      "filtro": "lista",
+      "columnClass": "Bancos"
+    },
+    "Banco Cuenta Contable": {
+      "field": "bancoCuentaContable",
+      "dataType": "text",
+      "columnClass": "Bancos"
+    },
+    "Banco Fecha": {
+      "field": "bancoFecha",
+      "dataType": "date",
+      "columnClass": "Bancos"
+    },
+    "Banco Monto": {
+      "field": "bancoMonto",
+      "dataType": "currency",
+      "columnClass": "Bancos"
+    },
+    "Banco Concepto": {
+      "field": "bancoReferencia",
+      "dataType": "text",
+      "anchoMinimo": 240,
+      "columnClass": "Bancos"
+    },
+    "Banco Abono Saldo No Aplicado (En Contra)": {
+      "field": "abonoSaldoNoAplicado",
+      "dataType": "currency",
+      "columnClass": "Bancos"
+    },
+    "Banco Cargo Saldo No Aplicado (A Favor)": {
+      "field": "cargoSaldoNoAplicado",
+      "dataType": "currency",
+      "columnClass": "Bancos"
+    },
+    "Banco Abono Monto sin Identificar": {
+      "field": "abonoMontoSinIdentificar",
+      "dataType": "currency",
+      "columnClass": "Bancos"
+    }
+  },
+  "reportTypes": {
+    "default": [
+      "Fecha Corte",
+      "Tipo de Transacción",
+      "Cliente ID",
+      "Cliente Nombre Comercial",
+      "Cliente Razón Social",
+      "Cliente RFC",
+      "Cliente Clasificación 1",
+      "Cliente Clasificación 2",
+      "Cliente Clasificación 3",
+      "Cliente Clasificación 4",
+      "Cliente Cuenta Contable",
+      "Cliente Rep de Venta",
+      "Cliente Crédito Autorizado (MXN)",
+      "Cliente Rep de Cobranza",
+      "Venta ID",
+      "Factura Serie y Folio",
+      "Factura Gran Total (MXN)",
+      "Factura UUID",
+      "Factura Fecha",
+      "Factura Método de Pago",
+      "Factura Días de Crédito",
+      "Factura Fecha Límite de Pago",
+      "Factura Estatus",
+      "Factura Días Vencida",
+      "Factura Rep de Venta",
+      "Factura Saldo Pendiente",
+      "Factura Saldo Vencido",
+      "Factura Saldo por Vencer",
+      "Factura No Cobrar Gran Total",
+      "Factura No Cobrar IVA",
+      "Factura No Cobrar IEPS",
+      "Factura No Cobrar Fecha",
+      "Banco Transacción ID",
+      "Banco Nombre",
+      "Banco Cuenta Contable",
+      "Banco Fecha",
+      "Banco Monto",
+      "Banco Concepto",
+      "Banco Abono Saldo No Aplicado (En Contra)",
+      "Banco Cargo Saldo No Aplicado (A Favor)",
+      "Banco Abono Monto sin Identificar"
+    ]
+  }
+}

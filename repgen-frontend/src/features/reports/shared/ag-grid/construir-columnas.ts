@@ -3,6 +3,7 @@ import type { CellClassParams, CellClassRules, ColDef } from "ag-grid-community"
 import FloatingFilterConLimpiar from "../TablaDinamica/FloatingFilterConLimpiar";
 import FiltroLista from "../TablaDinamica/FiltroLista";
 import FloatingFiltroLista from "../TablaDinamica/FloatingFiltroLista";
+import FechaFiltroGrid from "../TablaDinamica/FechaFiltroGrid";
 import {
   esNegativo,
   formatearMoneda,
@@ -67,9 +68,7 @@ const esRotuloTotal = ({ node, value }: { node: CellClassParams["node"] | null; 
 const reglasCelda: CellClassRules = { "rotulo-total": esRotuloTotal };
 
 /**
- * El rótulo se escribe tal cual en cualquier columna. Sin esto, una columna de
- * texto con números (Venta ID) la infiere AG Grid como numérica y su
- * formateador por defecto pinta "Invalid Number"; las de cifras lo pasarían
+ * El rótulo se escribe tal cual en cualquier columna: las de cifras lo pasarían
  * por formatearMoneda. Pasa en cuanto una vista deja otra columna primera.
  */
 const conRotuloTotal = <TRowData>(columna: ColDef<TRowData>): ColDef<TRowData> => {
@@ -189,7 +188,7 @@ const construirColumnaPorTipo = <TRowData = DefaultRowData>(
     headerName,
     field: campoTipado,
     context: { claseColumna: metadatoResuelto.columnClass || "General" },
-    // "— Ninguna —" (resetColumnState) vuelve a este estado inicial.
+    // "Original" (resetColumnState) vuelve a este estado inicial.
     ...(metadatoResuelto.oculta ? { hide: true } : {}),
     ...(metadatoResuelto.anchoMinimo ? { minWidth: metadatoResuelto.anchoMinimo } : {}),
     cellClassRules: reglasCelda,
@@ -262,6 +261,8 @@ const construirColumnaPorTipo = <TRowData = DefaultRowData>(
         ...columnaBase,
         filter: "agDateColumnFilter",
         filterParams: dateFilterParams(placeholderFiltro),
+        // dd/mm/aaaa también en el menú del filtro (el nativo sigue al idioma del navegador).
+        dateComponent: FechaFiltroGrid,
         // Sin el botón de filtro al lado y con 170px: "dd/mm/aaaa" entra entero.
         suppressFloatingFilterButton: true,
         minWidth: Math.max(170, metadatoResuelto.anchoMinimo ?? 0),

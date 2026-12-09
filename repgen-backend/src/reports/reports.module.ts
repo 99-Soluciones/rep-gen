@@ -1,7 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ReportsController } from './presentation';
 import {
+  GetBankComplementsReportUseCase,
   GetBankReportUseCase,
+  GetCashInflowsReportUseCase,
+  GetCashOutflowsReportUseCase,
+  GetPayablesReportUseCase,
+  GetPurchaseItemsReportUseCase,
+  GetPurchasesReportUseCase,
+  GetReceivablesReportUseCase,
   GetSalesitemReportUseCase,
   GetSalesReportUseCase,
 } from './application';
@@ -21,8 +28,15 @@ import { LoggerModule } from '../common/logger/logger.module';
   controllers: [ReportsController],
   providers: [
     GetBankReportUseCase,
+    GetBankComplementsReportUseCase,
     GetSalesReportUseCase,
     GetSalesitemReportUseCase,
+    GetReceivablesReportUseCase,
+    GetCashInflowsReportUseCase,
+    GetCashOutflowsReportUseCase,
+    GetPurchaseItemsReportUseCase,
+    GetPurchasesReportUseCase,
+    GetPayablesReportUseCase,
   ],
 })
 export class ReportsModule {}
