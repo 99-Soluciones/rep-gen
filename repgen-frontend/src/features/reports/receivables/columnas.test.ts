@@ -3,10 +3,11 @@ import { construirColumnasCxc, construirColumnasCxcClientes } from "./columnas";
 import ejemplo from "../../../../../repgen-backend/docs/reports/fichas/receivables/api_response.json";
 
 describe("columnas de Cuentas por cobrar", () => {
-  it("hay una columna por cada llave del contrato", () => {
+  it("hay una columna por cada llave del contrato, menos los ID de ingreso y egreso", () => {
     const campos = construirColumnasCxc().map((c) => c.field);
+    const llaves = Object.keys(ejemplo.data[0]).filter((k) => k !== "ingresoId" && k !== "egresoId");
     // El orden de pantalla (por secciones) no es el de la respuesta.
-    expect([...campos].sort()).toEqual(Object.keys(ejemplo.data[0]).sort());
+    expect([...campos].sort()).toEqual(llaves.sort());
   });
 
   it("las clasificaciones usan el nombre del tenant", () => {

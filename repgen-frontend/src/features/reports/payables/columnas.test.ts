@@ -4,9 +4,10 @@ import proveedores from "../../../../../repgen-backend/src/reports/infrastructur
 import ejemplo from "../../../../../repgen-backend/docs/reports/fichas/payables/api_response.json";
 
 describe("columnas de Cuentas por pagar", () => {
-  it("hay una columna por cada llave del contrato", () => {
+  it("hay una columna por cada llave del contrato, menos los ID de ingreso y egreso", () => {
     const campos = construirColumnasCxp().map((c) => c.field);
-    expect([...campos].sort()).toEqual(Object.keys(ejemplo.data[0]).sort());
+    const llaves = Object.keys(ejemplo.data[0]).filter((k) => k !== "ingresoId" && k !== "egresoId");
+    expect([...campos].sort()).toEqual(llaves.sort());
   });
 
   it("empiezan visibles el tipo, el proveedor, la factura y los saldos", () => {

@@ -231,18 +231,6 @@
       "field": "abonoMontoSinIdentificar",
       "dataType": "currency",
       "columnClass": "Bancos"
-    },
-    "Ingreso ID": {
-      "field": "ingresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
-    },
-    "Egreso ID": {
-      "field": "egresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
     }
   },
   "reportTypes": {
@@ -287,9 +275,7 @@
       "Banco Concepto",
       "Banco Abono Saldo No Aplicado (En Contra)",
       "Banco Cargo Saldo No Aplicado (A Favor)",
-      "Banco Abono Monto sin Identificar",
-      "Ingreso ID",
-      "Egreso ID"
+      "Banco Abono Monto sin Identificar"
     ]
   }
 }

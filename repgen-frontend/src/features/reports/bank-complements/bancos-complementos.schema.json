@@ -100,18 +100,6 @@
       "filtro": "lista",
       "columnClass": "Conciliación"
     },
-    "Ingreso ID": {
-      "field": "ingresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
-    },
-    "Egreso ID": {
-      "field": "egresoId",
-      "dataType": "number",
-      "oculta": true,
-      "columnClass": "Bancos"
-    },
     "Conciliación Estado": {
       "field": "conciliacionEstado",
       "dataType": "text",
@@ -254,8 +242,6 @@
       "Banco Saldo por Identificar",
       "Banco Saldo por Complementar",
       "Banco Texto al Complementar",
-      "Ingreso ID",
-      "Egreso ID",
       "Conciliación Estado",
       "Conciliación Monto Complementado",
       "Cliente/Proveedor ID",
