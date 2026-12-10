@@ -36,8 +36,6 @@ export interface ReportColumnMeta {
   currencyField?: string;
   /** Solo texto: "lista" se filtra marcando valores en vez de escribirlos. */
   filtro?: "lista";
-  /** Empieza oculta: datos técnicos (ids, RFC) que no van en la primera pantalla. */
-  oculta?: boolean;
   /** Ancho mínimo en px, para textos que se leen enteros (Concepto). */
   anchoMinimo?: number;
 }
@@ -188,8 +186,6 @@ const construirColumnaPorTipo = <TRowData = DefaultRowData>(
     headerName,
     field: campoTipado,
     context: { claseColumna: metadatoResuelto.columnClass || "General" },
-    // "Original" (resetColumnState) vuelve a este estado inicial.
-    ...(metadatoResuelto.oculta ? { hide: true } : {}),
     ...(metadatoResuelto.anchoMinimo ? { minWidth: metadatoResuelto.anchoMinimo } : {}),
     cellClassRules: reglasCelda,
     filterParams: textFilterParams(placeholderFiltro),

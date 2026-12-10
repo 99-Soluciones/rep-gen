@@ -28,13 +28,6 @@ describe("columnas de Flujo de efectivo - Egresos", () => {
     );
   });
 
-  it("los datos técnicos empiezan ocultos", () => {
-    const ocultas = construirColumnasEgresos("factura")
-      .filter((c) => c.hide)
-      .map((c) => c.field);
-    expect(ocultas).toEqual(["proveedorRfc", "proveedorCuentaContable", "facturaObservaciones", "facturaUuid"]);
-  });
-
   it("las categorías del artículo toman su encabezado del tenant", () => {
     const columnas = construirColumnasEgresos("concepto", (slot) =>
       slot === "articulo.categoria1" ? "Línea" : undefined,

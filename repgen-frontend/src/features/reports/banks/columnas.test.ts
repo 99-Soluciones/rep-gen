@@ -14,8 +14,7 @@ describe("columnas de Bancos", () => {
     ]);
   });
 
-  it("los datos técnicos empiezan ocultos y el resto visible", () => {
-    const ocultas = columnasBancos.filter((c) => c.hide).map((c) => c.field);
-    expect(ocultas).toEqual(["idTransaccionBanco", "rfc", "cuentaContable"]);
+  it("todas las columnas empiezan visibles: cada usuario decide qué oculta", () => {
+    expect(columnasBancos.filter((c) => c.hide)).toEqual([]);
   });
 });

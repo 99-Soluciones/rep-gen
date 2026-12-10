@@ -14,7 +14,6 @@
     "Cliente ID": {
       "field": "clienteId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Clientes"
     },
     "Cliente Nombre Comercial": {
@@ -68,7 +67,6 @@
     "Cliente Cuenta Contable": {
       "field": "clienteCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Clientes"
     },
     "Cliente Rep de Venta": {
@@ -91,7 +89,6 @@
     "Venta ID": {
       "field": "ventaId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Serie y Folio": {
@@ -107,7 +104,6 @@
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Fecha": {
@@ -140,8 +136,7 @@
     "Factura Días Vencida": {
       "field": "facturaDiasVencida",
       "dataType": "number",
-      "columnClass": "Facturas",
-      "oculta": true
+      "columnClass": "Facturas"
     },
     "Factura Rep de Venta": {
       "field": "facturaRepDeVenta",
@@ -187,7 +182,6 @@
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Nombre": {

@@ -16,14 +16,6 @@ describe("columnas de Compras por concepto", () => {
     ]);
   });
 
-  it("19 columnas visibles; RFC, UUID, banco y categorías empiezan ocultas", () => {
-    expect(columnas.filter((c) => !c.hide)).toHaveLength(19);
-    const ocultas = columnas.filter((c) => c.hide).map((c) => c.field);
-    expect(ocultas).toEqual(
-      expect.arrayContaining(["proveedorRfc", "facturaUuid", "bancoNombre", "categoriadeProducto1"]),
-    );
-  });
-
   it("trae una columna por cada campo del contrato", () => {
     expect(columnas).toHaveLength(45);
   });

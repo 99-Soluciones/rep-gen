@@ -8,7 +8,6 @@
     "Banco Transacción ID": {
       "field": "idTransaccionBanco",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Nombre": {
@@ -49,7 +48,6 @@
     "Cliente/Proveedor RFC": {
       "field": "rfc",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Clientes/Proveedores"
     },
     "Banco Abono": {
@@ -102,7 +100,6 @@
     "Banco Cuenta Contable": {
       "field": "cuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Texto al Complementar": {

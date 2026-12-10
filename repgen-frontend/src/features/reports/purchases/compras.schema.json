@@ -95,37 +95,31 @@
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Representantes"
     },
     "Proveedor Razón Social": {
       "field": "proveedorRazonSocial",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",
       "dataType": "text",
-      "oculta": true,
       "anchoMinimo": 240,
       "columnClass": "Facturas"
     },
@@ -133,40 +127,34 @@
       "field": "bancoNumeroCuenta",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Tipo de Cambio": {
       "field": "facturaTipoDeCambio",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
       "dataType": "currency",
       "currencyField": "facturaMoneda",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "IEPS (MXN)": {
       "field": "iepsMxn",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Importes"
     },
     "Bodega Nombre": {
       "field": "bodegaNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bodegas"
     }
   },
