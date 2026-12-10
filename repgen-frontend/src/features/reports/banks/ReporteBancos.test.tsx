@@ -96,6 +96,7 @@ vi.mock("../../../shared/utils/fechas", async (importOriginal) => ({
 }));
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import ReporteBancos from "./ReporteBancos";
 
 describe("ReporteBancos", () => {
@@ -105,7 +106,7 @@ describe("ReporteBancos", () => {
   });
 
   it("renderiza filtros y tabla y consulta el endpoint de bancos", async () => {
-    render(<ReporteBancos />);
+    render(<ReporteBancos />, { wrapper: MemoryRouter });
 
     await waitFor(() => expect(obtenerReporteMock).toHaveBeenCalled(), {
       timeout: 500,

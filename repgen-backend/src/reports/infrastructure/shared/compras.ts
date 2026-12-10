@@ -27,7 +27,7 @@ export interface CamposComprobante {
 
 /**
  * Comprobante de la compra. Marcada "sin comprobante" o sin comprobante
- * enlazado: el texto va en serie-folio y no hay fecha. Con comprobante, es XML
+ * enlazado: el texto va en serie-folio y no hay fecha. Con comprobante, es CFDI
  * si el CFDI trae serie o folio; si no, es un PDF enlazado.
  */
 export function comprobanteCompra(
@@ -42,7 +42,7 @@ export function comprobanteCompra(
     texto(f[c.sinComprobante]) === '1'
       ? 'Sin comprobante'
       : texto(f[c.faltaComprobante]) === '1'
-        ? 'Falta comprobante'
+        ? 'Pendiente'
         : null;
   if (sinDocumento)
     return {
@@ -56,7 +56,7 @@ export function comprobanteCompra(
       unaLinea(f[c.comprobanteSerieFolio]).replace(' - ', '-') || null,
     facturaFecha: fecha(f[c.comprobanteFecha]),
     facturaTipoComprobante:
-      texto(f[c.serie]) || texto(f[c.folio]) ? 'XML' : 'PDF',
+      texto(f[c.serie]) || texto(f[c.folio]) ? 'CFDI' : 'PDF',
   };
 }
 

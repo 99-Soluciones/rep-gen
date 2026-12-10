@@ -18,7 +18,6 @@ interface CxcColumnMeta {
   field: string;
   dataType: AgGridDataType;
   filtro?: "lista";
-  oculta?: boolean;
   anchoMinimo?: number;
   /** Sección: agrupa en el modal Columnas y en la franja sobre los encabezados. */
   columnClass: string;

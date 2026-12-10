@@ -4,6 +4,7 @@ import EncabezadoReporte from "../shared/EncabezadoReporte";
 import TablaDinamica from "../shared/TablaDinamica/TablaDinamica";
 import PanelKpiLateral from "../shared/PanelKpiLateral";
 import { estadoCifras } from "../shared/estadoCifras";
+import { useLocation } from "react-router-dom";
 import { useReporteBase } from "../shared/useReporteBase";
 import { useReporteGrid } from "../shared/useReporteGrid";
 import { usePreferenciaLocal } from "../shared/usePreferenciaLocal";
@@ -54,6 +55,7 @@ const ReporteComprasConceptos = () => {
   const base = useReporteBase<ReportPurchaseItemRecord>({
     endpoint: ENDPOINT,
     onError: onErrorReporte,
+    rangoInicial: useLocation().state?.rango,
   });
   const { datos, estaCargando, error, reintentar, aplicarRango } = base;
   const { getLabel } = useColumnLabels();
@@ -95,7 +97,12 @@ const ReporteComprasConceptos = () => {
         titulo="Reporte de Compras"
         tituloPagina="Compras | Conceptos"
         encabezadoExtra={
-          <TabsVentas reportType="conceptos" rutaBase={RUTA_COMPRAS} pestanas={PESTANAS_COMPRAS} />
+          <TabsVentas
+            reportType="conceptos"
+            rango={{ desde: base.fechaDesde, hasta: base.fechaHasta }}
+            rutaBase={RUTA_COMPRAS}
+            pestanas={PESTANAS_COMPRAS}
+          />
         }
       />
 

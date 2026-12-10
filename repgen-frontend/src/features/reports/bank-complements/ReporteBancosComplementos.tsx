@@ -4,6 +4,7 @@ import EncabezadoReporte from "../shared/EncabezadoReporte";
 import TablaDinamica from "../shared/TablaDinamica/TablaDinamica";
 import PanelKpiLateral from "../shared/PanelKpiLateral";
 import { estadoCifras } from "../shared/estadoCifras";
+import { useLocation } from "react-router-dom";
 import { useReporteBase } from "../shared/useReporteBase";
 import { useReporteGrid } from "../shared/useReporteGrid";
 import { usePreferenciaLocal } from "../shared/usePreferenciaLocal";
@@ -49,6 +50,7 @@ const ReporteBancosComplementos = () => {
   const base = useReporteBase<ReportBankComplementRecord>({
     endpoint: ENDPOINT,
     onError: onErrorReporte,
+    rangoInicial: useLocation().state?.rango,
   });
   const { datos, estaCargando, error, reintentar, aplicarRango } = base;
 
@@ -91,7 +93,12 @@ const ReporteBancosComplementos = () => {
         titulo="Reporte de Bancos"
         tituloPagina="Bancos | Complementos"
         encabezadoExtra={
-          <TabsVentas reportType="complementos" rutaBase={RUTA_BANCOS} pestanas={PESTANAS_BANCOS} />
+          <TabsVentas
+            reportType="complementos"
+            rango={{ desde: base.fechaDesde, hasta: base.fechaHasta }}
+            rutaBase={RUTA_BANCOS}
+            pestanas={PESTANAS_BANCOS}
+          />
         }
       />
 

@@ -25,19 +25,16 @@
     "Proveedor ID": {
       "field": "proveedorId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Acuerdos": {
       "field": "proveedorAcuerdos",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Saldo Fiscal": {

@@ -24,24 +24,6 @@ describe("columnas de Flujo de efectivo - Ingresos", () => {
     expect(concepto).toEqual(expect.arrayContaining([...factura, "articuloSku", "cantidad", "metodoDeAdquisicion"]));
   });
 
-  it("los datos técnicos empiezan ocultos", () => {
-    const ocultas = construirColumnasIngresos("factura")
-      .filter((c) => c.hide)
-      .map((c) => c.field);
-    expect(ocultas).toEqual([
-      "clienteRfc",
-      "clienteCuentaContable",
-      "clienteColonia",
-      "clienteDelegacion",
-      "clienteCiudad",
-      "clienteEstado",
-      "clienteId",
-      "bodegaId",
-      "facturaUuid",
-      "ventaId",
-    ]);
-  });
-
   it("las clasificaciones toman su encabezado del tenant", () => {
     const columnas = construirColumnasIngresos("concepto", (slot) =>
       slot === "cliente.clasificacion1" ? "Canal" : undefined,

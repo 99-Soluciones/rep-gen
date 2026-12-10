@@ -94,7 +94,7 @@ Sin prefijo = campo de `poITM`.
 | 8  | Factura UUID | `facturaUuid` | Factura UUID | text | `F:cfdi_UUID` | `""` si falta CFDI |
 | 9  | Factura Folio | `facturaSerieFolio` | Factura Serie y Folio | text | `F:comprobanteDisplay_serieFolio_v0_18_1` | sin/falta comprobante → ese texto |
 | 10 | Factura Fecha | `facturaFecha` | Factura Fecha | date | `F:comprobanteDisplay_Fecha_v0_18_1` | sin/falta comprobante → `null` |
-| 10b | Factura Tipo de Comprobante | `facturaTipoComprobante` | Tipo de comprobante | text | `F:cfdi_serie_v0_15_1` / `F:cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
+| 10b | Factura Tipo de Comprobante | `facturaTipoComprobante` | Tipo de comprobante | text | `F:cfdi_serie_v0_15_1` / `F:cfdi_folio` + banderas `comprobante_isB*` | CFDI / PDF / Sin comprobante / Pendiente (ver "Comprobante de la compra") |
 | 11 | Factura Gran Total (MXN) | `facturaGranTotalMxn` | Factura Gran Total (MXN) | currency | `F:monto_MXN_GranTotal` | se repite por concepto |
 | 12 | Factura Observaciones | `facturaObservaciones` | Factura Observaciones | text | `F:factura_observaciones_v0_18_1` | `\r` → espacio |
 | 13 | Factura Status Actual | `facturaEstatus` | Factura Estatus | text | `F:area_is_Cotizacion_noAprobado_Pagos_Cerrado` + `F:saldo_fecha_pagoLimite` | ver decisión 4 |
@@ -269,8 +269,8 @@ PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
 | Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
 |---|---|---|---|
 | `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
-| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
-| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Pendiente | "Pendiente" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | CFDI | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
 | resto | PDF | ídem | ídem |
 
 Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha

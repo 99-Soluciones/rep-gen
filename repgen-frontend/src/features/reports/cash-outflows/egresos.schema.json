@@ -119,8 +119,7 @@
     "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "columnClass": "Conceptos",
-      "oculta": true
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
@@ -220,14 +219,12 @@
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "columnClass": "Proveedores",
-      "oculta": true
+      "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "columnClass": "Proveedores",
-      "oculta": true
+      "columnClass": "Proveedores"
     },
     "Compra Rep de Compra": {
       "field": "compraRepDeCompra",
@@ -239,8 +236,7 @@
       "field": "facturaObservaciones",
       "dataType": "text",
       "anchoMinimo": 240,
-      "columnClass": "Facturas",
-      "oculta": true
+      "columnClass": "Facturas"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
@@ -262,8 +258,7 @@
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "columnClass": "Facturas",
-      "oculta": true
+      "columnClass": "Facturas"
     },
     "Bodega Nombre": {
       "field": "bodegaNombre",
@@ -280,8 +275,7 @@
     "Bodega Fecha de Entrega": {
       "field": "bodegaEntregaFecha",
       "dataType": "date",
-      "columnClass": "Bodegas",
-      "oculta": true
+      "columnClass": "Bodegas"
     }
   },
   "reportTypes": {

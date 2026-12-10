@@ -37,6 +37,22 @@ describe('cash-inflows cleanData — reglas', () => {
     }
   });
 
+  it('no bancarizado: el banco es "Nota de crédito" (aplicado sin nombre de banco; depósito con _id_banco 0)', () => {
+    const v = venta();
+    v.portalData.PagosVenta[0][PAGOS_VENTA.bancoNombre] = '';
+    const d = deposito();
+    d.fieldData[BAN.idBanco] = 0;
+    d.fieldData[BAN.banco] = '';
+    expect(porFactura([v], [d]).map((f) => f.bancoNombre)).toEqual([
+      'Nota de crédito',
+      'Nota de crédito',
+    ]);
+    // Bancarizados: el nombre sale tal cual.
+    expect(
+      porFactura([venta()], [deposito()]).map((f) => f.bancoNombre),
+    ).not.toContain('Nota de crédito');
+  });
+
   it('el rango incluye el primer y el último día', () => {
     const v = venta();
     const pago = v.portalData.PagosVenta[0];

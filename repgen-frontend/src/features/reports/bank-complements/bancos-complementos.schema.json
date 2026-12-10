@@ -8,7 +8,6 @@
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Nombre": {
@@ -21,13 +20,11 @@
       "field": "bancoNumeroCuenta",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Cuenta Contable": {
       "field": "bancoCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Moneda": {
@@ -39,14 +36,12 @@
     "Banco Tipo de Cambio": {
       "field": "bancoTipoDeCambio",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Forma de Pago": {
       "field": "bancoFormaPago",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Concepto": {
@@ -71,27 +66,23 @@
       "field": "bancoSaldoResultante",
       "dataType": "currency",
       "currencyField": "bancoMoneda",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Saldo por Identificar": {
       "field": "bancoSaldoPorIdentificar",
       "dataType": "currency",
       "currencyField": "bancoMoneda",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Saldo por Complementar": {
       "field": "bancoSaldoPorComplementar",
       "dataType": "currency",
       "currencyField": "bancoMoneda",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Texto al Complementar": {
       "field": "bancoTextoComplemento",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Tipo de Transacción": {
@@ -104,7 +95,6 @@
       "field": "conciliacionEstado",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Conciliación"
     },
     "Conciliación Monto Total": {
@@ -115,7 +105,6 @@
     "Conciliación Monto Complementado": {
       "field": "conciliacionMontoComplementado",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Conciliación"
     },
     "Conciliación Saldo por Complementar": {
@@ -126,13 +115,11 @@
     "Cliente/Proveedor ID": {
       "field": "clienteProveedorId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Clientes/Proveedores"
     },
     "Banco Transferencia ID": {
       "field": "bancoTransferenciaId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Cliente/Proveedor Nombre Comercial": {
@@ -143,13 +130,11 @@
     "Cliente/Proveedor Razón Social": {
       "field": "clienteProveedorRazonSocial",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Clientes/Proveedores"
     },
     "Cliente/Proveedor RFC": {
       "field": "clienteProveedorRfc",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Clientes/Proveedores"
     },
     "Pago Gran Total (MXN)": {
@@ -176,7 +161,6 @@
     "Pago UUID": {
       "field": "pagoUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Pagos"
     },
     "Factura Serie y Folio": {
@@ -197,7 +181,6 @@
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Método de Pago": {
@@ -209,7 +192,6 @@
     "Venta ID": {
       "field": "ventaId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     }
   },

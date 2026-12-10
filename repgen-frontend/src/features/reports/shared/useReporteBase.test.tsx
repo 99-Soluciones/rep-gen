@@ -38,6 +38,22 @@ describe("useReporteBase", () => {
     expect(result.current.estaCargando).toBe(false);
   });
 
+  it("con rangoInicial (heredado de la otra pestaña) abre en ese rango, no en el mes en curso", async () => {
+    renderHook(() =>
+      useReporteBase({
+        endpoint: "compras/buscar",
+        rangoInicial: { desde: "2025-06-01", hasta: "2025-06-30" },
+      }),
+    );
+
+    await waitFor(() =>
+      expect(obtenerReporteMock).toHaveBeenCalledWith({
+        endpoint: "compras/buscar",
+        rangoFechas: { fechaInicio: "2025-06-01", fechaFin: "2025-06-30" },
+      }),
+    );
+  });
+
   it("vuelve a solicitar una sola vez cuando cambia el rango de fechas", async () => {
     const { result } = renderHook(() =>
       useReporteBase({ endpoint: "ventas/buscar" }),

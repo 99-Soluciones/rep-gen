@@ -9,6 +9,8 @@ import {
 interface UseReporteBaseParams {
   endpoint: string;
   onError?: (error: unknown) => void;
+  /** Rango con el que abre; sin él, el mes en curso. Lo hereda la otra pestaña (ver TabsVentas). */
+  rangoInicial?: { desde: string; hasta: string };
 }
 
 export interface ErrorCarga {
@@ -81,13 +83,14 @@ export const describirErrorCarga = (error: unknown): ErrorCarga => {
 export const useReporteBase = <T,>({
   endpoint,
   onError,
+  rangoInicial,
 }: UseReporteBaseParams): UseReporteBaseState<T> => {
   const [datos, setDatos] = useState<T[]>([]);
   const [estaCargando, setEstaCargando] = useState(false);
   const [error, setError] = useState<ErrorCarga | null>(null);
   const [intento, setIntento] = useState(0);
-  const [fechaDesde, setFechaDesde] = useState(obtenerPrimerDiaDelMes);
-  const [fechaHasta, setFechaHasta] = useState(obtenerFechaHoyFormateada);
+  const [fechaDesde, setFechaDesde] = useState(() => rangoInicial?.desde ?? obtenerPrimerDiaDelMes());
+  const [fechaHasta, setFechaHasta] = useState(() => rangoInicial?.hasta ?? obtenerFechaHoyFormateada());
   const [versionRango, setVersionRango] = useState(0);
   const [cargadoEn, setCargadoEn] = useState<Date | null>(null);
 

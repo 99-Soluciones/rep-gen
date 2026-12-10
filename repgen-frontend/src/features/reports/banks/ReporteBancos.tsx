@@ -5,6 +5,7 @@ import PanelKpiLateral from "../shared/PanelKpiLateral";
 import { estadoCifras } from "../shared/estadoCifras";
 import type { ReportBankRecord } from "@repgen/shared-types";
 import { columnasBancos } from "./columnas";
+import { useLocation } from "react-router-dom";
 import { useReporteBase } from "../shared/useReporteBase";
 import { useReporteGrid } from "../shared/useReporteGrid";
 import { usePreferenciaLocal } from "../shared/usePreferenciaLocal";
@@ -37,6 +38,7 @@ const ReporteBancos = () => {
   const base = useReporteBase<ReportBankRecord>({
     endpoint: "bancos/buscar",
     onError: onErrorReporte,
+    rangoInicial: useLocation().state?.rango,
   });
   const { datos, estaCargando, error, reintentar, aplicarRango } = base;
 
@@ -80,7 +82,12 @@ const ReporteBancos = () => {
         titulo="Reporte de Bancos"
         tituloPagina="Bancos | Movimientos"
         encabezadoExtra={
-          <TabsVentas reportType="movimientos" rutaBase={RUTA_BANCOS} pestanas={PESTANAS_BANCOS} />
+          <TabsVentas
+            reportType="movimientos"
+            rango={{ desde: base.fechaDesde, hasta: base.fechaHasta }}
+            rutaBase={RUTA_BANCOS}
+            pestanas={PESTANAS_BANCOS}
+          />
         }
       />
 

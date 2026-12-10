@@ -24,13 +24,11 @@
     "Cliente ID": {
       "field": "clienteId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Clientes"
     },
     "Cliente Cuenta Contable": {
       "field": "clienteCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Clientes"
     },
     "clasificacion1": {

@@ -79,7 +79,7 @@ de la factura) cuando es el mismo dato.
 | 8  | `facturaUuid` | Factura UUID | text | `cfdi_UUID` | `""` sin CFDI |
 | 9  | `facturaSerieFolio` | Factura Serie y Folio | text | `comprobanteDisplay_serieFolio_v0_18_1` | sin/falta comprobante → ese texto |
 | 10 | `facturaFecha` | Factura Fecha | date | `comprobanteDisplay_Fecha_v0_18_1` | sin/falta comprobante → `null` |
-| 10b | `facturaTipoComprobante` | Factura Tipo de Comprobante | text | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
+| 10b | `facturaTipoComprobante` | Factura Tipo de Comprobante | text | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | CFDI / PDF / Sin comprobante / Pendiente (ver "Comprobante de la compra") |
 | 11 | `facturaObservaciones` | Factura Observaciones | text | `factura_observaciones_v0_18_1` | `\r` → espacio |
 | 12 | `facturaEstatus` | Factura Estatus | text | `area_is_Cotizacion_noAprobado_Pagos_Cerrado` + `saldo_fecha_pagoLimite` | igual que Conceptos (Liquidado / Vencida / Vigente) |
 | 13 | `facturaSaldoActual` | Factura Saldo Actual | currency | `saldo_MXN_pendiente_GranTotal_saldoGeneral` | |
@@ -193,8 +193,8 @@ PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
 | Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
 |---|---|---|---|
 | `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
-| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
-| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Pendiente | "Pendiente" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | CFDI | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
 | resto | PDF | ídem | ídem |
 
 Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
