@@ -19,9 +19,15 @@ interface TabsVentasProps {
   /** Otro reporte con pestañas (Flujo de efectivo - Ingresos, Bancos). */
   rutaBase?: string;
   pestanas?: Pestana[];
+  /**
+   * Rango de fechas en pantalla. Solo cuando cada pestaña es un componente
+   * distinto (Compras, Bancos): viaja en el state del link para que la otra
+   * pestaña abra con el mismo rango (useReporteBase.rangoInicial).
+   */
+  rango?: { desde: string; hasta: string };
 }
 
-const TabsVentas = ({ reportType, rutaBase = "/ventas", pestanas = PESTANAS_VENTAS }: TabsVentasProps) => {
+const TabsVentas = ({ reportType, rutaBase = "/ventas", pestanas = PESTANAS_VENTAS, rango }: TabsVentasProps) => {
   const actual = pestanas.find((p) => p.ruta === reportType)?.etiqueta ?? pestanas[0].etiqueta;
 
   const [menuAbierto, setMenuAbierto] = useState(false);
@@ -63,6 +69,7 @@ const TabsVentas = ({ reportType, rutaBase = "/ventas", pestanas = PESTANAS_VENT
                 <NavLink
                   key={ruta}
                   to={`${rutaBase}/${ruta}`}
+                  state={rango && { rango }}
                   onClick={() => setMenuAbierto(false)}
                   className={({ isActive }) =>
                     `block w-full rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
@@ -82,6 +89,7 @@ const TabsVentas = ({ reportType, rutaBase = "/ventas", pestanas = PESTANAS_VENT
           <NavLink
             key={ruta}
             to={`${rutaBase}/${ruta}`}
+            state={rango && { rango }}
             className={({ isActive }) =>
               `px-4 py-2 text-sm font-semibold rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${
                 isActive
