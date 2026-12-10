@@ -9,10 +9,21 @@
 #        push:
 #          branches: [ main ]
 #          tags: [ 'v*' ]
+#
+# DOS STACKS (input "stack"):
+#   nuevo  -> rama desde la que se lanza el workflow, proyecto VERCEL_PROJECT_ID.
+#   legacy -> rama `legacy` (creada desde 87fc03b), proyecto VERCEL_PROJECT_ID_LEGACY.
+# Cada rama lleva en repgen-frontend/vercel.json la URL de SU backend.
 name: Deploy Frontend to Vercel
 
 on:
   workflow_dispatch:
+    inputs:
+      stack:
+        description: Stack a desplegar
+        type: choice
+        options: [nuevo, legacy]
+        default: nuevo
 
 permissions:
   contents: read
@@ -33,6 +44,8 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.stack == 'legacy' && 'legacy' || github.ref }}
 
       # Sin input "version": lee el campo packageManager del package.json raiz
       - name: Install pnpm
@@ -55,9 +68,20 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID || '' }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID || '' }}
+          STACK: ${{ inputs.stack }}
+          VERCEL_PROJECT_ID_NUEVO: ${{ secrets.VERCEL_PROJECT_ID || '' }}
+          VERCEL_PROJECT_ID_LEGACY: ${{ secrets.VERCEL_PROJECT_ID_LEGACY || '' }}
         run: |
           set -e
+          if [ "$STACK" = "legacy" ]; then
+            # Sin proyecto propio, vercel desplegaria el codigo legacy sobre el proyecto nuevo.
+            if [ -z "$VERCEL_PROJECT_ID_LEGACY" ] || [ -z "$VERCEL_ORG_ID" ]; then
+              echo "ERROR: el stack legacy requiere VERCEL_PROJECT_ID_LEGACY y VERCEL_ORG_ID."; exit 1
+            fi
+            export VERCEL_PROJECT_ID="$VERCEL_PROJECT_ID_LEGACY"
+          else
+            export VERCEL_PROJECT_ID="$VERCEL_PROJECT_ID_NUEVO"
+          fi
           TARGET_DIR=repgen-frontend
           ARGS=("$TARGET_DIR" "--prod" "--token" "$VERCEL_TOKEN" "--confirm")
           echo "Deploying $TARGET_DIR to Vercel (non-interactive)..."
