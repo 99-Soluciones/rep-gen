@@ -10,10 +10,24 @@
 #   3. Revisar el spec de App Platform generado abajo (envs del backend:
 #      FM_SERVER, FM_USERNAME, FM_PASSWORD, JWT_SECRET, etc. NO estan en el
 #      spec; configurarlas en el panel de DO o anadirlas como secrets).
+#
+# DOS STACKS (input "stack"):
+#   nuevo  -> compila la rama desde la que se lanza el workflow, imagen :latest,
+#             app de DO = secret DO_APP_ID.
+#   legacy -> compila la rama `legacy` (creada desde 87fc03b), imagen :legacy,
+#             app de DO = secret DO_APP_ID_LEGACY.
+# OJO: DO_APP_ID debe ser la app NUEVA. La app original (rep-gen-hkvrw) es el
+# legacy; si DO_APP_ID apunta a ella, un deploy "nuevo" la pisa.
 name: Deploy to DigitalOcean
 
 on:
   workflow_dispatch:
+    inputs:
+      stack:
+        description: Stack a desplegar
+        type: choice
+        options: [nuevo, legacy]
+        default: nuevo
 
 permissions:
   contents: read
@@ -21,11 +35,16 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
+  GIT_REF: ${{ inputs.stack == 'legacy' && 'legacy' || github.ref }}
+  IMAGE_TAG: ${{ inputs.stack == 'legacy' && 'legacy' || 'latest' }}
+  APP_NAME: ${{ inputs.stack == 'legacy' && 'repgen-backend-legacy' || 'repgen-backend' }}
 
 jobs:
   build-and-push-backend:
     name: Build & Push Backend Image
     runs-on: ubuntu-latest
+    env:
+      DOCR_REGISTRY_NAME: ${{ secrets.DOCR_REGISTRY_NAME || '' }}
     steps:
       - name: Validate required secrets
         env:
@@ -58,6 +77,12 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GIT_REF }}
+
+      # github.sha es el commit del workflow, no el del codigo que se compila
+      - name: Resolve built commit
+        run: echo "BUILD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Log in to GHCR
         uses: docker/login-action@v3
@@ -75,8 +100,8 @@ jobs:
           file: ./repgen-backend/Dockerfile
           push: true
           tags: |
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/repgen-backend:latest
-            ${{ env.REGISTRY }}/${{ github.repository_owner }}/repgen-backend:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ github.repository_owner }}/repgen-backend:${{ env.IMAGE_TAG }}
+            ${{ env.REGISTRY }}/${{ github.repository_owner }}/repgen-backend:${{ env.BUILD_SHA }}
 
       - name: Install doctl and log in to DigitalOcean
         uses: digitalocean/action-doctl@v2
@@ -84,20 +109,20 @@ jobs:
           token: ${{ secrets.DO_API_TOKEN }}
 
       - name: Login Docker to DigitalOcean Registry (if provided)
-        if: ${{ secrets.DOCR_REGISTRY_NAME != '' }}
+        if: ${{ env.DOCR_REGISTRY_NAME != '' }}
         run: |
           doctl registry login
 
       - name: Build and push backend image to DOCR
-        if: ${{ secrets.DOCR_REGISTRY_NAME != '' }}
+        if: ${{ env.DOCR_REGISTRY_NAME != '' }}
         uses: docker/build-push-action@v6
         with:
           context: .
           file: ./repgen-backend/Dockerfile
           push: true
           tags: |
-            registry.digitalocean.com/${{ secrets.DOCR_REGISTRY_NAME }}/repgen-backend:latest
-            registry.digitalocean.com/${{ secrets.DOCR_REGISTRY_NAME }}/repgen-backend:${{ github.sha }}
+            registry.digitalocean.com/${{ secrets.DOCR_REGISTRY_NAME }}/repgen-backend:${{ env.IMAGE_TAG }}
+            registry.digitalocean.com/${{ secrets.DOCR_REGISTRY_NAME }}/repgen-backend:${{ env.BUILD_SHA }}
 
   deploy-do:
     name: Deploy to DigitalOcean App Platform
@@ -133,16 +158,16 @@ jobs:
             REPO="${OWNER}/repgen-backend"
           fi
           cat > do-app-spec.yaml <<EOF
-          name: repgen-backend
+          name: ${APP_NAME}
           region: nyc
           spec:
-            name: repgen-backend
+            name: ${APP_NAME}
             services:
               - name: backend
                 image:
                   registry: ${REG_SERVER}
                   repository: ${REPO}
-                  tag: latest
+                  tag: ${IMAGE_TAG}
                 instance_size_slug: basic-xxs
                 instance_count: 1
                 http_port: 3000
@@ -164,12 +189,16 @@ jobs:
 
       - name: Deploy (create or update)
         env:
-          DO_APP_ID: ${{ secrets.DO_APP_ID }}
+          STACK: ${{ inputs.stack }}
+          DO_APP_ID_NUEVO: ${{ secrets.DO_APP_ID || '' }}
+          DO_APP_ID_LEGACY: ${{ secrets.DO_APP_ID_LEGACY || '' }}
         run: |
+          # Se elige en shell y sin fallback: un secret vacio nunca cae en la app del otro stack.
+          if [ "$STACK" = "legacy" ]; then DO_APP_ID="$DO_APP_ID_LEGACY"; else DO_APP_ID="$DO_APP_ID_NUEVO"; fi
           if [ -n "$DO_APP_ID" ]; then
             echo "Updating existing DO App $DO_APP_ID"
             doctl apps update $DO_APP_ID --spec do-app-spec.yaml
           else
-            echo "Creating new DO App"
+            echo "Creating new DO App $APP_NAME"
             doctl apps create --spec do-app-spec.yaml
           fi
