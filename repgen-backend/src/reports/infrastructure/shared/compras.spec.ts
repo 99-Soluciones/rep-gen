@@ -17,7 +17,7 @@ describe('comprobanteCompra', () => {
     ).toEqual({
       facturaSerieFolio: 'A-123',
       facturaFecha: '2026-11-05',
-      facturaTipoComprobante: 'XML',
+      facturaTipoComprobante: 'CFDI',
     });
   });
 
@@ -34,9 +34,9 @@ describe('comprobanteCompra', () => {
 
   it('falta comprobante: el texto va en serie-folio, sin fecha', () => {
     expect(comprobanteCompra({ falta: 1, sin: '' }, C)).toEqual({
-      facturaSerieFolio: 'Falta comprobante',
+      facturaSerieFolio: 'Pendiente',
       facturaFecha: null,
-      facturaTipoComprobante: 'Falta comprobante',
+      facturaTipoComprobante: 'Pendiente',
     });
   });
 

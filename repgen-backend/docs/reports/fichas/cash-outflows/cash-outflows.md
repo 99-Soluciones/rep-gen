@@ -203,7 +203,7 @@ los de Compras por concepto para proveedor y artículo. Ejemplo:
 | 5     | Factura UUID                              | `facturaUuid`                                 | text   | P      | F C   | `cfdi_UUID`                                                                          |                                                                                                                                             |
 | 6     | Factura Folio                             | `facturaSerieFolio`                           | text   | P      | F C   | `comprobanteDisplay_serieFolio_v0_18_1`                                                  | `Sin Serie-125812818` como Compras                                                                                                          |
 | 7     | Factura Fecha                             | `facturaFecha`                                | date   | P      | F C   | `comprobanteDisplay_Fecha_v0_18_1`                                                                         | puede ser posterior al pago (Laboratorio, 24/11 vs 13/11)                                                                                   |
-| 7b | Factura Tipo de Comprobante                             | `facturaTipoComprobante`                                | text   | P      | F C   | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | XML / PDF / Sin comprobante / Falta comprobante (ver "Comprobante de la compra") |
+| 7b | Factura Tipo de Comprobante                             | `facturaTipoComprobante`                                | text   | P      | F C   | `cfdi_serie_v0_15_1` / `cfdi_folio` + banderas `comprobante_isB*` | CFDI / PDF / Sin comprobante / Pendiente (ver "Comprobante de la compra") |
 | 8     | Factura Gran Total (MXN)                  | `facturaGranTotalMxn`                         | number | P      | F C   | `monto_MXN_GranTotal`                                                                | completo, no prorrateado                                                                                                                    |
 | 9     | Factura Observaciones                     | `facturaObservaciones`                        | text   | P      | F C   | `factura_observaciones_v0_18_1`                                                      |                                                                                                                                             |
 | 10    | Factura Status Actual (hoy)               | `facturaEstatus`                              | text   | P      | F C   | regla de Compras                                                                     | **de hoy**                                                                                                                                  |
@@ -487,8 +487,8 @@ PDF), y `facturaTipoComprobante` dice cuál es. Regla única en
 | Condición | `facturaTipoComprobante` | `facturaSerieFolio` | `facturaFecha` |
 |---|---|---|---|
 | `comprobante_isBsinComprobanteNoVaTener_v0_18_1` = 1 | Sin comprobante | "Sin comprobante" | `null` |
-| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Falta comprobante | "Falta comprobante" | `null` |
-| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | XML | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
+| `comprobante_isBfaltaComprobante_v0_18_1` = 1 | Pendiente | "Pendiente" | `null` |
+| `cfdi_serie_v0_15_1` o `cfdi_folio` con valor | CFDI | `comprobanteDisplay_serieFolio_v0_18_1` | `comprobanteDisplay_Fecha_v0_18_1` |
 | resto | PDF | ídem | ídem |
 
 Lo que este documento diga antes sobre "sin CFDI → `null`" para folio y fecha
