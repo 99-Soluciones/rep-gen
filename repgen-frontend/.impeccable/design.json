@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T18:53:40+00:00",
+  "generatedAt": "2026-12-10T23:19:16+00:00",
   "title": "Design System: RepGen",
   "extensions": {
     "colorMeta": {
@@ -332,7 +332,6 @@
     {
       "name": "Navbar (sesión)",
       "kind": "nav",
-      "refersTo": "navbar-sesion",
       "description": "Lado derecho del navbar: la empresa (base de FileMaker con mayúscula inicial) arriba, el usuario abajo, separados del reporte por una línea de 1px y junto a Cerrar sesión.",
       "html": "<header class=\"ds-navbar\"><div class=\"ds-sesion\"><div class=\"ds-sesion-texto\"><span class=\"ds-empresa\"><span class=\"ds-sr\">Empresa: </span>Sans</span><span class=\"ds-usuario\"><span class=\"ds-sr\">Usuario: </span>Developer</span></div><button class=\"ds-salir\" type=\"button\">Cerrar sesión</button></div></header>",
       "css": ".ds-navbar { display: flex; justify-content: flex-end; align-items: center; min-height: 64px; padding: 4px 24px; background: #fff; border-bottom: 1px solid #e5e7eb; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); font-family: Arial, Helvetica, sans-serif; } .ds-sesion { display: flex; align-items: center; gap: 12px; padding-left: 16px; border-left: 1px solid #e5e7eb; } .ds-sesion-texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; } .ds-empresa { max-width: 192px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; color: #1f2937; } .ds-usuario { max-width: 192px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: #6b7280; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .ds-salir { font: 500 14px Arial, Helvetica, sans-serif; color: #dc2626; background: none; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-salir:hover { background: #fef2f2; color: #991b1b; } .ds-salir:focus-visible { outline: none; box-shadow: 0 0 0 1px #fff, 0 0 0 3px #4886e9; }"
