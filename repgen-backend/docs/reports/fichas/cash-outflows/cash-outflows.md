@@ -151,6 +151,10 @@ descarta los renglones de `PagosCompra` sin banco. Para no depender de que el
 nombre venga vacío, conviene agregar al portal `contBancoITM__::_id_banco` y
 descartar con `_id_banco` vacío o 0.
 
+**No bancarizados (`_id_banco` = 0). Decidido (10/12/2026):** en los cargos
+sin aplicar / no identificados (`apiExport_Egresos_Bancos`) el banco se llama
+"Nota de cargo". Los pagos aplicados sin banco siguen sin salir.
+
 ### Hallazgos en los datos (26/11/2026)
 
 - **Pagos registrados dos veces.** Los movimientos aplicados a facturas

@@ -256,6 +256,10 @@ clasificaciones (ya cubiertas), las últimas están vacías y no se incluyen.
   nota de crédito puede liquidar una factura: el movimiento se registra pero
   no se asigna a un banco y trae `__id_bancoITM` = 0. No es dinero que entró
   al banco. El mapper descarta los renglones de `PagosVenta` con folio 0 o vacío.
+- **No bancarizados (`_id_banco` = 0). Decidido (10/12/2026): el banco se llama
+  "Nota de crédito".** En depósitos sin aplicar / no identificados se detecta
+  con `_id_banco` = 0. `PagosVenta` no trae `_id_banco`: ahí se toma como no
+  bancarizado el pago con folio de movimiento y nombre de banco vacío.
 - **Anticipos. Decidido: salen como cualquier pago.** Se registran igual, como
   renglón de `PagosVenta` con su movimiento de banco.
 

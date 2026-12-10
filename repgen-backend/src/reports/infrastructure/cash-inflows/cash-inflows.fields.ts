@@ -117,6 +117,8 @@ const CLIENTE_INGRESO = `${B}CLIENTE.ingreso|_x_bancoItmID::`;
 /** Campos del movimiento de banco (tabla base de apiExport_Ingresos_Bancos). */
 export const BAN = {
   folio: '__id_bancoITM',
+  /** 0 = movimiento no bancarizado (nota de crédito). */
+  idBanco: '_id_banco',
   fecha: '_fecha',
   abono: 'monto_ORIG_abono_v0_22_1',
   saldo: 'saldo_ORIG_porComplementar_v0_22_1',
