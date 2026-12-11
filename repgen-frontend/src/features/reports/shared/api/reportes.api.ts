@@ -1,4 +1,5 @@
 import { apiFetch } from "../../../../shared/api/http";
+import { partirPorMes } from "../../../../shared/utils/fechas";
 
 const solicitudesPendientes = new Map<string, Promise<unknown[]>>();
 
@@ -15,10 +16,31 @@ interface SolicitudReporte {
 /**
  * Trae todos los registros del rango de fechas. El filtrado, orden y
  * paginación se hacen en el cliente (AG Grid), así que solo viaja el rango.
- * Solicitudes idénticas simultáneas comparten la misma promesa. Los errores se
- * propagan: el mensaje para el usuario lo arma useReporteBase.
+ * Los errores se propagan: el mensaje para el usuario lo arma useReporteBase.
+ *
+ * Un rango de varios meses se pide mes por mes y se concatena: el proxy de
+ * Vercel corta con 502 cualquier petición que tarde más de 120 s, y un año en
+ * una sola petición los pasa. Si un tramo falla, falla el reporte completo.
  */
+// ponytail: un tramo tras otro, porque el backend atiende reportes con 2
+// sesiones de FileMaker (FM_POOL_REPORTES). Si se sube ese pool, paralelizar.
 export const obtenerReporte = async <TReporteData>({
+  rangoFechas,
+  ...solicitud
+}: SolicitudReporte): Promise<TReporteData[]> => {
+  const datos: TReporteData[] = [];
+  for (const { desde, hasta } of partirPorMes(rangoFechas.fechaInicio, rangoFechas.fechaFin)) {
+    const tramo = await obtenerTramo<TReporteData>({
+      ...solicitud,
+      rangoFechas: { fechaInicio: desde, fechaFin: hasta },
+    });
+    for (const fila of tramo) datos.push(fila);
+  }
+  return datos;
+};
+
+/** Una petición al backend. Solicitudes idénticas simultáneas comparten la promesa. */
+const obtenerTramo = async <TReporteData>({
   endpoint,
   rangoFechas,
   refrescar,

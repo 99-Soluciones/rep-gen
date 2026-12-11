@@ -15,6 +15,30 @@ export const obtenerFechaHoyFormateada = (): string => {
   const hoy = new Date();
   return `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
 };
+
+/**
+ * Parte un rango "YYYY-MM-DD" en tramos por mes calendario, contiguos y sin
+ * traslape: 2026-01-15…2026-03-10 → 15–31 ene, 1–28 feb, 1–10 mar. Un rango
+ * dentro de un mismo mes (o invertido) sale como un solo tramo.
+ */
+export const partirPorMes = (
+  desde: string,
+  hasta: string,
+): { desde: string; hasta: string }[] => {
+  const tramos: { desde: string; hasta: string }[] = [];
+  let inicio = desde;
+  while (inicio.slice(0, 7) < hasta.slice(0, 7)) {
+    const anio = Number(inicio.slice(0, 4));
+    const mes = Number(inicio.slice(5, 7));
+    const ultimoDia = new Date(Date.UTC(anio, mes, 0)).getUTCDate(); // día 0 del mes siguiente
+    tramos.push({ desde: inicio, hasta: `${inicio.slice(0, 7)}-${ultimoDia}` });
+    inicio =
+      mes === 12 ? `${anio + 1}-01-01` : `${anio}-${String(mes + 1).padStart(2, "0")}-01`;
+  }
+  tramos.push({ desde: inicio, hasta });
+  return tramos;
+};
+
 /**
  * "2026-09-01" (o "2026-09-01 00:00:00", como llega en un filtro de AG Grid) → "01/09/2026".
  * Sin pasar por Date: evita corrimientos de zona horaria.
