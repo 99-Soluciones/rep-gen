@@ -90,7 +90,7 @@
                     "type": "number"
                 },
                 "tc_tipoCambioValor_v0_25_3": {
-                    "type": "number"
+                    "type": ["number", "string"]
                 },
                 "venta_|BODEGA_|_x_bodegaID::bodega_nombre": {
                     "type": "string"
