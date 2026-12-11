@@ -82,8 +82,8 @@ Plantilla de la ficha:
 - Tabla encabezado anterior → campo de respuesta → origen en FileMaker.
 
 ## Columnas
-| Etiqueta | campo (camelCase) | tipo (text/number/date/boolean) | filtro lista? | oculta? | origen FM | regla |
-|---|---|---|---|---|---|---|
+| Etiqueta | campo (camelCase) | tipo (text/number/date/boolean) | filtro lista? | origen FM | regla |
+|---|---|---|---|---|---|
 
 ## Lógica de negocio
 - Pasos numerados de registro FM → fila: búsqueda (peticiones), tipo de
@@ -275,7 +275,7 @@ del corte" usaba saldo 100 y escondió que una cancelada real trae saldo 0.
 
 Carpeta plana `repgen-frontend/src/features/reports/<nombre>/` (como `banks/`):
 
-- [ ] `<nombre>.schema.json`: columnas con `field`, `dataType`, `columnClass`, `filtro: "lista"`, `oculta`. Las etiquetas y tipos salen de la ficha.
+- [ ] `<nombre>.schema.json`: columnas con `field`, `dataType`, `columnClass`, `filtro: "lista"`. Todas las columnas empiezan visibles; cada usuario oculta las que no quiera. Las etiquetas y tipos salen de la ficha.
 - [ ] `columnas.ts`: `ColumnBuilder` sobre el schema (copiar `banks/columnas.ts`).
 - [ ] `Reporte<Nombre>.tsx`: `useReporteBase` + `useReporteGrid` + `TablaDinamica` + `toolbarReporte` + `PanelKpiLateral` (copiar `banks/ReporteBancos.tsx` y quitar lo que no aplique). El `reportId` de `useReporteGrid` y `toolbarReporte` es la ruta en español (`"bancos"`, `"cuentas_por_cobrar"`).
 - [ ] Reporte a fecha de corte: `useReporteCorte` en vez de `useReporteBase`, y el selector de corte con botón "Aplicar" (copiar `receivables/ReporteCuentasPorCobrar.tsx`). Elegir la fecha no consulta; consulta al aplicar.
@@ -305,7 +305,7 @@ Convenciones de UI ya decididas (no reabrir sin preguntar):
 Tests (obligatorios):
 
 - [ ] `calcular<Nombre>.test.ts`: los KPIs calculados sobre las filas de `esperado.json` dan las cifras de la ficha.
-- [ ] `columnas.test.ts`: orden de las primeras columnas y cuáles empiezan ocultas, según la ficha (ver `banks/columnas.test.ts`). Que cada `field` exista en `Report<Nombre>Record` lo cuida `pnpm build`.
+- [ ] `columnas.test.ts`: orden de las primeras columnas, según la ficha (ver `banks/columnas.test.ts`). Que cada `field` exista en `Report<Nombre>Record` lo cuida `pnpm build`.
 - [ ] `Reporte<Nombre>.test.tsx`: render con API mockeada (ver `banks/ReporteBancos.test.tsx`).
 
 ---

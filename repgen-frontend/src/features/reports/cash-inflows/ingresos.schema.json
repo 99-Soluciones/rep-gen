@@ -130,8 +130,7 @@
     "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "columnClass": "Conceptos",
-      "oculta": true
+      "columnClass": "Conceptos"
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
@@ -282,14 +281,12 @@
     "Cliente RFC": {
       "field": "clienteRfc",
       "dataType": "text",
-      "columnClass": "Clientes",
-      "oculta": true
+      "columnClass": "Clientes"
     },
     "Cliente Cuenta Contable": {
       "field": "clienteCuentaContable",
       "dataType": "text",
-      "columnClass": "Clientes",
-      "oculta": true
+      "columnClass": "Clientes"
     },
     "clasificacion1": {
       "field": "clasificacion1",
@@ -337,32 +334,27 @@
     "Cliente Colonia": {
       "field": "clienteColonia",
       "dataType": "text",
-      "columnClass": "Dirección",
-      "oculta": true
+      "columnClass": "Dirección"
     },
     "Cliente Delegación": {
       "field": "clienteDelegacion",
       "dataType": "text",
-      "columnClass": "Dirección",
-      "oculta": true
+      "columnClass": "Dirección"
     },
     "Cliente Ciudad": {
       "field": "clienteCiudad",
       "dataType": "text",
-      "columnClass": "Dirección",
-      "oculta": true
+      "columnClass": "Dirección"
     },
     "Cliente Estado": {
       "field": "clienteEstado",
       "dataType": "text",
-      "columnClass": "Dirección",
-      "oculta": true
+      "columnClass": "Dirección"
     },
     "Cliente ID": {
       "field": "clienteId",
       "dataType": "text",
-      "columnClass": "Clientes",
-      "oculta": true
+      "columnClass": "Clientes"
     },
     "Factura Rep de Venta": {
       "field": "facturaRepDeVenta",
@@ -408,20 +400,17 @@
     "Bodega ID": {
       "field": "bodegaId",
       "dataType": "text",
-      "columnClass": "Bodegas",
-      "oculta": true
+      "columnClass": "Bodegas"
     },
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "columnClass": "Facturas",
-      "oculta": true
+      "columnClass": "Facturas"
     },
     "Venta ID": {
       "field": "ventaId",
       "dataType": "text",
-      "columnClass": "Facturas",
-      "oculta": true
+      "columnClass": "Facturas"
     }
   },
   "reportTypes": {

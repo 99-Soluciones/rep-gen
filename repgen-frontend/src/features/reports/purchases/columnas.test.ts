@@ -13,13 +13,6 @@ describe("columnas de Compras", () => {
     ]);
   });
 
-  it("17 columnas visibles; RFC, UUID y moneda empiezan ocultas", () => {
-    expect(columnasCompras.filter((c) => !c.hide)).toHaveLength(17);
-    expect(columnasCompras.filter((c) => c.hide).map((c) => c.field)).toEqual(
-      expect.arrayContaining(["proveedorRfc", "facturaUuid", "facturaMoneda"]),
-    );
-  });
-
   it("trae una columna por cada campo del contrato", () => {
     expect(columnasCompras).toHaveLength(29);
   });

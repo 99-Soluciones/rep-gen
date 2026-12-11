@@ -14,7 +14,6 @@
     "Proveedor ID": {
       "field": "proveedorId",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Nombre Comercial": {
@@ -27,25 +26,21 @@
     "Proveedor Razón Social": {
       "field": "proveedorRazonSocial",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Acuerdos": {
       "field": "proveedorAcuerdos",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Compra ID": {
@@ -72,32 +67,27 @@
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Tipo de Cambio": {
       "field": "facturaTipoDeCambio",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Gran Total (MXN)": {
@@ -119,14 +109,12 @@
     "Factura Días Vencida": {
       "field": "facturaDiasVencida",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Compra Rep de Compra": {
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Representantes"
     },
     "Factura Saldo Pendiente": {
@@ -152,32 +140,27 @@
     "Factura No Pagar IVA": {
       "field": "facturaNoPagarIva",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "No Pagar"
     },
     "Factura No Pagar IEPS": {
       "field": "facturaNoPagarIeps",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "No Pagar"
     },
     "Factura No Pagar Fecha": {
       "field": "facturaNoPagarFecha",
       "dataType": "date",
-      "oculta": true,
       "columnClass": "No Pagar"
     },
     "Factura No Pagar Cerrada por": {
       "field": "facturaNoPagarCerradaPor",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "No Pagar"
     },
     "Banco Transacción ID": {
       "field": "bancoFolioTransaccion",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Nombre": {
@@ -189,7 +172,6 @@
     "Banco Cuenta Contable": {
       "field": "bancoCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Fecha": {
@@ -226,26 +208,22 @@
       "field": "compraTieneProductos",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bodegas"
     },
     "Bodega Entrega Estatus": {
       "field": "bodegaEntregaEstatus",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bodegas"
     },
     "Bodega Fecha Estimada de Entrega": {
       "field": "bodegaFechaEstimadaDeEntrega",
       "dataType": "date",
-      "oculta": true,
       "columnClass": "Bodegas"
     },
     "Bodega Fecha de Entrega": {
       "field": "bodegaFechaDeEntrega",
       "dataType": "date",
-      "oculta": true,
       "columnClass": "Bodegas"
     }
   },

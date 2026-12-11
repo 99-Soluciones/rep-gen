@@ -107,49 +107,41 @@
       "field": "compraRepDeCompra",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Representantes"
     },
     "Proveedor Razón Social": {
       "field": "proveedorRazonSocial",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor RFC": {
       "field": "proveedorRfc",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Proveedor Cuenta Contable": {
       "field": "proveedorCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Proveedores"
     },
     "Factura UUID": {
       "field": "facturaUuid",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Fecha": {
       "field": "facturaFecha",
       "dataType": "date",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Gran Total (MXN)": {
       "field": "facturaGranTotalMxn",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Observaciones": {
       "field": "facturaObservaciones",
       "dataType": "text",
-      "oculta": true,
       "anchoMinimo": 240,
       "columnClass": "Facturas"
     },
@@ -157,66 +149,56 @@
       "field": "bancoNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Banco Número de Cuenta": {
       "field": "bancoNumeroCuenta",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bancos"
     },
     "Factura Moneda": {
       "field": "facturaMoneda",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Tipo de Cambio": {
       "field": "facturaTipoDeCambio",
       "dataType": "number",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Factura Gran Total (Moneda Original)": {
       "field": "facturaGranTotalOriginal",
       "dataType": "currency",
       "currencyField": "facturaMoneda",
-      "oculta": true,
       "columnClass": "Facturas"
     },
     "Concepto SKU": {
       "field": "articuloSku",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Concepto Marca": {
       "field": "articuloMarca",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Concepto Nombre Completo": {
       "field": "articuloNombreCompleto",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Concepto Cuenta Contable": {
       "field": "articuloCuentaContable",
       "dataType": "text",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "categoriadeProducto1": {
       "field": "categoriadeProducto1",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "defaultHeader": "Concepto Categoría 1",
       "labelSlot": "articulo.categoria1",
       "columnClass": "Conceptos"
@@ -225,7 +207,6 @@
       "field": "categoriadeProducto2",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "defaultHeader": "Concepto Categoría 2",
       "labelSlot": "articulo.categoria2",
       "columnClass": "Conceptos"
@@ -234,7 +215,6 @@
       "field": "categoriadeProducto3",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "defaultHeader": "Concepto Categoría 3",
       "labelSlot": "articulo.categoria3",
       "columnClass": "Conceptos"
@@ -243,7 +223,6 @@
       "field": "categoriadeProducto4",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "defaultHeader": "Concepto Categoría 4",
       "labelSlot": "articulo.categoria4",
       "columnClass": "Conceptos"
@@ -251,32 +230,27 @@
     "Concepto Importe sin Descuento (MXN)": {
       "field": "articuloImporteSinDescuentoMxn",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Concepto Descuento Monto (MXN)": {
       "field": "articuloDescuentoMontoMxn",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Concepto IEPS (MXN)": {
       "field": "articuloIEPSMxn",
       "dataType": "currency",
-      "oculta": true,
       "columnClass": "Conceptos"
     },
     "Bodega Nombre": {
       "field": "bodegaNombre",
       "dataType": "text",
       "filtro": "lista",
-      "oculta": true,
       "columnClass": "Bodegas"
     },
     "Bodega Fecha de Entrega": {
       "field": "bodegaEntregaFecha",
       "dataType": "date",
-      "oculta": true,
       "columnClass": "Bodegas"
     }
   },

@@ -55,7 +55,7 @@ describe('purchase-items cleanData — reglas de la ficha', () => {
       f.facturaSerieFolio,
       f.facturaFecha,
       f.facturaTipoComprobante,
-    ]).toEqual(['Falta comprobante', null, 'Falta comprobante']);
+    ]).toEqual(['Pendiente', null, 'Pendiente']);
   });
 
   it('compra en USD: el gran total original es MXN entre el tipo de cambio', () => {

@@ -31,6 +31,9 @@ const ajv = new Ajv2020({ allErrors: true, strict: false });
 const validarPago = ajv.compile(pagosSchema);
 const validarBanco = ajv.compile(bancosSchema);
 
+/** Nombre de banco de un ingreso no bancarizado (_id_banco = 0). */
+const NOTA_CREDITO = 'Nota de crédito';
+
 function assertSchema(
   validar: typeof validarPago,
   record: RawRecord,
@@ -209,7 +212,9 @@ function filasDePagos(
         tipoRenglon: 'Pago aplicado',
         pagoFecha: dia,
         bancoFolioTransaccion: folio,
-        bancoNombre: texto(p[PAGOS_VENTA.bancoNombre]),
+        // El portal no trae _id_banco: un pago con movimiento y sin nombre de
+        // banco es no bancarizado (nota de crédito).
+        bancoNombre: texto(p[PAGOS_VENTA.bancoNombre]) || NOTA_CREDITO,
         bancoFormaPago: texto(p[PAGOS_VENTA.formaPago]),
         bancoMoneda: texto(p[PAGOS_VENTA.bancoMoneda]),
         bancoTipoDeCambio: tipoCambio(p[PAGOS_VENTA.bancoTipoCambio]),
@@ -343,7 +348,8 @@ function filasDeBancos(
       cliente: 'NO IDENTIFICADO',
       pagoFecha: dia,
       bancoFolioTransaccion: id(f[BAN.folio]),
-      bancoNombre: texto(f[BAN.banco]),
+      bancoNombre:
+        id(f[BAN.idBanco]) === null ? NOTA_CREDITO : texto(f[BAN.banco]),
       bancoFormaPago: texto(f[BAN.formaPago]),
       bancoMoneda: texto(f[BAN.moneda]),
       bancoTipoDeCambio: tc,

@@ -10,13 +10,8 @@ describe("columnas de Cuentas por pagar", () => {
     expect([...campos].sort()).toEqual(llaves.sort());
   });
 
-  it("empiezan visibles el tipo, el proveedor, la factura y los saldos", () => {
-    const visibles = construirColumnasCxp()
-      .filter((c) => !c.hide)
-      .map((c) => c.field);
-    expect(visibles.slice(0, 4)).toEqual(["fechaCorte", "tipoTransaccion", "proveedor", "compraId"]);
-    expect(visibles).toContain("facturaSaldoPendiente");
-    expect(visibles).toContain("cargoMontoSinIdentificar");
+  it("todas las columnas empiezan visibles", () => {
+    expect(construirColumnasCxp().filter((c) => c.hide)).toEqual([]);
   });
 
   it("la vista por proveedor tiene una columna por cada llave de su contrato", () => {

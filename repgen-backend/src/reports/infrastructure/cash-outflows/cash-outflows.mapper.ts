@@ -276,7 +276,9 @@ function filasDeBancos(bancos: RawRecord[], rango: DateRange): Fila[] {
       tipoRenglon: tipoDeCargo(f),
       pagoFecha: dia,
       bancoFolioTransaccion: id(f[BAN.folio]) ?? 0,
-      bancoNombre: texto(f[BAN.banco]),
+      // No bancarizado (_id_banco = 0): un egreso sin banco es nota de cargo.
+      bancoNombre:
+        id(f[BAN.idBanco]) === null ? 'Nota de cargo' : texto(f[BAN.banco]),
       bancoFormaPago: texto(f[BAN.formaPago]),
       bancoMoneda: texto(f[BAN.moneda]),
       bancoTipoDeCambio: tc,

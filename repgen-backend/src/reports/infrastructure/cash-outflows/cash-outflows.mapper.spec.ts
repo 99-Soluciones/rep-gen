@@ -161,6 +161,14 @@ describe('cash-outflows cleanData — reglas', () => {
       ).toEqual(['Traspaso entre cuentas', 'Traspaso entre cuentas']);
     });
 
+    it('no bancarizado (_id_banco 0): el banco es "Nota de cargo"', () => {
+      const b = cargo(7699);
+      expect(porFactura([], [b])[0].bancoNombre).not.toBe('Nota de cargo');
+      b.fieldData[BAN.idBanco] = 0;
+      b.fieldData[BAN.banco] = '';
+      expect(porFactura([], [b])[0].bancoNombre).toBe('Nota de cargo');
+    });
+
     it('cargo ya aplicado (saldo 0) o abono: no sale', () => {
       const aplicado = cargo(7575); // saldo por complementar 0
       const abono = cargo(7699);
