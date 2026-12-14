@@ -126,6 +126,7 @@ const ReporteVentas = ({ reportType }: { reportType?: VentasRouteType }) => {
             datos={datos}
             definicionesColumnas={columnasReportes}
             estaCargando={estaCargando}
+            progreso={base.progreso}
             error={error}
             onReintentar={reintentar}
             totales={{

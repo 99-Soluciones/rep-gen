@@ -137,6 +137,29 @@ describe('BaseReportService', () => {
     expect(result.data).toHaveLength(FM_PAGE_SIZE + 3);
   });
 
+  it('with a page, asks FileMaker only for that page and returns the found count', async () => {
+    const { service, findRecords } = makeService();
+    const page = findResult([{ fieldData: {}, recordId: 'r1' }]);
+    page.response.dataInfo.foundCount = 2346;
+    findRecords.mockResolvedValue(page);
+
+    const result = await service.fetchReport(OCTOBER, 'db', 1, false, {
+      offset: 251,
+      limit: 250,
+    });
+    // otra página del mismo rango no reutiliza la caché de la primera
+    await service.fetchReport(OCTOBER, 'db', 1, false, {
+      offset: 501,
+      limit: 250,
+    });
+
+    expect(result).toEqual({ data: page.response.data, total: 2346 });
+    expect(findRecords.mock.calls.map((c) => [c[3], c[4], c[5]])).toEqual([
+      [251, 250, 'reportes'],
+      [501, 250, 'reportes'],
+    ]);
+  });
+
   it('does not share cached results between users of the same tenant', async () => {
     const { service, findRecords } = makeService();
 
