@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { obtenerReporte } from "./api/reportes.api";
+import { obtenerReporte, type ProgresoReporte } from "./api/reportes.api";
 import { ApiError } from "../../../shared/api/http";
 import {
   obtenerFechaHoyFormateada,
@@ -22,6 +22,8 @@ export interface ErrorCarga {
 interface UseReporteBaseState<T> {
   datos: T[];
   estaCargando: boolean;
+  /** Avance real de la carga en curso; null si no carga o el reporte no lo informa aún. */
+  progreso: ProgresoReporte | null;
   error: ErrorCarga | null;
   /** Vuelve a consultar el mismo rango (también sirve para traer datos más nuevos). */
   reintentar: () => void;
@@ -87,6 +89,7 @@ export const useReporteBase = <T,>({
 }: UseReporteBaseParams): UseReporteBaseState<T> => {
   const [datos, setDatos] = useState<T[]>([]);
   const [estaCargando, setEstaCargando] = useState(false);
+  const [progreso, setProgreso] = useState<ProgresoReporte | null>(null);
   const [error, setError] = useState<ErrorCarga | null>(null);
   const [intento, setIntento] = useState(0);
   const [fechaDesde, setFechaDesde] = useState(() => rangoInicial?.desde ?? obtenerPrimerDiaDelMes());
@@ -123,6 +126,8 @@ export const useReporteBase = <T,>({
       return;
     }
     let cancelado = false;
+    // Al cambiar de rango o de reporte, la carga anterior deja de pedir páginas.
+    const control = new AbortController();
     const refrescar = refrescarRef.current;
     refrescarRef.current = false;
 
@@ -134,6 +139,10 @@ export const useReporteBase = <T,>({
           endpoint,
           rangoFechas: { fechaInicio: fechaDesde, fechaFin: fechaHasta },
           ...(refrescar && { refrescar: true }),
+          signal: control.signal,
+          alAvanzar: (avance) => {
+            if (!cancelado) setProgreso(avance);
+          },
         });
 
         if (!cancelado) {
@@ -164,6 +173,7 @@ export const useReporteBase = <T,>({
       }
       if (!cancelado) {
         setEstaCargando(false);
+        setProgreso(null);
       }
     };
 
@@ -171,12 +181,14 @@ export const useReporteBase = <T,>({
 
     return () => {
       cancelado = true;
+      control.abort();
     };
   }, [endpoint, fechaDesde, fechaHasta, intento]);
 
   return {
     datos,
     estaCargando,
+    progreso,
     error,
     reintentar: () => {
       refrescarRef.current = true;

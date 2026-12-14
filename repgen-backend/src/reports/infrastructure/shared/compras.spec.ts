@@ -32,6 +32,15 @@ describe('comprobanteCompra', () => {
     });
   });
 
+  it('la fecha del comprobante acepta ISO y, si no es fecha, queda vacía', () => {
+    const conFecha = (fecha: string) =>
+      comprobanteCompra({ display: 'A-123', fecha }, C).facturaFecha;
+    expect(conFecha('2026-11-05T10:30:00')).toBe('2026-11-05');
+    expect(conFecha('2026-11-05')).toBe('2026-11-05');
+    expect(conFecha('1/5/2026 10:30:00')).toBe('2026-01-05');
+    expect(conFecha('?')).toBeNull();
+  });
+
   it('falta comprobante: el texto va en serie-folio, sin fecha', () => {
     expect(comprobanteCompra({ falta: 1, sin: '' }, C)).toEqual({
       facturaSerieFolio: 'Pendiente',

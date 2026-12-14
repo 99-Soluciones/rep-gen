@@ -25,6 +25,7 @@ import { calcularFilaTotales, type TotalesTabla } from "./totales";
 import { describirFiltros, type FiltroDescrito } from "./describirFiltros";
 import { LOCALE_ES } from "../ag-grid/locale-es";
 import type { ErrorCarga } from "../useReporteBase";
+import type { ProgresoReporte } from "../api/reportes.api";
 import { avisarConDeshacer } from "../avisarConDeshacer";
 
 // Solo los módulos que usan los reportes (AllCommunityModule pesa ~1 MB).
@@ -141,6 +142,11 @@ interface TablaDinamicaProps<T> {
   /** Columnas, o secciones con sus columnas (franja sobre los encabezados). */
   definicionesColumnas: (ColDef<T> | ColGroupDef<T>)[];
   estaCargando: boolean;
+  /**
+   * Avance real de la carga (reportes que se piden por páginas): null mientras
+   * aún no se sabe el total. Sin esta prop, la barra es simulada.
+   */
+  progreso?: ProgresoReporte | null;
   /** Falla de la última carga; se muestra sobre el grid (la toolbar sigue usable). */
   error?: ErrorCarga | null;
   onReintentar?: () => void;
@@ -161,24 +167,31 @@ interface TablaDinamicaProps<T> {
   filasVisibles: number;
 }
 
-// Progreso simulado: el endpoint es una sola petición sin avance real, así que
+// Progreso simulado, para los reportes que no informan avance real:
 // la barra sigue 95·(1 − e^(−t/12 s)) y nunca llega a 100 mientras carga
 // (~55 % a los 10 s, ~90 % a los 35 s). Se monta solo durante la carga, así que
 // cada carga empieza en 0 sin reiniciar nada.
-// ponytail: curva fija; si se quiere avance real, exponer foundCount por SSE.
+// ponytail: curva fija; para avance real, paginar el reporte como Ventas.
 const progresoSimulado = (ms: number) =>
   Math.floor(95 * (1 - Math.exp(-ms / 12_000)));
 
-const ProgresoCarga = () => {
-  const [porcentaje, setPorcentaje] = useState(0);
+const ProgresoCarga = ({ progreso }: { progreso?: ProgresoReporte | null }) => {
+  const [simulado, setSimulado] = useState(0);
+  const esReal = progreso !== undefined;
   useEffect(() => {
+    if (esReal) return;
     const inicio = Date.now();
     const id = setInterval(
-      () => setPorcentaje(progresoSimulado(Date.now() - inicio)),
+      () => setSimulado(progresoSimulado(Date.now() - inicio)),
       200,
     );
     return () => clearInterval(id);
-  }, []);
+  }, [esReal]);
+  const porcentaje = !esReal
+    ? simulado
+    : progreso?.total
+      ? Math.floor((progreso.cargados / progreso.total) * 100)
+      : 0;
   return (
     <>
       <progress
@@ -188,7 +201,10 @@ const ProgresoCarga = () => {
         className="w-64 h-2 mb-2 overflow-hidden rounded-full bg-gray-200 [&::-webkit-progress-bar]:bg-gray-200 [&::-webkit-progress-value]:bg-blue-600 [&::-webkit-progress-value]:transition-all [&::-moz-progress-bar]:bg-blue-600 motion-reduce:[&::-webkit-progress-value]:transition-none"
       />
       <span className="text-sm font-semibold text-gray-700 tabular-nums">
-        Cargando registros… {porcentaje} %
+        Cargando registros…{" "}
+        {progreso
+          ? `${progreso.cargados.toLocaleString("es-MX")} de ${progreso.total.toLocaleString("es-MX")} (${porcentaje} %)`
+          : `${porcentaje} %`}
       </span>
     </>
   );
@@ -204,6 +220,7 @@ const TablaDinamica = <T,>({
   datos,
   definicionesColumnas,
   estaCargando,
+  progreso,
   error,
   onReintentar,
   totales,
@@ -391,7 +408,7 @@ const TablaDinamica = <T,>({
                 role="status"
                 className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center"
               >
-                <ProgresoCarga />
+                <ProgresoCarga progreso={progreso} />
               </div>
             )}
             {error && !estaCargando && (

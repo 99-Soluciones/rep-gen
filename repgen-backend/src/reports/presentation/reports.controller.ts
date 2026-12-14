@@ -30,7 +30,12 @@ import type {
 } from '../domain';
 import type { AuthenticatedRequest } from '../../auth/guards/ijwt';
 import { Throttle } from '@nestjs/throttler/dist/throttler.decorator';
-import { SearchCorteDto, SearchReportDto } from './dto';
+import { SearchCorteDto, SearchPagedReportDto, SearchReportDto } from './dto';
+import type { PaginaCorteResponse } from '../application/shared/report-corte-paginas';
+
+// Ventas y los reportes a fecha de corte se piden por páginas (hasta 4 a la
+// vez, más el periodo de comparación): son decenas de peticiones por minuto.
+const LIMITE_POR_PAGINAS = { default: { limit: 300, ttl: 60000 } };
 
 /**
  * Cada endpoint devuelve todos los registros del rango de fechas que el
@@ -96,70 +101,122 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      undefined,
+      req.role,
     );
   }
 
   /** Foto al día de corte (no un rango): saldos al cierre de ese día. */
   @Post('cuentas-por-cobrar/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getReceivablesReport(
-    @Body() { fechaCorte, refresh }: SearchCorteDto,
+    @Body() { fechaCorte, refresh, fuente, offset, limit }: SearchCorteDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReceivablesResponse<ReportReceivablesRecord>> {
+  ): Promise<
+    ReceivablesResponse<ReportReceivablesRecord> | PaginaCorteResponse
+  > {
+    if (fuente) {
+      return this.reportServiceReceivables.fetchPage(
+        fechaCorte,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceReceivables.fetchReport(
       fechaCorte,
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
   /** Cuentas por pagar al día de corte: compras y movimientos de banco con saldo. */
   @Post('cuentas-por-pagar/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getPayablesReport(
-    @Body() { fechaCorte, refresh }: SearchCorteDto,
+    @Body() { fechaCorte, refresh, fuente, offset, limit }: SearchCorteDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<PayablesResponse<ReportPayablesRecord>> {
+  ): Promise<PayablesResponse<ReportPayablesRecord> | PaginaCorteResponse> {
+    if (fuente) {
+      return this.reportServicePayables.fetchPage(
+        fechaCorte,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServicePayables.fetchReport(
       fechaCorte,
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
   /** Cuentas por pagar por proveedor: el detalle sumado por proveedor. */
   @Post('cuentas-por-pagar-por-proveedor/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getPayablesSupplierReport(
-    @Body() { fechaCorte, refresh }: SearchCorteDto,
+    @Body() { fechaCorte, refresh, fuente, offset, limit }: SearchCorteDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<PayablesResponse<ReportPayablesSupplierRecord>> {
+  ): Promise<
+    PayablesResponse<ReportPayablesSupplierRecord> | PaginaCorteResponse
+  > {
+    if (fuente) {
+      return this.reportServicePayables.fetchPage(
+        fechaCorte,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServicePayables.fetchSupplierReport(
       fechaCorte,
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
   /** Cuentas por cobrar por cliente: el detalle sumado por cliente. */
   @Post('cuentas-por-cobrar-por-cliente/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getReceivablesClientReport(
-    @Body() { fechaCorte, refresh }: SearchCorteDto,
+    @Body() { fechaCorte, refresh, fuente, offset, limit }: SearchCorteDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReceivablesResponse<ReportReceivablesClientRecord>> {
+  ): Promise<
+    ReceivablesResponse<ReportReceivablesClientRecord> | PaginaCorteResponse
+  > {
+    if (fuente) {
+      return this.reportServiceReceivables.fetchPage(
+        fechaCorte,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceReceivables.fetchClientReport(
       fechaCorte,
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -175,14 +232,16 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      undefined,
+      req.role,
     );
   }
 
   @Post('ventas/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getSalesReports(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body() { dateRange, refresh, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
   ): Promise<ReportResponse<ReportSalesRecord>> {
     return this.reportServiceSales.fetchReport(
@@ -190,14 +249,15 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      limit ? { offset: offset ?? 1, limit } : undefined,
     );
   }
 
   @Post('ventas-por-concepto/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getSalesItemReports(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body() { dateRange, refresh, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
   ): Promise<ReportResponse<ReportSalesItemRecord>> {
     return this.reportServiceSalesItem.fetchReport(
@@ -205,6 +265,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      limit ? { offset: offset ?? 1, limit } : undefined,
     );
   }
 
@@ -222,6 +283,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -239,6 +301,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -256,6 +319,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -273,6 +337,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 }

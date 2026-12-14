@@ -20,9 +20,10 @@ export const leerUsuario = (): UsuarioSesion | null => {
   }
 };
 
-export const guardarUsuario = (usuario: UsuarioSesion): void => {
+// Solo nombre y empresa: el login devuelve también id y rol, que el front no usa.
+export const guardarUsuario = ({ name, tenant }: UsuarioSesion): void => {
   try {
-    localStorage.setItem(USUARIO_STORAGE_KEY, JSON.stringify(usuario));
+    localStorage.setItem(USUARIO_STORAGE_KEY, JSON.stringify({ name, tenant }));
   } catch {
     // Sin almacenamiento (modo privado, cuota llena): la sesión sigue en la cookie.
   }

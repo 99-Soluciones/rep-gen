@@ -62,6 +62,31 @@ describe('GetPayablesReportUseCase', () => {
     expect(findImpl).toHaveBeenCalledTimes(2);
   });
 
+  it('por páginas: lee cada página una vez y el reporte final no vuelve a FileMaker', async () => {
+    const { useCase, findImpl } = make();
+    const pagina = (fuente: 'facturas' | 'bancos') =>
+      useCase.fetchPage('2026-07-15', 'db', 1, {
+        fuente,
+        offset: 1,
+        limit: 50,
+      });
+
+    expect(await pagina('facturas')).toEqual({ total: 0 });
+    expect(await pagina('bancos')).toEqual({ total: 0 });
+    expect(
+      findImpl.mock.calls.map((c: unknown[]) => [c[1], c[3], c[4], c[5]]),
+    ).toEqual([
+      ['apiExport_CxP_Facturas', 1, 50, 'reportes'],
+      ['apiExport_CxP_Bancos', 1, 50, 'reportes'],
+    ]);
+
+    await useCase.fetchReport('2026-07-15', 'db', 1);
+    expect(findImpl).toHaveBeenCalledTimes(2);
+    // Ya en caché: pedir otra página avisa que no hace falta.
+    expect(await pagina('facturas')).toEqual({ total: 0, listo: true });
+    expect(findImpl).toHaveBeenCalledTimes(2);
+  });
+
   it('rechaza una fecha futura o inválida', async () => {
     const { useCase } = make();
     await expect(

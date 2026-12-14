@@ -1,13 +1,21 @@
 import {
   IsBoolean,
   IsDefined,
+  IsIn,
+  IsInt,
   IsISO8601,
   IsOptional,
   Matches,
+  Max,
+  Min,
   ValidateNested,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import type { DateRange } from '../../application';
+import {
+  FUENTES_CORTE,
+  type FuenteCorte,
+} from '../../application/shared/report-corte-paginas';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -38,6 +46,23 @@ export class SearchReportDto {
 }
 
 /**
+ * Body de Ventas (facturas y conceptos): además del rango acepta una página
+ * del find, en registros de FileMaker. Con `limit`, la respuesta trae `total`.
+ */
+export class SearchPagedReportDto extends SearchReportDto {
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  offset?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  limit?: number;
+}
+
+/**
  * Body de POST /reports/cuentas-por-cobrar/buscar: un día de corte. Si falta,
  * el corte es hoy (México).
  */
@@ -49,4 +74,23 @@ export class SearchCorteDto {
   @IsOptional()
   @IsBoolean()
   refresh?: boolean;
+
+  /**
+   * Con `fuente` se pide una página de esa búsqueda (ver PaginasCorte): la
+   * respuesta es solo `{ total }` y el reporte se pide después, sin `fuente`.
+   */
+  @IsOptional()
+  @IsIn(FUENTES_CORTE)
+  fuente?: FuenteCorte;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  offset?: number;
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  limit?: number;
 }
