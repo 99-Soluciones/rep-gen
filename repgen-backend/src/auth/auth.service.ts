@@ -6,6 +6,7 @@ import type { ValidateTokenResult } from './iauth';
 import { FileMakerCondition } from '../filemaker/ifilemaker';
 import { apiAuthFieldMapJson } from './auth-field-map';
 import { LoggerService } from '../common/logger/logger.service';
+import { DEV_ROLE } from './dev-role';
 
 @Injectable()
 export class AuthService {
@@ -53,7 +54,7 @@ export class AuthService {
         const payload = {
           id: 0,
           name: 'Developer',
-          role: 'dev',
+          role: DEV_ROLE,
           tenant: dbName,
         };
         const accessToken = await this.jwtService.signAsync(payload);

@@ -60,11 +60,12 @@ export class GetReceivablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean = false,
+    role?: string,
   ): Promise<ReceivablesResponse<ReportReceivablesRecord>> {
     const corte = validarCorte(fechaCorte);
     return {
       fechaCorte: corte,
-      data: await this.detalle(corte, dbName, user, refresh),
+      data: await this.detalle(corte, dbName, user, refresh, role),
     };
   }
 
@@ -74,9 +75,10 @@ export class GetReceivablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean = false,
+    role?: string,
   ): Promise<ReceivablesResponse<ReportReceivablesClientRecord>> {
     const corte = validarCorte(fechaCorte);
-    const filas = await this.detalle(corte, dbName, user, refresh);
+    const filas = await this.detalle(corte, dbName, user, refresh, role);
     return { fechaCorte: corte, data: resumirPorCliente(filas, corte) };
   }
 
@@ -91,6 +93,7 @@ export class GetReceivablesReportUseCase {
     user: number,
     pagina: PaginaCorte,
     refresh: boolean = false,
+    role?: string,
   ): Promise<PaginaCorteResponse> {
     const corte = validarCorte(fechaCorte);
     const key = this.clave(corte, dbName, user);
@@ -102,6 +105,7 @@ export class GetReceivablesReportUseCase {
       corte,
       dbName,
       user,
+      role,
     );
     const res = await this.fileMakerService.findRecords(
       dbName,
@@ -128,6 +132,7 @@ export class GetReceivablesReportUseCase {
     corte: string,
     dbName: string,
     user: number,
+    role?: string,
   ): Promise<{
     layout: string;
     query: ReturnType<typeof buildFacturasQuery>;
@@ -145,6 +150,7 @@ export class GetReceivablesReportUseCase {
       dbName,
       user,
       BAN.banco,
+      role,
     );
     return {
       layout: LAYOUT_BANCOS,
@@ -161,13 +167,14 @@ export class GetReceivablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean,
+    role?: string,
   ): Promise<ReportReceivablesRecord[]> {
     // Se cachea lo crudo: las dos vistas comparten una sola consulta a FileMaker.
     const key = this.clave(corte, dbName, user);
     const load = async (): Promise<Crudos> => {
       const [facturas, bancos] = await Promise.all(
         (['facturas', 'bancos'] as const).map(async (fuente) => {
-          const c = await this.consulta(fuente, corte, dbName, user);
+          const c = await this.consulta(fuente, corte, dbName, user, role);
           return findAllRecords(
             this.fileMakerService,
             this.logger,

@@ -101,6 +101,8 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      undefined,
+      req.role,
     );
   }
 
@@ -121,6 +123,7 @@ export class ReportsController {
         req.id,
         { fuente, offset: offset ?? 1, limit: limit ?? 250 },
         refresh,
+        req.role,
       );
     }
     return this.reportServiceReceivables.fetchReport(
@@ -128,6 +131,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -146,6 +150,7 @@ export class ReportsController {
         req.id,
         { fuente, offset: offset ?? 1, limit: limit ?? 250 },
         refresh,
+        req.role,
       );
     }
     return this.reportServicePayables.fetchReport(
@@ -153,6 +158,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -173,6 +179,7 @@ export class ReportsController {
         req.id,
         { fuente, offset: offset ?? 1, limit: limit ?? 250 },
         refresh,
+        req.role,
       );
     }
     return this.reportServicePayables.fetchSupplierReport(
@@ -180,6 +187,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -200,6 +208,7 @@ export class ReportsController {
         req.id,
         { fuente, offset: offset ?? 1, limit: limit ?? 250 },
         refresh,
+        req.role,
       );
     }
     return this.reportServiceReceivables.fetchClientReport(
@@ -207,6 +216,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -222,6 +232,8 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      undefined,
+      req.role,
     );
   }
 
@@ -271,6 +283,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -288,6 +301,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -305,6 +319,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 
@@ -322,6 +337,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
+      req.role,
     );
   }
 }

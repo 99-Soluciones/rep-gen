@@ -53,6 +53,7 @@ export class GetCashOutflowsReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean = false,
+    role?: string,
   ): Promise<ReportResponse<ReportCashOutflowRecord>> {
     if (dateRange.startDate > dateRange.endDate) {
       throw new BadRequestException(
@@ -69,6 +70,7 @@ export class GetCashOutflowsReportUseCase {
         dbName,
         user,
         BAN.banco,
+        role,
       );
       const [pagos, bancos] = await Promise.all([
         this.find(dbName, LAYOUT_PAGOS, buildPagosQuery(dateRange), {

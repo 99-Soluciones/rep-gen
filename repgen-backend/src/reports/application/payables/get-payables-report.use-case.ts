@@ -62,11 +62,12 @@ export class GetPayablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean = false,
+    role?: string,
   ): Promise<PayablesResponse<ReportPayablesRecord>> {
     const corte = validarCorte(fechaCorte);
     return {
       fechaCorte: corte,
-      data: await this.detalle(corte, dbName, user, refresh),
+      data: await this.detalle(corte, dbName, user, refresh, role),
     };
   }
 
@@ -76,9 +77,10 @@ export class GetPayablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean = false,
+    role?: string,
   ): Promise<PayablesResponse<ReportPayablesSupplierRecord>> {
     const corte = validarCorte(fechaCorte);
-    const filas = await this.detalle(corte, dbName, user, refresh);
+    const filas = await this.detalle(corte, dbName, user, refresh, role);
     return { fechaCorte: corte, data: resumirPorProveedor(filas, corte) };
   }
 
@@ -93,6 +95,7 @@ export class GetPayablesReportUseCase {
     user: number,
     pagina: PaginaCorte,
     refresh: boolean = false,
+    role?: string,
   ): Promise<PaginaCorteResponse> {
     const corte = validarCorte(fechaCorte);
     const key = this.clave(corte, dbName, user);
@@ -104,6 +107,7 @@ export class GetPayablesReportUseCase {
       corte,
       dbName,
       user,
+      role,
     );
     const res = await this.fileMakerService.findRecords(
       dbName,
@@ -130,6 +134,7 @@ export class GetPayablesReportUseCase {
     corte: string,
     dbName: string,
     user: number,
+    role?: string,
   ): Promise<{
     layout: string;
     query: FileMakerCondition[];
@@ -147,6 +152,7 @@ export class GetPayablesReportUseCase {
       dbName,
       user,
       BAN.banco,
+      role,
     );
     return {
       layout: LAYOUT_BANCOS,
@@ -163,13 +169,14 @@ export class GetPayablesReportUseCase {
     dbName: string,
     user: number,
     refresh: boolean,
+    role?: string,
   ): Promise<ReportPayablesRecord[]> {
     // Se cachea lo crudo: las dos vistas comparten una sola consulta a FileMaker.
     const key = this.clave(corte, dbName, user);
     const load = async (): Promise<Crudos> => {
       const [facturas, bancos] = await Promise.all(
         (['facturas', 'bancos'] as const).map(async (fuente) => {
-          const c = await this.consulta(fuente, corte, dbName, user);
+          const c = await this.consulta(fuente, corte, dbName, user, role);
           return findAllRecords(
             this.fileMakerService,
             this.logger,

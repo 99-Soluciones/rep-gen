@@ -48,6 +48,7 @@ export interface ReportConfig<TRecord, TPermissions = void> {
     dbName: string,
     user: number,
     bankFieldName: string,
+    role?: string,
   ) => Promise<FileMakerCondition[]>;
 }
 
@@ -97,6 +98,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
     user: number,
     refresh = false,
     page?: ReportPage,
+    role?: string,
   ): Promise<ReportResponse<TRecord>> {
     if (dateRange.startDate > dateRange.endDate) {
       throw new BadRequestException(
@@ -119,7 +121,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
       this.inFlightRequests,
       cacheKey,
       async () => {
-        const fmQuery = await this.buildQuery(dateRange, dbName, user);
+        const fmQuery = await this.buildQuery(dateRange, dbName, user, role);
 
         this.logger.debug('Consulta construida para FileMaker', {
           tenant: dbName,
@@ -165,6 +167,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
     dateRange: DateRange,
     dbName: string,
     user: number,
+    role?: string,
   ): Promise<FileMakerCondition[]> {
     let conditions: FileMakerCondition[] = [{}];
     if (this.config.permissionFiltersFunction && this.permissionsUseCase) {
@@ -173,6 +176,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
         dbName,
         user,
         this.config.permissionFieldName[0],
+        role,
       );
       if (permissionConditions.length > 0) conditions = permissionConditions;
     }
