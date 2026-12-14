@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { obtenerReporteCorte } from "./api/reportes.api";
+import { obtenerReporteCorte, type ProgresoReporte } from "./api/reportes.api";
 import { ApiError } from "../../../shared/api/http";
 import { obtenerFechaHoyFormateada } from "../../../shared/utils/fechas";
 import { describirErrorCarga, type ErrorCarga } from "./useReporteBase";
@@ -14,6 +14,8 @@ import { describirErrorCarga, type ErrorCarga } from "./useReporteBase";
 export const useReporteCorte = <T,>({ endpoint }: { endpoint: string }) => {
   const [datos, setDatos] = useState<T[]>([]);
   const [estaCargando, setEstaCargando] = useState(false);
+  // Avance real de la carga en curso; null si no carga o aún no se sabe el total.
+  const [progreso, setProgreso] = useState<ProgresoReporte | null>(null);
   const [error, setError] = useState<ErrorCarga | null>(null);
   const [intento, setIntento] = useState(0);
   const [cargadoEn, setCargadoEn] = useState<Date | null>(null);
@@ -32,6 +34,8 @@ export const useReporteCorte = <T,>({ endpoint }: { endpoint: string }) => {
       return;
     }
     let cancelado = false;
+    // Al cambiar de corte o de vista, la carga anterior deja de pedir páginas.
+    const control = new AbortController();
     const refrescar = refrescarRef.current;
     refrescarRef.current = false;
     const cargar = async () => {
@@ -42,6 +46,10 @@ export const useReporteCorte = <T,>({ endpoint }: { endpoint: string }) => {
           endpoint,
           fechaCorte,
           ...(refrescar && { refrescar: true }),
+          signal: control.signal,
+          alAvanzar: (avance) => {
+            if (!cancelado) setProgreso(avance);
+          },
         });
         if (!cancelado) {
           setDatos(resultado.data);
@@ -64,17 +72,22 @@ export const useReporteCorte = <T,>({ endpoint }: { endpoint: string }) => {
           console.error("Error al obtener los datos:", errorCarga);
         }
       }
-      if (!cancelado) setEstaCargando(false);
+      if (!cancelado) {
+        setEstaCargando(false);
+        setProgreso(null);
+      }
     };
     void cargar();
     return () => {
       cancelado = true;
+      control.abort();
     };
   }, [endpoint, fechaCorte, intento]);
 
   return {
     datos,
     estaCargando,
+    progreso,
     error,
     cargadoEn,
     intento,

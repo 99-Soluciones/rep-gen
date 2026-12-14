@@ -54,10 +54,22 @@ export function comprobanteCompra(
     // apiExport_Compra separa con " - " y los demás layouts con "-".
     facturaSerieFolio:
       unaLinea(f[c.comprobanteSerieFolio]).replace(' - ', '-') || null,
-    facturaFecha: fecha(f[c.comprobanteFecha]),
+    facturaFecha: fechaComprobante(f[c.comprobanteFecha]),
     facturaTipoComprobante:
       texto(f[c.serie]) || texto(f[c.folio]) ? 'CFDI' : 'PDF',
   };
+}
+
+/**
+ * comprobanteDisplay_Fecha es un campo de despliegue (texto): si trae algo que
+ * no es fecha, la columna queda vacía en vez de tumbar el reporte completo.
+ */
+function fechaComprobante(valor: unknown): string | null {
+  try {
+    return fecha(valor);
+  } catch {
+    return null;
+  }
 }
 
 /** Gran total en la moneda de la compra; un tipo de cambio vacío o 0 es "sin conversión". */

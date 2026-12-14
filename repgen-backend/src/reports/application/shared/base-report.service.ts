@@ -24,7 +24,12 @@ export type ReportLogger = Required<
  */
 export interface ReportResponse<TRecord> {
   data: TRecord[];
+  /** Solo al pedir una página: registros de FileMaker que cumplen el rango. */
+  total?: number;
 }
+
+/** Una página del find, en registros de FileMaker (offset desde 1). */
+export type ReportPage = { offset: number; limit: number };
 
 /**
  * Configuración de cada reporte: layout de FileMaker, prefijo de caché, campos
@@ -43,6 +48,7 @@ export interface ReportConfig<TRecord, TPermissions = void> {
     dbName: string,
     user: number,
     bankFieldName: string,
+    role?: string,
   ) => Promise<FileMakerCondition[]>;
 }
 
@@ -80,12 +86,19 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
    * Obtiene de FileMaker todos los registros del rango de fechas que el usuario
    * tiene permitido ver, ya limpios. Cachea por tenant + usuario + rango;
    * `refresh` ignora la caché.
+   *
+   * Con `page` devuelve solo esa página del find y el `total` de registros: el
+   * frontend pide las páginas una por una para no pasar de los 120 s del proxy
+   * y mostrar avance real. Solo sirve en reportes cuya limpieza es registro por
+   * registro (Ventas): cada página se limpia por separado.
    */
   async fetchReport(
     dateRange: DateRange,
     dbName: string,
     user: number,
     refresh = false,
+    page?: ReportPage,
+    role?: string,
   ): Promise<ReportResponse<TRecord>> {
     if (dateRange.startDate > dateRange.endDate) {
       throw new BadRequestException(
@@ -93,20 +106,42 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
       );
     }
     // El usuario forma parte de la clave: los permisos (p. ej. bancos) son por usuario.
-    const cacheKey = `${this.config.cachePrefix}${this.config.layoutName}_${dateRange.startDate}_${dateRange.endDate}_${dbName}_${user}`;
+    const cacheKey = `${this.config.cachePrefix}${this.config.layoutName}_${dateRange.startDate}_${dateRange.endDate}_${dbName}_${user}${page ? `_${page.offset}_${page.limit}` : ''}`;
+    const clean = (rawData: RawRecord[]) =>
+      rawData.length
+        ? cleanOrThrow(
+            this.logger,
+            { tenant: dbName, layout: this.config.layoutName },
+            () => this.config.cleanDataFunction(rawData, dateRange),
+          )
+        : [];
 
     return fetchCached(
       this.cacheManager,
       this.inFlightRequests,
       cacheKey,
       async () => {
-        const fmQuery = await this.buildQuery(dateRange, dbName, user);
+        const fmQuery = await this.buildQuery(dateRange, dbName, user, role);
 
         this.logger.debug('Consulta construida para FileMaker', {
           tenant: dbName,
           layout: this.config.layoutName,
           queryConditions: fmQuery.length,
         });
+        if (page) {
+          const res = await this.fileMakerService.findRecords(
+            dbName,
+            this.config.layoutName,
+            fmQuery,
+            page.offset,
+            page.limit,
+            'reportes',
+          );
+          return {
+            data: clean(res.response.data ?? []),
+            total: res.response.dataInfo?.foundCount ?? 0,
+          };
+        }
         const rawData = await findAllRecords(
           this.fileMakerService,
           this.logger,
@@ -118,15 +153,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
         this.logger.log(
           `Datos obtenidos de FileMaker para la clave ${cacheKey}. Registros: ${rawData.length}`,
         );
-        return {
-          data: rawData.length
-            ? cleanOrThrow(
-                this.logger,
-                { tenant: dbName, layout: this.config.layoutName },
-                () => this.config.cleanDataFunction(rawData, dateRange),
-              )
-            : [],
-        };
+        return { data: clean(rawData) };
       },
       refresh,
     );
@@ -140,6 +167,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
     dateRange: DateRange,
     dbName: string,
     user: number,
+    role?: string,
   ): Promise<FileMakerCondition[]> {
     let conditions: FileMakerCondition[] = [{}];
     if (this.config.permissionFiltersFunction && this.permissionsUseCase) {
@@ -148,6 +176,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
         dbName,
         user,
         this.config.permissionFieldName[0],
+        role,
       );
       if (permissionConditions.length > 0) conditions = permissionConditions;
     }

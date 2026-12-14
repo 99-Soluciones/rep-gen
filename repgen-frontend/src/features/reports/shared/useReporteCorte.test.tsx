@@ -50,10 +50,10 @@ describe("useReporteCorte", () => {
 
     act(() => result.current.setFechaCorte("2024-06-10"));
     await waitFor(() =>
-      expect(obtenerReporteCorteMock).toHaveBeenLastCalledWith({
-        endpoint: "cxc/buscar",
-        fechaCorte: "2024-06-10",
-      }),
+      expect(obtenerReporteCorteMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({ endpoint: "cxc/buscar", fechaCorte: "2024-06-10" }),
+      ),
     );
+    expect(obtenerReporteCorteMock.mock.lastCall?.[0]).not.toHaveProperty("refrescar");
   });
 });

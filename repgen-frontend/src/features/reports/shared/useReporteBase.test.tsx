@@ -28,13 +28,16 @@ describe("useReporteBase", () => {
     );
 
     await waitFor(() => expect(result.current.datos).toEqual([{ id: 1 }]));
-    expect(obtenerReporteMock).toHaveBeenCalledWith({
-      endpoint: "bancos/buscar",
-      rangoFechas: {
-        fechaInicio: obtenerPrimerDiaDelMes(),
-        fechaFin: obtenerFechaHoyFormateada(),
-      },
-    });
+    expect(obtenerReporteMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        endpoint: "bancos/buscar",
+        rangoFechas: {
+          fechaInicio: obtenerPrimerDiaDelMes(),
+          fechaFin: obtenerFechaHoyFormateada(),
+        },
+      }),
+    );
+    expect(obtenerReporteMock.mock.calls[0][0]).not.toHaveProperty("refrescar");
     expect(result.current.estaCargando).toBe(false);
   });
 
@@ -47,10 +50,12 @@ describe("useReporteBase", () => {
     );
 
     await waitFor(() =>
-      expect(obtenerReporteMock).toHaveBeenCalledWith({
-        endpoint: "compras/buscar",
-        rangoFechas: { fechaInicio: "2025-06-01", fechaFin: "2025-06-30" },
-      }),
+      expect(obtenerReporteMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          endpoint: "compras/buscar",
+          rangoFechas: { fechaInicio: "2025-06-01", fechaFin: "2025-06-30" },
+        }),
+      ),
     );
   });
 
@@ -67,10 +72,12 @@ describe("useReporteBase", () => {
     });
 
     await waitFor(() =>
-      expect(obtenerReporteMock).toHaveBeenLastCalledWith({
-        endpoint: "ventas/buscar",
-        rangoFechas: { fechaInicio: "2026-06-01", fechaFin: "2026-06-30" },
-      }),
+      expect(obtenerReporteMock).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          endpoint: "ventas/buscar",
+          rangoFechas: { fechaInicio: "2026-06-01", fechaFin: "2026-06-30" },
+        }),
+      ),
     );
     expect(obtenerReporteMock).toHaveBeenCalledTimes(2);
   });
@@ -195,10 +202,10 @@ describe("useReporteBase", () => {
     act(() => result.current.reintentar());
     await waitFor(() => expect(obtenerReporteMock).toHaveBeenCalledTimes(2));
     // Mismo rango, pero pidiendo datos frescos (sin la caché del backend).
-    expect(obtenerReporteMock).toHaveBeenLastCalledWith({
-      ...obtenerReporteMock.mock.calls[0][0],
-      refrescar: true,
-    });
+    const { endpoint, rangoFechas } = obtenerReporteMock.mock.calls[0][0];
+    expect(obtenerReporteMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ endpoint, rangoFechas, refrescar: true }),
+    );
     await waitFor(() => expect(result.current.cargadoEn).not.toBe(primera));
   });
 

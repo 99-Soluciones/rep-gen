@@ -120,6 +120,7 @@ const ReporteCuentasPorPagar = () => {
             datos={datos}
             definicionesColumnas={vista.columnas}
             estaCargando={estaCargando}
+            progreso={base.progreso}
             error={error}
             onReintentar={reintentar}
             totales={{ campos: vista.totales, etiqueta: "Total" }}

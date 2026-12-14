@@ -1,7 +1,13 @@
 import { apiFetch } from "../../../../shared/api/http";
 import { partirPorMes } from "../../../../shared/utils/fechas";
 
-const solicitudesPendientes = new Map<string, Promise<unknown[]>>();
+interface RespuestaReporte<TReporteData> {
+  data?: TReporteData[];
+  /** Solo en peticiones paginadas: registros de FileMaker que cumplen el rango. */
+  total?: number;
+}
+
+const solicitudesPendientes = new Map<string, Promise<RespuestaReporte<unknown>>>();
 
 interface SolicitudReporte {
   endpoint: string;
@@ -13,61 +19,140 @@ interface SolicitudReporte {
   refrescar?: boolean;
 }
 
+/** Registros de FileMaker leídos hasta ahora, de cuántos. */
+export interface ProgresoReporte {
+  cargados: number;
+  total: number;
+}
+
+interface OpcionesReporte {
+  /** Al abortar (cambió el rango o el reporte) ya no se piden más páginas. */
+  signal?: AbortSignal;
+  /** Avance real; solo lo emiten los reportes paginados. */
+  alAvanzar?: (progreso: ProgresoReporte) => void;
+}
+
+// Ventas trae muchos registros lentos de leer (~60 ms cada uno): un mes puede
+// pasar de los 120 s del proxy. Se piden por páginas de registros, no por mes.
+const PAGINADOS = new Set(["ventas/buscar", "ventas-por-concepto/buscar"]);
+/** La primera página es chica: trae pronto el total para la barra de avance. */
+const PRIMERA_PAGINA = 50;
+const PAGINA = 250;
+// Medido contra FileMaker: 4 páginas a la vez leen ~3× más rápido que una y
+// casi no afectan a otros usuarios. Requiere FM_POOL_REPORTES >= 6 en el backend.
+const PAGINAS_A_LA_VEZ = 4;
+
 /**
  * Trae todos los registros del rango de fechas. El filtrado, orden y
  * paginación se hacen en el cliente (AG Grid), así que solo viaja el rango.
  * Los errores se propagan: el mensaje para el usuario lo arma useReporteBase.
  *
- * Un rango de varios meses se pide mes por mes y se concatena: el proxy de
- * Vercel corta con 502 cualquier petición que tarde más de 120 s, y un año en
- * una sola petición los pasa. Si un tramo falla, falla el reporte completo.
+ * El proxy de Vercel corta con 502 cualquier petición que tarde más de 120 s,
+ * así que un reporte nunca viaja en una sola petición: Ventas se pide por
+ * páginas de registros y el resto mes por mes. Si una parte falla, falla el
+ * reporte completo.
  */
-// ponytail: un tramo tras otro, porque el backend atiende reportes con 2
-// sesiones de FileMaker (FM_POOL_REPORTES). Si se sube ese pool, paralelizar.
 export const obtenerReporte = async <TReporteData>({
   rangoFechas,
-  ...solicitud
-}: SolicitudReporte): Promise<TReporteData[]> => {
+  endpoint,
+  refrescar,
+  ...opciones
+}: SolicitudReporte & OpcionesReporte): Promise<TReporteData[]> => {
+  const cuerpo = (desde: string, hasta: string) => ({
+    dateRange: { startDate: desde, endDate: hasta },
+    ...(refrescar && { refresh: true }),
+  });
+
+  if (PAGINADOS.has(endpoint)) {
+    return obtenerPorPaginas<TReporteData>(
+      endpoint,
+      cuerpo(rangoFechas.fechaInicio, rangoFechas.fechaFin),
+      opciones,
+    );
+  }
+
+  // ponytail: un mes tras otro; si algún otro reporte crece como Ventas, paginarlo igual.
   const datos: TReporteData[] = [];
   for (const { desde, hasta } of partirPorMes(rangoFechas.fechaInicio, rangoFechas.fechaFin)) {
-    const tramo = await obtenerTramo<TReporteData>({
-      ...solicitud,
-      rangoFechas: { fechaInicio: desde, fechaFin: hasta },
-    });
-    for (const fila of tramo) datos.push(fila);
+    opciones.signal?.throwIfAborted();
+    const tramo = await pedir<TReporteData>(endpoint, cuerpo(desde, hasta));
+    for (const fila of tramo.data ?? []) datos.push(fila);
   }
   return datos;
 };
 
-/** Una petición al backend. Solicitudes idénticas simultáneas comparten la promesa. */
-const obtenerTramo = async <TReporteData>({
-  endpoint,
-  rangoFechas,
-  refrescar,
-}: SolicitudReporte): Promise<TReporteData[]> => {
-  const cuerpoSolicitud = {
-    dateRange: {
-      startDate: rangoFechas.fechaInicio,
-      endDate: rangoFechas.fechaFin,
-    },
-    ...(refrescar && { refresh: true }),
-  };
+/**
+ * Pide el rango completo por páginas de registros de FileMaker, varias a la
+ * vez, y las concatena en orden. Una página puede traer más o menos filas que
+ * registros (una factura cancelada da dos filas), así que el avance se cuenta
+ * en registros pedidos, no en filas recibidas.
+ */
+// ponytail: paginar por offset; si alguien timbra o cancela a media carga, una
+// fila puede repetirse o faltar. "Actualizar datos" lo corrige.
+const obtenerPorPaginas = async <TReporteData>(
+  endpoint: string,
+  cuerpo: object,
+  { signal, alAvanzar }: OpcionesReporte,
+): Promise<TReporteData[]> => {
+  const primera = await pedir<TReporteData>(endpoint, { ...cuerpo, offset: 1, limit: PRIMERA_PAGINA });
+  const { total } = primera;
+  // Sin total, el backend no paginó: dar por bueno lo recibido dejaría el reporte incompleto.
+  if (typeof total !== "number") throw new Error("El backend no devolvió el total del reporte");
 
+  const offsets: number[] = [];
+  for (let offset = PRIMERA_PAGINA + 1; offset <= total; offset += PAGINA) offsets.push(offset);
+  const paginas: TReporteData[][] = [primera.data ?? []];
+  let cargados = Math.min(PRIMERA_PAGINA, total);
+  alAvanzar?.({ cargados, total });
+
+  await enParalelo(
+    offsets.map((offset, indice) => async () => {
+      const pagina = await pedir<TReporteData>(endpoint, { ...cuerpo, offset, limit: PAGINA });
+      paginas[indice + 1] = pagina.data ?? [];
+      cargados += Math.min(PAGINA, total - offset + 1);
+      alAvanzar?.({ cargados, total });
+    }),
+    signal,
+  );
+  return paginas.flat();
+};
+
+/** Corre las tareas en orden, PAGINAS_A_LA_VEZ a la vez; si una falla o se aborta, no empieza más. */
+const enParalelo = async (tareas: (() => Promise<void>)[], signal?: AbortSignal) => {
+  let siguiente = 0;
+  const trabajador = async () => {
+    try {
+      while (siguiente < tareas.length) {
+        signal?.throwIfAborted();
+        await tareas[siguiente++]();
+      }
+    } catch (error) {
+      siguiente = tareas.length; // los demás trabajadores no empiezan más tareas
+      throw error;
+    }
+  };
+  await Promise.all(Array.from({ length: PAGINAS_A_LA_VEZ }, trabajador));
+};
+
+/** Una petición al backend. Solicitudes idénticas simultáneas comparten la promesa. */
+const pedir = async <TReporteData>(
+  endpoint: string,
+  cuerpoSolicitud: object,
+): Promise<RespuestaReporte<TReporteData>> => {
   const claveSolicitud = `${endpoint}:${JSON.stringify(cuerpoSolicitud)}`;
 
   const solicitudExistente = solicitudesPendientes.get(claveSolicitud) as
-    | Promise<TReporteData[]>
+    | Promise<RespuestaReporte<TReporteData>>
     | undefined;
 
   if (solicitudExistente) {
     return solicitudExistente;
   }
 
-  const promesaSolicitud = apiFetch<{ data?: TReporteData[] }>(
+  const promesaSolicitud = apiFetch<RespuestaReporte<TReporteData>>(
     `/reports/${endpoint}`,
     { method: "POST", body: cuerpoSolicitud },
-  )
-    .then((resultado) => resultado.data ?? []);
+  );
 
   solicitudesPendientes.set(claveSolicitud, promesaSolicitud);
 
@@ -78,22 +163,64 @@ const obtenerTramo = async <TReporteData>({
   }
 };
 
+const FUENTES_CORTE = ["facturas", "bancos"] as const;
+
 /**
- * Reporte a una fecha de corte (Cuentas por cobrar): viaja un solo día y la
- * respuesta trae el corte con el que se calcularon los saldos.
+ * Reporte a una fecha de corte (Cuentas por cobrar y por pagar): viaja un solo
+ * día y la respuesta trae el corte con el que se calcularon los saldos.
+ *
+ * El backend arma el reporte con todos los registros juntos, así que las
+ * páginas no traen filas: primero se le piden una por una las páginas de sus
+ * dos búsquedas (las lee y las guarda, y de ahí sale el avance real) y al final
+ * el reporte, que ya no va a FileMaker. Si ya lo tiene en caché, responde
+ * `listo` y se pide de una vez.
  */
 export const obtenerReporteCorte = async <TReporteData>({
   endpoint,
   fechaCorte,
   refrescar,
+  signal,
+  alAvanzar,
 }: {
   endpoint: string;
   fechaCorte: string;
   refrescar?: boolean;
-}): Promise<{ fechaCorte: string; data: TReporteData[] }> => {
-  const resultado = await apiFetch<{ fechaCorte: string; data?: TReporteData[] }>(
-    `/reports/${endpoint}`,
-    { method: "POST", body: { fechaCorte, ...(refrescar && { refresh: true }) } },
+} & OpcionesReporte): Promise<{ fechaCorte: string; data: TReporteData[] }> => {
+  const ruta = `/reports/${endpoint}`;
+  const pedirPagina = (fuente: string, offset: number, limit: number) =>
+    apiFetch<{ total: number; listo?: boolean }>(ruta, {
+      method: "POST",
+      body: { fechaCorte, ...(refrescar && { refresh: true }), fuente, offset, limit },
+    });
+
+  const primeras = await Promise.all(
+    FUENTES_CORTE.map((fuente) => pedirPagina(fuente, 1, PRIMERA_PAGINA)),
   );
+  const yaEnCache = primeras.some((primera) => primera.listo);
+  if (!yaEnCache) {
+    const total = primeras.reduce((suma, primera) => suma + primera.total, 0);
+    let cargados = primeras.reduce((suma, primera) => suma + Math.min(PRIMERA_PAGINA, primera.total), 0);
+    alAvanzar?.({ cargados, total });
+    const tareas = FUENTES_CORTE.flatMap((fuente, i) => {
+      const deLaFuente: (() => Promise<void>)[] = [];
+      for (let offset = PRIMERA_PAGINA + 1; offset <= primeras[i].total; offset += PAGINA) {
+        deLaFuente.push(async () => {
+          await pedirPagina(fuente, offset, PAGINA);
+          cargados += Math.min(PAGINA, primeras[i].total - offset + 1);
+          alAvanzar?.({ cargados, total });
+        });
+      }
+      return deLaFuente;
+    });
+    await enParalelo(tareas, signal);
+  }
+
+  signal?.throwIfAborted();
+  // El backend arma el reporte con las páginas recién leídas; `refresh` solo
+  // cuenta si las perdió (se reinició) y tiene que leer todo de nuevo.
+  const resultado = await apiFetch<{ fechaCorte: string; data?: TReporteData[] }>(ruta, {
+    method: "POST",
+    body: { fechaCorte, ...(refrescar && { refresh: true }) },
+  });
   return { fechaCorte: resultado.fechaCorte, data: resultado.data ?? [] };
 };
