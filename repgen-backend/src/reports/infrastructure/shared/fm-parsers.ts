@@ -4,10 +4,19 @@
  * "cero" no son lo mismo en un reporte.
  */
 
-/** MM/DD/YYYY o "MM/DD/YYYY HH:MM:SS" de FileMaker -> YYYY-MM-DD; vacío -> null. */
+/**
+ * MM/DD/YYYY o "MM/DD/YYYY HH:MM:SS" de FileMaker -> YYYY-MM-DD; vacío -> null.
+ * También acepta YYYY-MM-DD (con o sin hora), como viene la fecha de un CFDI.
+ * Cualquier otro texto lanza un error que dice el valor, para verlo en el log.
+ */
 export function fecha(valor: unknown): string | null {
   if (typeof valor !== 'string' || !valor.trim()) return null;
-  const [m, d, y] = valor.trim().split(' ')[0].split('/');
+  const dia = valor.trim().split(/[ T]/)[0];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(dia)) return dia;
+  const [m, d, y] = dia.split('/');
+  if (!m || !d || !y) {
+    throw new Error(`Fecha de FileMaker con formato inesperado: "${valor}"`);
+  }
   return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
 
