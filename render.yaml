@@ -1,0 +1,45 @@
+# Blueprint de Render: solo el backend. El frontend sigue en Vercel
+# (repgen-frontend/vercel.json reenvia /api a este servicio).
+# Alta: Render -> New -> Blueprint -> conectar este repo.
+# Variables y sus explicaciones: repgen-backend/.env.example
+services:
+  - type: web
+    name: repgen-backend
+    runtime: docker
+    dockerfilePath: ./repgen-backend/Dockerfile
+    dockerContext: . # raiz del monorepo: el Dockerfile necesita el workspace pnpm
+    plan: starter # el plan free duerme el servicio tras 15 min sin trafico
+    # region: oregon # por defecto; elegir la mas cercana al FileMaker Server
+    autoDeployTrigger: checksPass # despliega solo si pasa el CI del commit
+    # Mismas rutas que disparan ci-backend.yml: un cambio solo de frontend no redespliega.
+    buildFilter:
+      paths:
+        - repgen-backend/**
+        - packages/**
+        - package.json
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+        - render.yaml
+    envVars:
+      # PORT lo inyecta Render; main.ts ya lo lee.
+      - key: NODE_ENV
+        value: production
+      - key: FM_REQUEST_TIMEOUT_MS
+        value: 120000
+      - key: FM_POOL_REPORTES
+        value: 6 # el codigo usa 2 si falta; ver .env.example
+      # sync: false = el valor se captura en el panel de Render, no vive en el repo.
+      - key: FRONTEND_URL # origen CORS: la URL publica del frontend en Vercel, sin / final
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: MASTER_KEY
+        sync: false
+      - key: FM_SERVER
+        sync: false
+      - key: FM_USERNAME
+        sync: false
+      - key: FM_PASSWORD
+        sync: false
+      - key: FM_DATABASES # obligatoria: sin ella el backend no arranca
+        sync: false
