@@ -197,7 +197,34 @@ describe('AuthService', () => {
     expect(res.user.id).not.toBe('45');
   });
 
-  it.each(['', 0, 'abc'])(
+  it('should accept id_usuario 0 (FileMaker developer) as a regular api_user', async () => {
+    mockFileMakerService.findRecords = jest.fn().mockResolvedValue({
+      response: {
+        data: [
+          {
+            fieldData: {
+              [apiAuthFieldMapJson.data.fecha_expiration]: new Date(
+                Date.now() + 1000 * 60 * 60,
+              ).toISOString(),
+              [apiAuthFieldMapJson.data.nombre_usuario]: 'Dev FM',
+              [apiAuthFieldMapJson.data.id_usuario]: 0,
+            },
+            recordId: '10',
+          },
+        ],
+      },
+    });
+    mockFileMakerService.deleteRecord = jest.fn().mockResolvedValue(undefined);
+    mockJwtService.signAsync.mockResolvedValue('signed-token');
+
+    const res = await service.validateTokenFileMaker(
+      '99999999-9999-9999-9999-999999999999',
+      'testdb',
+    );
+    expect(res.user).toMatchObject({ id: 0, role: 'api_user' });
+  });
+
+  it.each(['', ' ', null, -1, 1.5, 'abc'])(
     'should reject without signing when id_usuario is %p',
     async (badId) => {
       mockFileMakerService.findRecords = jest.fn().mockResolvedValue({
