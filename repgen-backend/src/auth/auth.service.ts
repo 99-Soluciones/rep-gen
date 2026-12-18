@@ -49,7 +49,7 @@ export class AuthService {
 
       // La master key es solo para desarrollo: emite un JWT para cualquier tenant permitido.
       if (this.isDevelopment && this.master_key && token === this.master_key) {
-        // id 0 = sin usuario en FileMaker (sus vistas no chocan con las de nadie).
+        // id 0 = el del desarrollador en FileMaker (comparte sus vistas).
         // Los permisos se deciden por role, nunca por id.
         const payload = {
           id: 0,
@@ -124,13 +124,19 @@ export class AuthService {
       const userName = getTokenInfo.response.data[0].fieldData[
         apiAuthFieldMapJson.data.nombre_usuario
       ] as string;
-      const userID = Number(
+      const rawUserID =
         getTokenInfo.response.data[0].fieldData[
           apiAuthFieldMapJson.data.id_usuario
-        ],
-      );
-      // Number('') es 0: un id_usuario vacío nunca debe parecerse al id del DEV.
-      if (!Number.isInteger(userID) || userID <= 0) {
+        ];
+      const userID = Number(rawUserID);
+      // El desarrollador de FileMaker tiene id 0, así que 0 es válido; pero
+      // Number('') también es 0 y un id_usuario vacío no debe pasar por él.
+      if (
+        (typeof rawUserID !== 'number' &&
+          (typeof rawUserID !== 'string' || rawUserID.trim() === '')) ||
+        !Number.isInteger(userID) ||
+        userID < 0
+      ) {
         throw new UnauthorizedException('El token no tiene un usuario válido');
       }
 
