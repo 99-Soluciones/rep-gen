@@ -157,7 +157,9 @@ export class AuthService {
       const payload = {
         id: userID,
         name: userName,
-        role: 'api_user',
+        // El id 0 es el desarrollador de FileMaker: no tiene registros en
+        // api_permisoBancos, así que recibe el rol que ve todos los bancos.
+        role: userID === 0 ? DEV_ROLE : 'api_user',
         tenant: dbName,
       };
 

@@ -197,7 +197,7 @@ describe('AuthService', () => {
     expect(res.user.id).not.toBe('45');
   });
 
-  it('should accept id_usuario 0 (FileMaker developer) as a regular api_user', async () => {
+  it('should give the dev role to id_usuario 0 (FileMaker developer)', async () => {
     mockFileMakerService.findRecords = jest.fn().mockResolvedValue({
       response: {
         data: [
@@ -221,7 +221,7 @@ describe('AuthService', () => {
       '99999999-9999-9999-9999-999999999999',
       'testdb',
     );
-    expect(res.user).toMatchObject({ id: 0, role: 'api_user' });
+    expect(res.user).toMatchObject({ id: 0, role: 'dev' });
   });
 
   it.each(['', ' ', null, -1, 1.5, 'abc'])(
