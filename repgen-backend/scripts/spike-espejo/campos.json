@@ -1,0 +1,3624 @@
+{
+ "venta": {
+  "tabla_base": "VENTA_",
+  "ocurrencia": "VENTA_|",
+  "llave": "id_venta",
+  "columnas": [
+   {
+    "columna": "id_venta",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "__id_venta"
+   },
+   {
+    "columna": "cfdi_devscanxml_isbrunfullmethod_v0_20_1r",
+    "tipo": "numeric",
+    "fm_id": 4,
+    "fm_nombre": "cfdi_DEVscanXML_isBRunFullMethod_v0_20_1r"
+   },
+   {
+    "columna": "id_cliente",
+    "tipo": "numeric",
+    "fm_id": 6,
+    "fm_nombre": "_id_cliente"
+   },
+   {
+    "columna": "area_fechaventa",
+    "tipo": "date",
+    "fm_id": 7,
+    "fm_nombre": "area_fechaVenta"
+   },
+   {
+    "columna": "link_alta",
+    "tipo": "text",
+    "fm_id": 8,
+    "fm_nombre": "_Link_Alta"
+   },
+   {
+    "columna": "area_timestampventas",
+    "tipo": "timestamp",
+    "fm_id": 9,
+    "fm_nombre": "area_timestampVentas"
+   },
+   {
+    "columna": "area_timestampfacturacion",
+    "tipo": "timestamp",
+    "fm_id": 10,
+    "fm_nombre": "area_timestampFacturacion"
+   },
+   {
+    "columna": "area_timestampalmacen",
+    "tipo": "timestamp",
+    "fm_id": 11,
+    "fm_nombre": "area_timestampAlmacen"
+   },
+   {
+    "columna": "entrega_is_local_envio_recolect_otro",
+    "tipo": "text",
+    "fm_id": 14,
+    "fm_nombre": "entrega_Is_LOCAL_ENVIO_RECOLECT_OTRO"
+   },
+   {
+    "columna": "entrega_instruct_infoadicional_ventas",
+    "tipo": "text",
+    "fm_id": 15,
+    "fm_nombre": "entrega_instruct_InfoAdicional_Ventas"
+   },
+   {
+    "columna": "area_user_repartos_v_0_28_1r",
+    "tipo": "text",
+    "fm_id": 16,
+    "fm_nombre": "area_user_repartos_v_0_28_1r"
+   },
+   {
+    "columna": "entrega_dest_localorpersonaname",
+    "tipo": "text",
+    "fm_id": 26,
+    "fm_nombre": "entrega_dest_LocalOrPersonaName"
+   },
+   {
+    "columna": "entrega_dest_address1",
+    "tipo": "text",
+    "fm_id": 27,
+    "fm_nombre": "entrega_dest_Address1"
+   },
+   {
+    "columna": "entrega_dest_colonia",
+    "tipo": "text",
+    "fm_id": 29,
+    "fm_nombre": "entrega_dest_Colonia"
+   },
+   {
+    "columna": "entrega_dest_delegacion",
+    "tipo": "text",
+    "fm_id": 30,
+    "fm_nombre": "entrega_dest_Delegacion"
+   },
+   {
+    "columna": "entrega_dest_ciudad",
+    "tipo": "text",
+    "fm_id": 31,
+    "fm_nombre": "entrega_dest_Ciudad"
+   },
+   {
+    "columna": "entrega_dest_edo",
+    "tipo": "text",
+    "fm_id": 32,
+    "fm_nombre": "entrega_dest_EDO"
+   },
+   {
+    "columna": "entrega_dest_cp",
+    "tipo": "text",
+    "fm_id": 33,
+    "fm_nombre": "entrega_dest_CP"
+   },
+   {
+    "columna": "entrega_instruct_contactotelefono",
+    "tipo": "text",
+    "fm_id": 35,
+    "fm_nombre": "entrega_instruct_contactoTelefono"
+   },
+   {
+    "columna": "id_repvent",
+    "tipo": "numeric",
+    "fm_id": 36,
+    "fm_nombre": "_id_repVent"
+   },
+   {
+    "columna": "link_1",
+    "tipo": "numeric",
+    "fm_id": 37,
+    "fm_nombre": "_Link_1"
+   },
+   {
+    "columna": "cfdi_isfacturado_pendiente",
+    "tipo": "text",
+    "fm_id": 40,
+    "fm_nombre": "cfdi_isFacturado_Pendiente"
+   },
+   {
+    "columna": "cfdi_isb_mostradorgenerico_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 41,
+    "fm_nombre": "cfdi_isB_MostradorGenerico_v0_23_1r"
+   },
+   {
+    "columna": "cfdi_uid",
+    "tipo": "text",
+    "fm_id": 43,
+    "fm_nombre": "cfdi_UID"
+   },
+   {
+    "columna": "cfdi_facturafechatimbrar",
+    "tipo": "date",
+    "fm_id": 44,
+    "fm_nombre": "cfdi_FacturaFechaTimbrar"
+   },
+   {
+    "columna": "area_user_almacen_v_0_28_1r",
+    "tipo": "text",
+    "fm_id": 45,
+    "fm_nombre": "area_user_almacen_v_0_28_1r"
+   },
+   {
+    "columna": "entrega_instruct_contactoname",
+    "tipo": "text",
+    "fm_id": 46,
+    "fm_nombre": "entrega_instruct_contactoName"
+   },
+   {
+    "columna": "area_sortkey_0cotizacion_1ventas_2facturacion_3almacen_4rep_f47",
+    "tipo": "text",
+    "fm_id": 47,
+    "fm_nombre": "area__sortKey_0Cotizacion_1Ventas_2Facturacion_3Almacen_4Repartos_5Cancelada_v0_21_3_2r"
+   },
+   {
+    "columna": "log_created_user",
+    "tipo": "text",
+    "fm_id": 48,
+    "fm_nombre": "Log_Created_User"
+   },
+   {
+    "columna": "log_modified_user",
+    "tipo": "text",
+    "fm_id": 49,
+    "fm_nombre": "Log_Modified_User"
+   },
+   {
+    "columna": "log_modified_time",
+    "tipo": "timestamp",
+    "fm_id": 50,
+    "fm_nombre": "Log_Modified_Time"
+   },
+   {
+    "columna": "saldo_ispendiente_cobrado_nocobrar_cancelado",
+    "tipo": "text",
+    "fm_id": 57,
+    "fm_nombre": "saldo_isPendiente_Cobrado_NoCobrar_Cancelado"
+   },
+   {
+    "columna": "entrega_instruct_fechaentregaoriginal",
+    "tipo": "date",
+    "fm_id": 59,
+    "fm_nombre": "entrega_instruct_FechaEntregaORIGINAL"
+   },
+   {
+    "columna": "cfdi_cancel_timestamp_v0_23_1r",
+    "tipo": "timestamp",
+    "fm_id": 74,
+    "fm_nombre": "cfdi_CANCEL_timestamp_v0_23_1r"
+   },
+   {
+    "columna": "monto_importe_sindiscount_sinieps",
+    "tipo": "numeric",
+    "fm_id": 80,
+    "fm_nombre": "monto_Importe_sinDiscount_sinIEPS"
+   },
+   {
+    "columna": "monto_contraieps",
+    "tipo": "numeric",
+    "fm_id": 82,
+    "fm_nombre": "monto_contraIEPS"
+   },
+   {
+    "columna": "monto_margin_costo",
+    "tipo": "numeric",
+    "fm_id": 83,
+    "fm_nombre": "monto_Margin_Costo"
+   },
+   {
+    "columna": "monto_contraiva",
+    "tipo": "numeric",
+    "fm_id": 85,
+    "fm_nombre": "monto_contraIVA"
+   },
+   {
+    "columna": "monto_grantotal",
+    "tipo": "numeric",
+    "fm_id": 87,
+    "fm_nombre": "monto_GranTotal"
+   },
+   {
+    "columna": "saldo_pendiente_grantotal",
+    "tipo": "numeric",
+    "fm_id": 88,
+    "fm_nombre": "saldo_Pendiente_GranTotal"
+   },
+   {
+    "columna": "saldo_pagado_enpagos",
+    "tipo": "numeric",
+    "fm_id": 89,
+    "fm_nombre": "saldo_Pagado_enPAGOS"
+   },
+   {
+    "columna": "entrega_instruct_fechaentregaisb_concita_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 96,
+    "fm_nombre": "entrega_instruct_FechaEntregaIsB_conCITA|v0_26_3r"
+   },
+   {
+    "columna": "monto_importe_condiscount_sinieps",
+    "tipo": "numeric",
+    "fm_id": 99,
+    "fm_nombre": "monto_Importe_conDiscount_sinIEPS"
+   },
+   {
+    "columna": "monto_importe_discountmonto",
+    "tipo": "numeric",
+    "fm_id": 102,
+    "fm_nombre": "monto_Importe_DiscountMonto"
+   },
+   {
+    "columna": "saldo_fecha_liquidacion_ingresoitm_v0_22_1r",
+    "tipo": "date",
+    "fm_id": 105,
+    "fm_nombre": "saldo_fecha_liquidacion_ingresoITM_v0_22_1r"
+   },
+   {
+    "columna": "saldo_fechalimitepago",
+    "tipo": "date",
+    "fm_id": 109,
+    "fm_nombre": "saldo_FechaLimitePago"
+   },
+   {
+    "columna": "saldo_diasvencido",
+    "tipo": "numeric",
+    "fm_id": 111,
+    "fm_nombre": "saldo_DiasVencido"
+   },
+   {
+    "columna": "saldo_fecha_liquidacion_bancoitm_nocobrar",
+    "tipo": "date",
+    "fm_id": 112,
+    "fm_nombre": "saldo_fecha_liquidacion_bancoITM_noCobrar"
+   },
+   {
+    "columna": "credit_dias",
+    "tipo": "numeric",
+    "fm_id": 113,
+    "fm_nombre": "credit_dias"
+   },
+   {
+    "columna": "isb_iepsnograbarieps_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 115,
+    "fm_nombre": "isB_iepsNoGrabarIEPS_v0_21_3_2"
+   },
+   {
+    "columna": "cfdi_idu_user_quientimbrolafactura_v0_26_3r",
+    "tipo": "text",
+    "fm_id": 124,
+    "fm_nombre": "cfdi_idu_user_QuienTimbroLaFactura|v0.26.3r"
+   },
+   {
+    "columna": "credit_anular_isbtopesoverride",
+    "tipo": "numeric",
+    "fm_id": 132,
+    "fm_nombre": "credit_anular_isBTopesOverride"
+   },
+   {
+    "columna": "cfdi_cancel_fecha_v0_23_1r",
+    "tipo": "date",
+    "fm_id": 136,
+    "fm_nombre": "cfdi_CANCEL_fecha_v0_23_1r"
+   },
+   {
+    "columna": "area_fecharepartos",
+    "tipo": "date",
+    "fm_id": 138,
+    "fm_nombre": "area_fechaRepartos"
+   },
+   {
+    "columna": "link_facturado",
+    "tipo": "text",
+    "fm_id": 141,
+    "fm_nombre": "_Link_Facturado"
+   },
+   {
+    "columna": "tasa_comission_ajustada",
+    "tipo": "numeric",
+    "fm_id": 142,
+    "fm_nombre": "tasa_comission_ajustada"
+   },
+   {
+    "columna": "entrega_instruct_hora2",
+    "tipo": "interval",
+    "fm_id": 143,
+    "fm_nombre": "entrega_instruct_Hora2"
+   },
+   {
+    "columna": "entrega_instruct_hora1",
+    "tipo": "interval",
+    "fm_id": 144,
+    "fm_nombre": "entrega_instruct_Hora1"
+   },
+   {
+    "columna": "entrega_instruct_horacondition",
+    "tipo": "text",
+    "fm_id": 145,
+    "fm_nombre": "entrega_instruct_HoraCondition"
+   },
+   {
+    "columna": "tasa_comission_base_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 146,
+    "fm_nombre": "tasa_comission_base_v0_23_1r"
+   },
+   {
+    "columna": "monto_comission_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 151,
+    "fm_nombre": "monto_comission_v0.23_1r"
+   },
+   {
+    "columna": "cfdi_factura_timestamp_astimestamp_v0_23_1r",
+    "tipo": "timestamp",
+    "fm_id": 158,
+    "fm_nombre": "cfdi_Factura_TimeStamp_asTimeStamp_v0_23_1r"
+   },
+   {
+    "columna": "saldo_pagado_enanticipos_v0_22_1r",
+    "tipo": "numeric",
+    "fm_id": 163,
+    "fm_nombre": "saldo_Pagado_enANTICIPOS_v0_22_1r"
+   },
+   {
+    "columna": "idu_cdfi_usocdfi",
+    "tipo": "text",
+    "fm_id": 164,
+    "fm_nombre": "_idu_cdfi_usoCDFI"
+   },
+   {
+    "columna": "idu_cdfi_formapago",
+    "tipo": "text",
+    "fm_id": 165,
+    "fm_nombre": "_idu_cdfi_formaPago"
+   },
+   {
+    "columna": "idu_cdfi_metopago",
+    "tipo": "text",
+    "fm_id": 166,
+    "fm_nombre": "_idu_cdfi_metoPago"
+   },
+   {
+    "columna": "cfdi_factura_timestamp_asstring",
+    "tipo": "text",
+    "fm_id": 167,
+    "fm_nombre": "cfdi_Factura_TimeStamp_asString"
+   },
+   {
+    "columna": "cfdi_nocertificadosat",
+    "tipo": "text",
+    "fm_id": 168,
+    "fm_nombre": "cfdi_NoCertificadoSAT"
+   },
+   {
+    "columna": "cfdi_version",
+    "tipo": "text",
+    "fm_id": 169,
+    "fm_nombre": "cfdi_Version"
+   },
+   {
+    "columna": "cfdi_sellosat",
+    "tipo": "text",
+    "fm_id": 170,
+    "fm_nombre": "cfdi_SelloSAT"
+   },
+   {
+    "columna": "cfdi_sellocfd",
+    "tipo": "text",
+    "fm_id": 171,
+    "fm_nombre": "cfdi_SelloCFD"
+   },
+   {
+    "columna": "cfdi_facturaserievalor",
+    "tipo": "text",
+    "fm_id": 172,
+    "fm_nombre": "cfdi_FacturaSerieValor"
+   },
+   {
+    "columna": "cfdi_facturafolio",
+    "tipo": "numeric",
+    "fm_id": 173,
+    "fm_nombre": "cfdi_FacturaFolio"
+   },
+   {
+    "columna": "cfdi_uuid",
+    "tipo": "text",
+    "fm_id": 175,
+    "fm_nombre": "cfdi_UUID"
+   },
+   {
+    "columna": "cdfi_cadenaoriginal",
+    "tipo": "text",
+    "fm_id": 177,
+    "fm_nombre": "cdfi_cadenaOriginal"
+   },
+   {
+    "columna": "idu_price",
+    "tipo": "text",
+    "fm_id": 178,
+    "fm_nombre": "_idu_price"
+   },
+   {
+    "columna": "area_is_cotizacion_ventas_facturacion_almacen_repartos_can_f192",
+    "tipo": "text",
+    "fm_id": 192,
+    "fm_nombre": "area__is_Cotizacion_Ventas_Facturacion_Almacen_Repartos_Cancelada"
+   },
+   {
+    "columna": "id_bodega",
+    "tipo": "numeric",
+    "fm_id": 195,
+    "fm_nombre": "_id_bodega"
+   },
+   {
+    "columna": "area_fechaalmacen",
+    "tipo": "date",
+    "fm_id": 212,
+    "fm_nombre": "area_fechaAlmacen"
+   },
+   {
+    "columna": "area_timestamprepartos",
+    "tipo": "timestamp",
+    "fm_id": 213,
+    "fm_nombre": "area_timestampRepartos"
+   },
+   {
+    "columna": "area_fechafacturacion",
+    "tipo": "date",
+    "fm_id": 214,
+    "fm_nombre": "area_fechaFacturacion"
+   },
+   {
+    "columna": "cfdi_numparcialproxima",
+    "tipo": "numeric",
+    "fm_id": 245,
+    "fm_nombre": "cfdi_numParcialProxima"
+   },
+   {
+    "columna": "saldo_isbvencido",
+    "tipo": "numeric",
+    "fm_id": 256,
+    "fm_nombre": "saldo_isBVencido"
+   },
+   {
+    "columna": "saldo_sortestadodecuentastatus",
+    "tipo": "text",
+    "fm_id": 257,
+    "fm_nombre": "saldo_sortEstadoDeCuentaStatus"
+   },
+   {
+    "columna": "saldo_sortestadodecuentafecha",
+    "tipo": "date",
+    "fm_id": 258,
+    "fm_nombre": "saldo_sortEstadoDeCuentaFecha"
+   },
+   {
+    "columna": "entrega_instruct_paquetisb",
+    "tipo": "numeric",
+    "fm_id": 278,
+    "fm_nombre": "entrega_instruct_paquetIsB"
+   },
+   {
+    "columna": "entrega_instruct_paquetfleteranombre",
+    "tipo": "text",
+    "fm_id": 279,
+    "fm_nombre": "entrega_instruct_paquetFleteraNombre"
+   },
+   {
+    "columna": "entrega_instruct_paquetinstrucciones",
+    "tipo": "text",
+    "fm_id": 280,
+    "fm_nombre": "entrega_instruct_paquetInstrucciones"
+   },
+   {
+    "columna": "entrega_dest_pais",
+    "tipo": "text",
+    "fm_id": 283,
+    "fm_nombre": "entrega_dest_Pais"
+   },
+   {
+    "columna": "entregaapartado_isbentregarmercancias",
+    "tipo": "numeric",
+    "fm_id": 289,
+    "fm_nombre": "entregaApartado__IsBEntregarMercancias"
+   },
+   {
+    "columna": "entrega_instruct_paquetisdomicilio_ocurre",
+    "tipo": "text",
+    "fm_id": 290,
+    "fm_nombre": "entrega_instruct_paquetIsDomicilio_Ocurre"
+   },
+   {
+    "columna": "entrega_instruct_fechadianombreespanol",
+    "tipo": "text",
+    "fm_id": 296,
+    "fm_nombre": "entrega_instruct_FechaDiaNombreEspanol"
+   },
+   {
+    "columna": "cfdi_recip_rfc_v0_16_0",
+    "tipo": "text",
+    "fm_id": 299,
+    "fm_nombre": "cfdi_recip_RFC_v0_16_0"
+   },
+   {
+    "columna": "cfdi_recip_razonsocial_v0_16_0",
+    "tipo": "text",
+    "fm_id": 300,
+    "fm_nombre": "cfdi_recip_RazonSocial_v0_16_0"
+   },
+   {
+    "columna": "idu_tc_moneda_v0_16_0",
+    "tipo": "text",
+    "fm_id": 301,
+    "fm_nombre": "_idu_tc_moneda_v0_16_0"
+   },
+   {
+    "columna": "id_cfdi_serie_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 305,
+    "fm_nombre": "_id_cfdi_serie_v0_16_0"
+   },
+   {
+    "columna": "area_user_captura_v0_28_1r",
+    "tipo": "text",
+    "fm_id": 310,
+    "fm_nombre": "area_user_captura_v0_28_1r"
+   },
+   {
+    "columna": "monto_favorivaretenido_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 314,
+    "fm_nombre": "monto_favorIVAretenido_v0_18_1"
+   },
+   {
+    "columna": "monto_favorisrretenido_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 315,
+    "fm_nombre": "monto_favorISRretenido_v0_18_1"
+   },
+   {
+    "columna": "id_venta_relacionado_07anticipo_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 317,
+    "fm_nombre": "_id_venta.relacionado_07anticipo_v0_18_1"
+   },
+   {
+    "columna": "cfdi_facturaseriefolio_v0_18_1",
+    "tipo": "text",
+    "fm_id": 319,
+    "fm_nombre": "cfdi_facturaSerieFolio_v0_18_1"
+   },
+   {
+    "columna": "monto_contraisr_porcoeficiente_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 320,
+    "fm_nombre": "monto_contraISR_porCoeficiente_v0_18_1"
+   },
+   {
+    "columna": "tasa_isr_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 331,
+    "fm_nombre": "tasa_ISR_v0_18_1"
+   },
+   {
+    "columna": "tasa_descuento_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 335,
+    "fm_nombre": "tasa_Descuento_v0_18_1"
+   },
+   {
+    "columna": "area_user_facturacion_v_0_28_1r",
+    "tipo": "text",
+    "fm_id": 338,
+    "fm_nombre": "area_user_facturacion_v_0_28_1r"
+   },
+   {
+    "columna": "cfdi_observaciones_v0_18_4",
+    "tipo": "text",
+    "fm_id": 345,
+    "fm_nombre": "cfdi_Observaciones_v0_18_4"
+   },
+   {
+    "columna": "saldo_pendiente_contraiva_v0_18_4",
+    "tipo": "numeric",
+    "fm_id": 346,
+    "fm_nombre": "saldo_Pendiente_contraIVA_v0_18_4"
+   },
+   {
+    "columna": "saldo_pendiente_contraieps_v0_18_4",
+    "tipo": "numeric",
+    "fm_id": 347,
+    "fm_nombre": "saldo_Pendiente_contraIEPS_v0_18_4"
+   },
+   {
+    "columna": "saldo_pendiente_contraisr_v0_18_4",
+    "tipo": "numeric",
+    "fm_id": 348,
+    "fm_nombre": "saldo_Pendiente_contraISR_v0_18_4"
+   },
+   {
+    "columna": "saldo_pendiente_favorisrretenido_v0_18_4",
+    "tipo": "numeric",
+    "fm_id": 349,
+    "fm_nombre": "saldo_Pendiente_favorISRretenido_v0_18_4"
+   },
+   {
+    "columna": "saldo_pendiente_favorivaretenido_v0_18_4",
+    "tipo": "numeric",
+    "fm_id": 350,
+    "fm_nombre": "saldo_Pendiente_favorIVAretenido_v0_18_4"
+   },
+   {
+    "columna": "isb_iepsnodesglosarieps_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 358,
+    "fm_nombre": "isB_iepsNoDesglosarIEPS_v0_20_0"
+   },
+   {
+    "columna": "monto_importe_condiscount_conieps_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 359,
+    "fm_nombre": "monto_Importe_conDiscount_conIEPS_v0_20_0"
+   },
+   {
+    "columna": "monto_importe_condiscount_display_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 360,
+    "fm_nombre": "monto_Importe_conDiscount_Display_v0_20_0"
+   },
+   {
+    "columna": "monto_importe_sindiscount_conieps_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 367,
+    "fm_nombre": "monto_Importe_sinDiscount_conIEPS_v0_20_0"
+   },
+   {
+    "columna": "monto_importe_sindiscount_display_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 368,
+    "fm_nombre": "monto_Importe_sinDiscount_Display_v0_20_0"
+   },
+   {
+    "columna": "cfdi_isb_timbreenproceso_v0_21_2_1",
+    "tipo": "numeric",
+    "fm_id": 369,
+    "fm_nombre": "cfdi_isB_timbreEnProceso_v0_21_2_1"
+   },
+   {
+    "columna": "isb_ventaenchecksum_v0_21_3_5",
+    "tipo": "numeric",
+    "fm_id": 382,
+    "fm_nombre": "isB_ventaEnCheckSum_v0_21_3_5"
+   },
+   {
+    "columna": "cotizacion_nombre_v0_23_1",
+    "tipo": "text",
+    "fm_id": 385,
+    "fm_nombre": "cotizacion_nombre_v0_23_1"
+   },
+   {
+    "columna": "cfdi_emailfechassent_v0_23_1",
+    "tipo": "text",
+    "fm_id": 388,
+    "fm_nombre": "cfdi_emailFechasSent_v0_23_1"
+   },
+   {
+    "columna": "credit_anular_diasrebasado_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 389,
+    "fm_nombre": "credit_anular_diasRebasado_v0_23_1"
+   },
+   {
+    "columna": "credit_anular_montorebasado_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 390,
+    "fm_nombre": "credit_anular_montoRebasado_v0_23_1"
+   },
+   {
+    "columna": "credit_anular_id_userrec_quienloanulo_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 391,
+    "fm_nombre": "credit_anular__id_userRec_quienLoAnulo_v0_23_1"
+   },
+   {
+    "columna": "entregaapartado_count_total_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 392,
+    "fm_nombre": "entregaApartado.count.TOTAL|v0.23.1"
+   },
+   {
+    "columna": "entregaapartado_count_apartados_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 393,
+    "fm_nombre": "entregaApartado.count.APARTADOS|v0.23.1"
+   },
+   {
+    "columna": "credit_instrucciones_v0_23_1",
+    "tipo": "text",
+    "fm_id": 395,
+    "fm_nombre": "credit_Instrucciones_v0_23_1"
+   },
+   {
+    "columna": "area_fechacotizacion_v0_23_1",
+    "tipo": "date",
+    "fm_id": 396,
+    "fm_nombre": "area_fechaCotizacion_v0_23_1"
+   },
+   {
+    "columna": "monto_margin_utilidad_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 397,
+    "fm_nombre": "monto_Margin_Utilidad_v0_23_1"
+   },
+   {
+    "columna": "tasa_utilidad_v0_23_1",
+    "tipo": "numeric",
+    "fm_id": 398,
+    "fm_nombre": "tasa_utilidad_v0_23_1"
+   },
+   {
+    "columna": "cfdi_condpago_v0_24_1",
+    "tipo": "text",
+    "fm_id": 403,
+    "fm_nombre": "cfdi_condPago_v0_24_1"
+   },
+   {
+    "columna": "entrega_dest_email_v0_25_2",
+    "tipo": "text",
+    "fm_id": 413,
+    "fm_nombre": "entrega_dest_email_v0_25_2"
+   },
+   {
+    "columna": "tc_fechapublicadooficialdof_v0_25_3",
+    "tipo": "date",
+    "fm_id": 420,
+    "fm_nombre": "tc_fechaPublicadoOficialDOF_v0_25_3"
+   },
+   {
+    "columna": "tc_tipocambiovalor_v0_25_3",
+    "tipo": "numeric",
+    "fm_id": 421,
+    "fm_nombre": "tc_tipoCambioValor_v0_25_3"
+   },
+   {
+    "columna": "tc_isfijo_orig_mxn_v0_25_3",
+    "tipo": "text",
+    "fm_id": 422,
+    "fm_nombre": "tc_isFijo_ORIG_MXN_v0_25_3"
+   },
+   {
+    "columna": "tc_mostrar_orig_mxn_v0_25_3",
+    "tipo": "text",
+    "fm_id": 423,
+    "fm_nombre": "tc_mostrar_ORIG_MXN_v0.25.3"
+   },
+   {
+    "columna": "cfdi_isb_timbrarcompcomercioexterior_v0_25_3",
+    "tipo": "numeric",
+    "fm_id": 424,
+    "fm_nombre": "cfdi_isB_TimbrarCompComercioExterior_v0_25_3"
+   },
+   {
+    "columna": "tc_fechautilizado_v0_25_3",
+    "tipo": "date",
+    "fm_id": 425,
+    "fm_nombre": "tc_fechaUtilizado_v0_25_3"
+   },
+   {
+    "columna": "cfdi_timbreprov_facturacom_facturoporti_otro_v0_25_3",
+    "tipo": "text",
+    "fm_id": 426,
+    "fm_nombre": "cfdi_timbreProv_facturaCom_facturoPorTi_OTRO_v0_25_3"
+   },
+   {
+    "columna": "cfdi_errores_hist3d_v0_26_1r",
+    "tipo": "text",
+    "fm_id": 430,
+    "fm_nombre": "cfdi_ERRORES_Hist3D_v0_26_1r"
+   },
+   {
+    "columna": "cfdi_cancel_statustype_nocancelable_cancelsolicitada_cance_f436",
+    "tipo": "text",
+    "fm_id": 436,
+    "fm_nombre": "cfdi_CANCEL_statusType_NoCancelable_CancelSolicitada_Cancelada_Error_v0_26_1"
+   },
+   {
+    "columna": "cfdi_cancel_id_userrec_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 437,
+    "fm_nombre": "cfdi_CANCEL_id_userRec|v0_26_1"
+   },
+   {
+    "columna": "entrega_isbempacetado_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 438,
+    "fm_nombre": "entrega__isBempacetado_v0_26_2"
+   },
+   {
+    "columna": "entregaapartado_isbenproceso_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 439,
+    "fm_nombre": "entregaApartado.isBEnProceso|v0.26.2"
+   },
+   {
+    "columna": "cfdi_cancel_usererrormessages_v0_26_2",
+    "tipo": "text",
+    "fm_id": 440,
+    "fm_nombre": "cfdi_CANCEL_UserErrorMessages|v0_26_2"
+   },
+   {
+    "columna": "monto_importe_listaprecios_sindiscount_sinieps_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 441,
+    "fm_nombre": "monto_Importe_LISTAprecios_sinDiscount_sinIEPS_v0_26_2"
+   },
+   {
+    "columna": "rastreables_isbtienerastreables_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 442,
+    "fm_nombre": "rastreables_isBtieneRastreables_v0_26_2"
+   },
+   {
+    "columna": "rastreables_qtyfaltanfolios_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 443,
+    "fm_nombre": "rastreables_QtyFaltanFolios_v0_26_2"
+   },
+   {
+    "columna": "entrega_instruct_fechaentregaalmacen_v0_26_2",
+    "tipo": "date",
+    "fm_id": 444,
+    "fm_nombre": "entrega_instruct_FechaEntregaALMACEN|v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_razon_v0_26_2",
+    "tipo": "text",
+    "fm_id": 455,
+    "fm_nombre": "cfdi_CANCEL_razon|v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_idu_motivosat_v0_26_2",
+    "tipo": "text",
+    "fm_id": 456,
+    "fm_nombre": "cfdi_CANCEL_idu_motivoSAT|v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_uuid_04relacionadosub_newenorignsustituto_v0_26_2",
+    "tipo": "text",
+    "fm_id": 460,
+    "fm_nombre": "cfdi_CANCEL_UUID_04relacionadoSub_NEWenOrignSUSTITUTO_v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_uuid_04relacionadosub_origennewsustituido_v0_26_2",
+    "tipo": "text",
+    "fm_id": 461,
+    "fm_nombre": "cfdi_CANCEL_UUID_04relacionadoSub_ORIGenNewSUSTITUIDO_v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_isbporcancelar_sustituido_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 462,
+    "fm_nombre": "cfdi_CANCEL_isBporCancelar_SUSTITUIDO_v0_26_2"
+   },
+   {
+    "columna": "clcfdi_cpexpedicion_v0_26_4",
+    "tipo": "numeric",
+    "fm_id": 465,
+    "fm_nombre": "clCFDI_CPexpedicion|v0_26_4"
+   },
+   {
+    "columna": "cfdi_cancel_id_local_status_v0_27_1",
+    "tipo": "numeric",
+    "fm_id": 467,
+    "fm_nombre": "cfdi_CANCEL_id_local_status|v0_27_1"
+   },
+   {
+    "columna": "cfdi_cpexpedicion_v0_27_1",
+    "tipo": "numeric",
+    "fm_id": 468,
+    "fm_nombre": "cfdi_CPexpedicion_v0_27_1"
+   }
+  ]
+ },
+ "contingreso": {
+  "tabla_base": "contINGRESO",
+  "ocurrencia": "contINGRESO_|",
+  "llave": "id_ingreso",
+  "columnas": [
+   {
+    "columna": "id_ingreso",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "__id_ingreso"
+   },
+   {
+    "columna": "monto_mxn_grantotal",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "monto_MXN_GranTotal"
+   },
+   {
+    "columna": "concil_special_isb",
+    "tipo": "numeric",
+    "fm_id": 12,
+    "fm_nombre": "_concil_special_isB"
+   },
+   {
+    "columna": "special_texto",
+    "tipo": "text",
+    "fm_id": 13,
+    "fm_nombre": "special_Texto"
+   },
+   {
+    "columna": "cfdinotacredorcargo_seriefolio_v0_20_2r",
+    "tipo": "text",
+    "fm_id": 14,
+    "fm_nombre": "cfdiNotaCredOrCargo_SerieFolio_v0_20_2r"
+   },
+   {
+    "columna": "ist_abierto_cerrado",
+    "tipo": "text",
+    "fm_id": 28,
+    "fm_nombre": "isT_Abierto_Cerrado"
+   },
+   {
+    "columna": "monto_mxn_applicadograntotal",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "monto_MXN_applicadoGranTotal"
+   },
+   {
+    "columna": "monto_mxn_poraplicargrantotal",
+    "tipo": "numeric",
+    "fm_id": 35,
+    "fm_nombre": "monto_MXN_porAplicarGranTotal"
+   },
+   {
+    "columna": "cfdi_comppagotimbreenprocesoisb_v0_22_3r",
+    "tipo": "numeric",
+    "fm_id": 36,
+    "fm_nombre": "cfdi_compPagoTimbreEnProcesoIsB_v0_22_3r"
+   },
+   {
+    "columna": "cfdinotacargo_rfcemiso_rv0_22_1r",
+    "tipo": "text",
+    "fm_id": 40,
+    "fm_nombre": "cfdiNotaCargo_RFCemiso_rv0_22_1r"
+   },
+   {
+    "columna": "concil_id_cliente",
+    "tipo": "numeric",
+    "fm_id": 42,
+    "fm_nombre": "_concil_id_cliente"
+   },
+   {
+    "columna": "concil_id_prov",
+    "tipo": "numeric",
+    "fm_id": 43,
+    "fm_nombre": "_concil_id_prov"
+   },
+   {
+    "columna": "link_01",
+    "tipo": "numeric",
+    "fm_id": 46,
+    "fm_nombre": "_link_01"
+   },
+   {
+    "columna": "cfdinotacargo_uuid_v0_20_2r",
+    "tipo": "text",
+    "fm_id": 48,
+    "fm_nombre": "cfdiNotaCargo_UUID_v0_20_2r"
+   },
+   {
+    "columna": "zsubv0_20_2cfdinotacred_serie_v0_18_1",
+    "tipo": "text",
+    "fm_id": 61,
+    "fm_nombre": "zSUBv0.20.2cfdiNotaCred.serie|v0.18.1"
+   },
+   {
+    "columna": "zsubv0_20_2cfdinotacred_folio_v0_18_1",
+    "tipo": "text",
+    "fm_id": 62,
+    "fm_nombre": "zSUBv0.20.2cfdiNotaCred.folio|v0.18.1"
+   },
+   {
+    "columna": "cfdinotacred_uuid_v0_18_1",
+    "tipo": "text",
+    "fm_id": 63,
+    "fm_nombre": "cfdiNotaCred_UUID_v0_18_1"
+   },
+   {
+    "columna": "cfdinotacred_rfcreceptor_v0_18_1",
+    "tipo": "text",
+    "fm_id": 68,
+    "fm_nombre": "cfdiNotaCred_rfcReceptor_v0_18_1"
+   },
+   {
+    "columna": "cfdinotacred_isbmostrador_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 70,
+    "fm_nombre": "cfdiNotaCred_isBMostrador_v0_18_1"
+   },
+   {
+    "columna": "concil_id_egresoidtransfer_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 71,
+    "fm_nombre": "_concil_id_egresoIDtransfer_v0_18_1"
+   },
+   {
+    "columna": "id_bancoitm_v0_22_0_1",
+    "tipo": "numeric",
+    "fm_id": 77,
+    "fm_nombre": "__id_bancoITM|v0.22.0.1"
+   },
+   {
+    "columna": "cfdinotacred_emailfechasenviado_v0_22_2",
+    "tipo": "text",
+    "fm_id": 80,
+    "fm_nombre": "cfdiNotaCred_emailFechasEnviado_v0_22_2"
+   },
+   {
+    "columna": "autoconciliadoisb_v0_22_3",
+    "tipo": "numeric",
+    "fm_id": 81,
+    "fm_nombre": "autoConciliadoIsB_v0_22_3"
+   },
+   {
+    "columna": "concil_id_devo_v0_24_1",
+    "tipo": "numeric",
+    "fm_id": 85,
+    "fm_nombre": "_concil_id_devo|v0.24.1"
+   },
+   {
+    "columna": "cfdi_errores_hist3d_v0_26_2",
+    "tipo": "text",
+    "fm_id": 89,
+    "fm_nombre": "cfdi_ERRORES_Hist3D_v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_statustype_nocancelable_cancelsolicitada_cancel_f90",
+    "tipo": "text",
+    "fm_id": 90,
+    "fm_nombre": "cfdi_CANCEL_statusType_NoCancelable_CancelSolicitada_Cancelada_Error_v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_usererrormessages_v0_26_2",
+    "tipo": "text",
+    "fm_id": 91,
+    "fm_nombre": "cfdi_CANCEL_UserErrorMessages_v0_26_2"
+   },
+   {
+    "columna": "cfdi_cancel_id_userrec_v0_26_2",
+    "tipo": "numeric",
+    "fm_id": 92,
+    "fm_nombre": "cfdi_CANCEL_id_userRec|v0_26_2"
+   },
+   {
+    "columna": "cfdi_comppagouuid_sustitutovigente_v0_27_1",
+    "tipo": "text",
+    "fm_id": 95,
+    "fm_nombre": "cfdi_compPagoUUID_sustitutoVigente_v0_27_1"
+   },
+   {
+    "columna": "cfdi_comppagouuid_sustitutocancelado_v0_27_1",
+    "tipo": "text",
+    "fm_id": 96,
+    "fm_nombre": "cfdi_compPagoUUID_sustitutoCancelado_v0_27_1"
+   },
+   {
+    "columna": "cfdi_cancel_estatusfiscal_v0_27_1",
+    "tipo": "text",
+    "fm_id": 97,
+    "fm_nombre": "cfdi_CANCEL_estatusFiscal_v0_27_1"
+   }
+  ]
+ },
+ "contingreso_itm": {
+  "tabla_base": "contIngreso.ITM",
+  "ocurrencia": "contIngreso.ITM|",
+  "llave": "idu_ingreso_itm",
+  "columnas": [
+   {
+    "columna": "id_ingreso",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "_id_ingreso"
+   },
+   {
+    "columna": "app_mxn_grantotal",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "app_MXN_GranTotal"
+   },
+   {
+    "columna": "id_relacionado_venta",
+    "tipo": "numeric",
+    "fm_id": 3,
+    "fm_nombre": "_id_relacionado_Venta"
+   },
+   {
+    "columna": "fecha_fiscaldisplay_v0_21_3_2r",
+    "tipo": "text",
+    "fm_id": 19,
+    "fm_nombre": "fecha_fiscalDisplay_v0_21_3_2r"
+   },
+   {
+    "columna": "cfdicomppago_emailfechasenvio_v0_22_2r",
+    "tipo": "text",
+    "fm_id": 22,
+    "fm_nombre": "cfdiCompPago_emailFechasEnvio_v0_22_2r"
+   },
+   {
+    "columna": "periodofiscal_avisoisb_v0_22_7r",
+    "tipo": "numeric",
+    "fm_id": 23,
+    "fm_nombre": "periodoFiscal_avisoIsB_v0_22_7r"
+   },
+   {
+    "columna": "periodofiscal_avisorazon_v0_22_7r",
+    "tipo": "text",
+    "fm_id": 30,
+    "fm_nombre": "periodoFiscal_avisoRazon_v0_22_7r"
+   },
+   {
+    "columna": "idu_ingreso_itm",
+    "tipo": "text",
+    "fm_id": 31,
+    "fm_nombre": "__idu_ingreso_itm"
+   },
+   {
+    "columna": "id_relacionado_egreso",
+    "tipo": "numeric",
+    "fm_id": 32,
+    "fm_nombre": "_id_relacionado_Egreso"
+   },
+   {
+    "columna": "cfdicomppago_uuid",
+    "tipo": "text",
+    "fm_id": 33,
+    "fm_nombre": "cfdiCompPago_uuid"
+   },
+   {
+    "columna": "id_po_impuesto",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "_id_po_impuesto"
+   },
+   {
+    "columna": "fecha_ingresoitm_fechadelcomplemento",
+    "tipo": "date",
+    "fm_id": 35,
+    "fm_nombre": "fecha_ingresoITM_fechaDelComplemento"
+   },
+   {
+    "columna": "cfdicomppago_serie",
+    "tipo": "text",
+    "fm_id": 36,
+    "fm_nombre": "cfdiCompPago_Serie"
+   },
+   {
+    "columna": "cfdicomppago_folio",
+    "tipo": "numeric",
+    "fm_id": 37,
+    "fm_nombre": "cfdiCompPago_Folio"
+   },
+   {
+    "columna": "app_tc_complemento_v0_28_1",
+    "tipo": "numeric",
+    "fm_id": 42,
+    "fm_nombre": "app_tc_complemento_v0_28_1"
+   },
+   {
+    "columna": "cierredesaldo_eliminarventaalcancelarisb_v0_26_4",
+    "tipo": "numeric",
+    "fm_id": 44,
+    "fm_nombre": "cierreDeSaldo_eliminarVentaAlCancelarIsB_v0_26_4"
+   }
+  ]
+ },
+ "contbanco": {
+  "tabla_base": "contBANCO",
+  "ocurrencia": "contBANCO_|",
+  "llave": "id_banco",
+  "columnas": [
+   {
+    "columna": "datos_recnamedisplay",
+    "tipo": "text",
+    "fm_id": 1,
+    "fm_nombre": "datos_recNameDisplay"
+   },
+   {
+    "columna": "datos_cuentanumero",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "datos_cuentaNumero"
+   },
+   {
+    "columna": "datos_cuentaclabe",
+    "tipo": "text",
+    "fm_id": 3,
+    "fm_nombre": "datos_cuentaClabe"
+   },
+   {
+    "columna": "saldo_grantotal",
+    "tipo": "numeric",
+    "fm_id": 4,
+    "fm_nombre": "saldo_GranTotal"
+   },
+   {
+    "columna": "saldo_isb_calculando_v0_22_1r",
+    "tipo": "numeric",
+    "fm_id": 5,
+    "fm_nombre": "saldo_isB_calculando_v0_22_1r"
+   },
+   {
+    "columna": "cuentacontable_temp_v0_20_2r",
+    "tipo": "text",
+    "fm_id": 9,
+    "fm_nombre": "cuentaContable_Temp_v0_20_2r"
+   },
+   {
+    "columna": "isb_defaultcuentaparapagarimpuestos_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 13,
+    "fm_nombre": "isB_DefaultCuentaParaPagarImpuestos_v0_22_1"
+   },
+   {
+    "columna": "id_banco",
+    "tipo": "numeric",
+    "fm_id": 14,
+    "fm_nombre": "_id_banco"
+   },
+   {
+    "columna": "is_caja_banco_v0_21_3_3r",
+    "tipo": "text",
+    "fm_id": 16,
+    "fm_nombre": "is_Caja_Banco_v0_21_3_3r"
+   },
+   {
+    "columna": "isb_active",
+    "tipo": "numeric",
+    "fm_id": 20,
+    "fm_nombre": "isB_Active"
+   },
+   {
+    "columna": "id_node_v0_17_0",
+    "tipo": "numeric",
+    "fm_id": 23,
+    "fm_nombre": "_id_node_v0_17_0"
+   },
+   {
+    "columna": "iscarpetacuenta_v0_17_0",
+    "tipo": "text",
+    "fm_id": 24,
+    "fm_nombre": "_isCarpetaCuenta_v0_17_0"
+   },
+   {
+    "columna": "lvl_v0_17_0",
+    "tipo": "numeric",
+    "fm_id": 25,
+    "fm_nombre": "_lvl_v0_17_0"
+   },
+   {
+    "columna": "sort_agnamecompleto_v0_17_0",
+    "tipo": "text",
+    "fm_id": 26,
+    "fm_nombre": "sort.agNameCompleto|v0.17.0"
+   },
+   {
+    "columna": "sort_agname001a100_v0_17_0",
+    "tipo": "text",
+    "fm_id": 28,
+    "fm_nombre": "sort.agName001a100|v0.17.0"
+   },
+   {
+    "columna": "sort_agname101a200_v0_17_0",
+    "tipo": "text",
+    "fm_id": 29,
+    "fm_nombre": "sort.agName101a200|v0.17.0"
+   },
+   {
+    "columna": "sort_agname201a300_v0_17_0",
+    "tipo": "text",
+    "fm_id": 30,
+    "fm_nombre": "sort.agName201a300|v0.17.0"
+   },
+   {
+    "columna": "datos_nombre",
+    "tipo": "text",
+    "fm_id": 37,
+    "fm_nombre": "datos_nombre"
+   },
+   {
+    "columna": "idu_moneda",
+    "tipo": "text",
+    "fm_id": 44,
+    "fm_nombre": "_idu_moneda"
+   },
+   {
+    "columna": "saldo_disponible_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 52,
+    "fm_nombre": "saldo_Disponible_v0_18_1"
+   },
+   {
+    "columna": "saldo_provisionado_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 53,
+    "fm_nombre": "saldo_Provisionado_v0_18_1"
+   },
+   {
+    "columna": "idu_satcuenta_v0_21_2_1",
+    "tipo": "text",
+    "fm_id": 57,
+    "fm_nombre": "_idu_satCuenta_v0_21_2_1"
+   },
+   {
+    "columna": "acceso_usercount_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 66,
+    "fm_nombre": "acceso_userCount_v0_22_1"
+   }
+  ]
+ },
+ "contbanco_itm": {
+  "tabla_base": "contBanco.ITM",
+  "ocurrencia": "contBanco.ITM",
+  "llave": "id_bancoitm",
+  "columnas": [
+   {
+    "columna": "id_bancoitm",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "__id_bancoITM"
+   },
+   {
+    "columna": "id_banco",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "_id_banco"
+   },
+   {
+    "columna": "fecha",
+    "tipo": "date",
+    "fm_id": 3,
+    "fm_nombre": "_fecha"
+   },
+   {
+    "columna": "mconciliaciontexto_partedelidentify_v0_22_1",
+    "tipo": "text",
+    "fm_id": 9,
+    "fm_nombre": "mConciliacionTexto|parteDelIDENTIFY|v0.22.1"
+   },
+   {
+    "columna": "monto_orig_bancorunningsaldo",
+    "tipo": "numeric",
+    "fm_id": 11,
+    "fm_nombre": "monto_ORIG_bancoRunningSaldo"
+   },
+   {
+    "columna": "mconceptodebancotexto_v0_20_0",
+    "tipo": "text",
+    "fm_id": 36,
+    "fm_nombre": "mConceptoDeBancoTexto_v0_20_0"
+   },
+   {
+    "columna": "monto_orig_abono_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 43,
+    "fm_nombre": "monto_ORIG_abono_v0_22_1"
+   },
+   {
+    "columna": "monto_orig_cargo_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 44,
+    "fm_nombre": "monto_ORIG_cargo_v0_22_1"
+   },
+   {
+    "columna": "saldo_orig_porid_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 45,
+    "fm_nombre": "saldo_ORIG_porID_v0_22_1"
+   },
+   {
+    "columna": "saldo_orig_porcomplementar_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 46,
+    "fm_nombre": "saldo_ORIG_porComplementar_v0_22_1"
+   },
+   {
+    "columna": "mconciliaciontexto_todospartes_v0_22_1",
+    "tipo": "text",
+    "fm_id": 47,
+    "fm_nombre": "mConciliacionTexto|todosPartes|v0.22.1"
+   },
+   {
+    "columna": "sortorderdia_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 48,
+    "fm_nombre": "_sortOrderDia|v0.22.1"
+   },
+   {
+    "columna": "mconciliaciontexto_partedelcomplemento_v0_22_1",
+    "tipo": "text",
+    "fm_id": 51,
+    "fm_nombre": "mConciliacionTexto_parteDelCOMPLEMENTO_v0_22_1"
+   },
+   {
+    "columna": "idu_formapago_v0_22_1",
+    "tipo": "text",
+    "fm_id": 68,
+    "fm_nombre": "_idu_formaPago_v0_22_1"
+   },
+   {
+    "columna": "tc_tipocambiovalor_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 82,
+    "fm_nombre": "tc_tipoCambioValor_v0_26_1"
+   }
+  ]
+ },
+ "contegreso": {
+  "tabla_base": "contEGRESO",
+  "ocurrencia": "contEGRESO_|",
+  "llave": "id_egreso",
+  "columnas": [
+   {
+    "columna": "g_1",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "g.1"
+   },
+   {
+    "columna": "monto_mxn_grantotal",
+    "tipo": "numeric",
+    "fm_id": 5,
+    "fm_nombre": "monto_MXN_GranTotal"
+   },
+   {
+    "columna": "id_egreso",
+    "tipo": "numeric",
+    "fm_id": 10,
+    "fm_nombre": "__id_egreso"
+   },
+   {
+    "columna": "special_razon",
+    "tipo": "text",
+    "fm_id": 14,
+    "fm_nombre": "special_Razon"
+   },
+   {
+    "columna": "concil_special_isb",
+    "tipo": "numeric",
+    "fm_id": 15,
+    "fm_nombre": "_concil_special_isB"
+   },
+   {
+    "columna": "z_v0_18_1link_saldo",
+    "tipo": "text",
+    "fm_id": 21,
+    "fm_nombre": "z?v0.18.1Link_Saldo"
+   },
+   {
+    "columna": "autoconciliadoisb_v0_22_3r",
+    "tipo": "numeric",
+    "fm_id": 30,
+    "fm_nombre": "autoConciliadoIsB_v0_22_3r"
+   },
+   {
+    "columna": "monto_mxn_porcomplementargrantotal",
+    "tipo": "numeric",
+    "fm_id": 31,
+    "fm_nombre": "monto_MXN_PorComplementarGranTotal"
+   },
+   {
+    "columna": "ist_abierto_cerrado",
+    "tipo": "text",
+    "fm_id": 32,
+    "fm_nombre": "isT_Abierto_Cerrado"
+   },
+   {
+    "columna": "cfdinotacargo_uuid_v0_22_1r",
+    "tipo": "text",
+    "fm_id": 33,
+    "fm_nombre": "cfdiNotaCargo_UUID_v0_22_1r"
+   },
+   {
+    "columna": "monto_mxn_complementadograntotal",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "monto_MXN_ComplementadoGranTotal"
+   },
+   {
+    "columna": "concil_id_prov",
+    "tipo": "numeric",
+    "fm_id": 38,
+    "fm_nombre": "_concil_id_prov"
+   },
+   {
+    "columna": "concil_id_cliente",
+    "tipo": "numeric",
+    "fm_id": 40,
+    "fm_nombre": "_concil_id_cliente"
+   },
+   {
+    "columna": "cfdi_seriefolio_v0_18_1",
+    "tipo": "text",
+    "fm_id": 57,
+    "fm_nombre": "cfdi_serieFolio_v0_18_1"
+   },
+   {
+    "columna": "cfdinotacred_uuid_v0_18_1",
+    "tipo": "text",
+    "fm_id": 59,
+    "fm_nombre": "cfdiNotaCred_UUID_v0_18_1"
+   },
+   {
+    "columna": "concil_id_ingresoidtransfer_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 60,
+    "fm_nombre": "_concil_id_ingresoIDtransfer_v0_18_1"
+   },
+   {
+    "columna": "id_bancoitm_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 68,
+    "fm_nombre": "__id_bancoITM_v0_22_1"
+   }
+  ]
+ },
+ "contegreso_itm": {
+  "tabla_base": "contEgreso.ITM",
+  "ocurrencia": "contEgreso.ITM|",
+  "llave": "idu_egreso_itm",
+  "columnas": [
+   {
+    "columna": "id_egreso",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "_id_egreso"
+   },
+   {
+    "columna": "app_mxn_grantotal",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "app_MXN_GranTotal"
+   },
+   {
+    "columna": "id_po_impuestos",
+    "tipo": "numeric",
+    "fm_id": 8,
+    "fm_nombre": "_id_po_Impuestos"
+   },
+   {
+    "columna": "periodofiscal_avisorazon_v0_22_7r",
+    "tipo": "text",
+    "fm_id": 10,
+    "fm_nombre": "periodoFiscal_avisoRazon_v0_22_7r"
+   },
+   {
+    "columna": "idu_relacionado_pofactura",
+    "tipo": "text",
+    "fm_id": 21,
+    "fm_nombre": "_idu_relacionado_PoFactura"
+   },
+   {
+    "columna": "periodofiscal_avisoisb_v0_22_7r",
+    "tipo": "numeric",
+    "fm_id": 22,
+    "fm_nombre": "periodoFiscal_avisoIsB_v0_22_7r"
+   },
+   {
+    "columna": "idu_egreso_itm",
+    "tipo": "text",
+    "fm_id": 23,
+    "fm_nombre": "__idu_egreso_itm"
+   },
+   {
+    "columna": "id_relacionado_ingreso",
+    "tipo": "numeric",
+    "fm_id": 24,
+    "fm_nombre": "_id_relacionado_Ingreso"
+   },
+   {
+    "columna": "fecha_egresoitm_fechadelcomplemento_v0_20_2r",
+    "tipo": "date",
+    "fm_id": 25,
+    "fm_nombre": "fecha_egresoITM_fechaDelComplemento_v0_20_2r"
+   },
+   {
+    "columna": "cpagocfdi_uuid_v0_15_1",
+    "tipo": "text",
+    "fm_id": 26,
+    "fm_nombre": "cPagoCFDI_UUID_v0_15_1"
+   },
+   {
+    "columna": "cpagocfdi_fecha_v0_15_1",
+    "tipo": "date",
+    "fm_id": 27,
+    "fm_nombre": "cPagoCFDI_fecha_v0_15_1"
+   },
+   {
+    "columna": "cpagocfdi_folio_v0_15_1",
+    "tipo": "numeric",
+    "fm_id": 28,
+    "fm_nombre": "cPagoCFDI_folio_v0_15_1"
+   },
+   {
+    "columna": "cpagocfdi_serie_v0_15_1",
+    "tipo": "text",
+    "fm_id": 29,
+    "fm_nombre": "cPagoCFDI_serie_v0_15_1"
+   },
+   {
+    "columna": "fecha_fiscaldisplay_v0_21_3_2",
+    "tipo": "text",
+    "fm_id": 33,
+    "fm_nombre": "fecha_fiscalDisplay_v0_21_3_2"
+   },
+   {
+    "columna": "app_tc_complemento_v0_28_1",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "app_tc_complemento_v0_28_1"
+   }
+  ]
+ },
+ "cliente": {
+  "tabla_base": "CLIENTE_",
+  "ocurrencia": "CLIENTE_|",
+  "llave": "id_cliente",
+  "columnas": [
+   {
+    "columna": "destlocal_dirnombrecomercial",
+    "tipo": "text",
+    "fm_id": 1,
+    "fm_nombre": "destLocal_dirNombreComercial"
+   },
+   {
+    "columna": "destlocal_diraddress1",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "destLocal_dirAddress1"
+   },
+   {
+    "columna": "destlocal_dircolonia",
+    "tipo": "text",
+    "fm_id": 4,
+    "fm_nombre": "destLocal_dirColonia"
+   },
+   {
+    "columna": "destlocal_dirdelegacion",
+    "tipo": "text",
+    "fm_id": 5,
+    "fm_nombre": "destLocal_dirDelegacion"
+   },
+   {
+    "columna": "destlocal_dirciudad",
+    "tipo": "text",
+    "fm_id": 6,
+    "fm_nombre": "destLocal_dirCiudad"
+   },
+   {
+    "columna": "destlocal_diredo",
+    "tipo": "text",
+    "fm_id": 7,
+    "fm_nombre": "destLocal_dirEDO"
+   },
+   {
+    "columna": "destlocal_dircp",
+    "tipo": "text",
+    "fm_id": 8,
+    "fm_nombre": "destLocal_dirCP"
+   },
+   {
+    "columna": "credito_permit_cfdi_oneexception_isb_v0_22_5r",
+    "tipo": "numeric",
+    "fm_id": 9,
+    "fm_nombre": "credito_permit_CFDI_OneException_isB_v0_22_5r"
+   },
+   {
+    "columna": "id_cliente",
+    "tipo": "numeric",
+    "fm_id": 10,
+    "fm_nombre": "___id_cliente"
+   },
+   {
+    "columna": "log_created_user",
+    "tipo": "text",
+    "fm_id": 14,
+    "fm_nombre": "Log_Created_User"
+   },
+   {
+    "columna": "status_prospecto_captured_timestamp",
+    "tipo": "timestamp",
+    "fm_id": 15,
+    "fm_nombre": "status_Prospecto_Captured_Timestamp"
+   },
+   {
+    "columna": "log_mod_time",
+    "tipo": "timestamp",
+    "fm_id": 16,
+    "fm_nombre": "Log_Mod_Time"
+   },
+   {
+    "columna": "log_mod_user",
+    "tipo": "text",
+    "fm_id": 17,
+    "fm_nombre": "Log_Mod_User"
+   },
+   {
+    "columna": "fiscal_razonsocial",
+    "tipo": "text",
+    "fm_id": 18,
+    "fm_nombre": "fiscal_RazonSocial"
+   },
+   {
+    "columna": "cuentacontabletemp_v0_20_2r",
+    "tipo": "text",
+    "fm_id": 21,
+    "fm_nombre": "cuentaContableTemp_v0_20_2r"
+   },
+   {
+    "columna": "fiscal_isbiepsnograbar_v0_21_3_2r",
+    "tipo": "numeric",
+    "fm_id": 23,
+    "fm_nombre": "fiscal_isBiepsNoGrabar_v0_21_3_2r"
+   },
+   {
+    "columna": "fiscal_id_seriecfdi_v0_21_3_2r",
+    "tipo": "text",
+    "fm_id": 25,
+    "fm_nombre": "fiscal_ID_serieCFDI_v0_21_3_2r"
+   },
+   {
+    "columna": "fiscal_rfc",
+    "tipo": "text",
+    "fm_id": 26,
+    "fm_nombre": "fiscal_RFC"
+   },
+   {
+    "columna": "dest_6sabadoisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 27,
+    "fm_nombre": "dest_6SabadoIsB_v0_23_1r"
+   },
+   {
+    "columna": "sort_random",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "sort.Random"
+   },
+   {
+    "columna": "destenvio_diraddress1",
+    "tipo": "numeric",
+    "fm_id": 36,
+    "fm_nombre": "destEnvio_dirAddress1"
+   },
+   {
+    "columna": "destenvio_dircolonia",
+    "tipo": "text",
+    "fm_id": 38,
+    "fm_nombre": "destEnvio_dirColonia"
+   },
+   {
+    "columna": "destenvio_dirdelegacion",
+    "tipo": "text",
+    "fm_id": 39,
+    "fm_nombre": "destEnvio_dirDelegacion"
+   },
+   {
+    "columna": "destenvio_dirciudad",
+    "tipo": "text",
+    "fm_id": 40,
+    "fm_nombre": "destEnvio_dirCiudad"
+   },
+   {
+    "columna": "destenvio_diredo",
+    "tipo": "text",
+    "fm_id": 41,
+    "fm_nombre": "destEnvio_dirEDO"
+   },
+   {
+    "columna": "destenvio_dircp",
+    "tipo": "text",
+    "fm_id": 42,
+    "fm_nombre": "destEnvio_dirCP"
+   },
+   {
+    "columna": "destenvio_contacttelefono",
+    "tipo": "text",
+    "fm_id": 45,
+    "fm_nombre": "destEnvio_contactTelefono"
+   },
+   {
+    "columna": "dest_5viernesisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 50,
+    "fm_nombre": "dest_5ViernesIsB_v0_23_1r"
+   },
+   {
+    "columna": "compras_total",
+    "tipo": "numeric",
+    "fm_id": 52,
+    "fm_nombre": "compras_Total"
+   },
+   {
+    "columna": "saldomonto_totalcobrable",
+    "tipo": "numeric",
+    "fm_id": 53,
+    "fm_nombre": "saldoMonto_TotalCobrable"
+   },
+   {
+    "columna": "credito_dias_autorized",
+    "tipo": "numeric",
+    "fm_id": 54,
+    "fm_nombre": "credito_dias_Autorized"
+   },
+   {
+    "columna": "dest_1lunesisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 55,
+    "fm_nombre": "dest_1LunesIsB_v0_23_1r"
+   },
+   {
+    "columna": "g_iscobrado",
+    "tipo": "text",
+    "fm_id": 58,
+    "fm_nombre": "g.IsCOBRADO"
+   },
+   {
+    "columna": "credito_permit_id_userrec_quelopermitio_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 59,
+    "fm_nombre": "credito_permit__id_userRec_QueLoPermitio_v0_23_1r"
+   },
+   {
+    "columna": "credito_autorized_aghist",
+    "tipo": "text",
+    "fm_id": 60,
+    "fm_nombre": "credito_Autorized_agHIST"
+   },
+   {
+    "columna": "credito_permit_quote_oneexception_isb_v0_22_1r",
+    "tipo": "numeric",
+    "fm_id": 61,
+    "fm_nombre": "credito_permit_Quote_OneException_isB_v0_22_1r"
+   },
+   {
+    "columna": "g_isfacturado",
+    "tipo": "text",
+    "fm_id": 62,
+    "fm_nombre": "g.isFACTURADO"
+   },
+   {
+    "columna": "credito_permit_aghist_v0_25_1r",
+    "tipo": "text",
+    "fm_id": 65,
+    "fm_nombre": "credito_permit_agHIST_v0_25_1r"
+   },
+   {
+    "columna": "idu_asunto_v0_25_1r",
+    "tipo": "text",
+    "fm_id": 74,
+    "fm_nombre": "_idu_asunto_v0_25_1r"
+   },
+   {
+    "columna": "repvent_tarea_setnexttareafechadespuesdeventa_dias",
+    "tipo": "numeric",
+    "fm_id": 75,
+    "fm_nombre": "repVent_Tarea_SetNextTareaFechaDespuesDeVenta_Dias"
+   },
+   {
+    "columna": "credito_permit_cfdi_siempre_isb_v0_22_1r",
+    "tipo": "numeric",
+    "fm_id": 76,
+    "fm_nombre": "credito_permit_CFDI_Siempre_isB_v0_22_1r"
+   },
+   {
+    "columna": "credito_monto_autorized",
+    "tipo": "numeric",
+    "fm_id": 77,
+    "fm_nombre": "credito_monto_Autorized"
+   },
+   {
+    "columna": "credito_dias_rebazamax",
+    "tipo": "numeric",
+    "fm_id": 78,
+    "fm_nombre": "credito_dias_RebazaMax"
+   },
+   {
+    "columna": "pref_dias_hasta_libre",
+    "tipo": "numeric",
+    "fm_id": 85,
+    "fm_nombre": "_Pref_Dias_Hasta_Libre"
+   },
+   {
+    "columna": "status_is_activo_pasivo_cerrado_prospecto_reactivando",
+    "tipo": "text",
+    "fm_id": 86,
+    "fm_nombre": "status_is_Activo_Pasivo_Cerrado_Prospecto_Reactivando"
+   },
+   {
+    "columna": "status_pasivo_fechatopasivo",
+    "tipo": "date",
+    "fm_id": 87,
+    "fm_nombre": "status_Pasivo_fechaToPasivo"
+   },
+   {
+    "columna": "dest_7domingoisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 88,
+    "fm_nombre": "dest_7DomingoIsB_v0_23_1r"
+   },
+   {
+    "columna": "status_pasivo_extendfechaporseguimiento_intentosused",
+    "tipo": "numeric",
+    "fm_id": 89,
+    "fm_nombre": "status_Pasivo_ExtendFechaPorSeguimiento_IntentosUsed"
+   },
+   {
+    "columna": "status_pasivo_extendfechaporventa_diasporventa",
+    "tipo": "numeric",
+    "fm_id": 90,
+    "fm_nombre": "status_Pasivo_ExtendFechaPorVenta_DiasPorVenta"
+   },
+   {
+    "columna": "id_repvent",
+    "tipo": "numeric",
+    "fm_id": 91,
+    "fm_nombre": "_id_repVent"
+   },
+   {
+    "columna": "repvent_tasacomissionoverride",
+    "tipo": "numeric",
+    "fm_id": 92,
+    "fm_nombre": "repVent_TasaComissionOverride"
+   },
+   {
+    "columna": "dest_4juevesisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 93,
+    "fm_nombre": "dest_4JuevesIsB_v0_23_1r"
+   },
+   {
+    "columna": "link_1",
+    "tipo": "numeric",
+    "fm_id": 94,
+    "fm_nombre": "_link_1"
+   },
+   {
+    "columna": "dest_3miercolesisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 95,
+    "fm_nombre": "dest_3MiercolesIsB_v0_23_1r"
+   },
+   {
+    "columna": "destlocal_instructhora1",
+    "tipo": "interval",
+    "fm_id": 97,
+    "fm_nombre": "destLocal_instructHora1"
+   },
+   {
+    "columna": "destlocal_instructhora2",
+    "tipo": "interval",
+    "fm_id": 98,
+    "fm_nombre": "destLocal_instructHora2"
+   },
+   {
+    "columna": "destlocal_instructhoracondition",
+    "tipo": "text",
+    "fm_id": 99,
+    "fm_nombre": "destLocal_instructHoraCondition"
+   },
+   {
+    "columna": "fiscal_observacionescfdi_v0_21_3_2r",
+    "tipo": "text",
+    "fm_id": 100,
+    "fm_nombre": "fiscal_observacionesCFDI_v0_21_3_2r"
+   },
+   {
+    "columna": "dest_2martesisb_v0_23_1r",
+    "tipo": "numeric",
+    "fm_id": 101,
+    "fm_nombre": "dest_2MartesIsB_v0_23_1r"
+   },
+   {
+    "columna": "fiscal_apifacturadotcomclienteuid",
+    "tipo": "text",
+    "fm_id": 102,
+    "fm_nombre": "fiscal_apiFacturaDotComClienteUID"
+   },
+   {
+    "columna": "fiscal_isb_mostradorgenerica",
+    "tipo": "numeric",
+    "fm_id": 104,
+    "fm_nombre": "fiscal_isB_MostradorGenerica"
+   },
+   {
+    "columna": "idu_price",
+    "tipo": "text",
+    "fm_id": 105,
+    "fm_nombre": "_idu_price"
+   },
+   {
+    "columna": "g_fechahoy",
+    "tipo": "date",
+    "fm_id": 106,
+    "fm_nombre": "g.fechaHoy"
+   },
+   {
+    "columna": "credito_dias_disponible_sobreautorized",
+    "tipo": "numeric",
+    "fm_id": 108,
+    "fm_nombre": "credito_dias_Disponible_sobreAutorized"
+   },
+   {
+    "columna": "idu_classify1",
+    "tipo": "text",
+    "fm_id": 113,
+    "fm_nombre": "_idu_classify1"
+   },
+   {
+    "columna": "idu_classify2",
+    "tipo": "text",
+    "fm_id": 114,
+    "fm_nombre": "_idu_classify2"
+   },
+   {
+    "columna": "idu_classify3",
+    "tipo": "text",
+    "fm_id": 115,
+    "fm_nombre": "_idu_classify3"
+   },
+   {
+    "columna": "zsubv0_22_5credito_permquote_blockquoteisb_v0_21_3_2r",
+    "tipo": "numeric",
+    "fm_id": 125,
+    "fm_nombre": "zSUBv0.22.5credito.permQuote.blockQuoteIsB|v0.21.3.2r"
+   },
+   {
+    "columna": "credito_monto_disponible_sobreautorized",
+    "tipo": "numeric",
+    "fm_id": 127,
+    "fm_nombre": "credito_monto_Disponible_sobreAutorized"
+   },
+   {
+    "columna": "credito_permit_quote_siempre_isb_v0_22_5r",
+    "tipo": "numeric",
+    "fm_id": 128,
+    "fm_nombre": "credito_permit_Quote_Siempre_isB_v0_22_5r"
+   },
+   {
+    "columna": "bancoitm_conceptrefid_autoasig_v0_22_4r",
+    "tipo": "text",
+    "fm_id": 129,
+    "fm_nombre": "bancoItm_conceptRefID_autoAsig_v0_22_4r"
+   },
+   {
+    "columna": "id_bodega_entregalocal",
+    "tipo": "numeric",
+    "fm_id": 133,
+    "fm_nombre": "_id_bodega_entregaLOCAL"
+   },
+   {
+    "columna": "isb_selected_bodega",
+    "tipo": "numeric",
+    "fm_id": 141,
+    "fm_nombre": "isB.Selected|bodega"
+   },
+   {
+    "columna": "saldofacturas_nocobrar",
+    "tipo": "numeric",
+    "fm_id": 153,
+    "fm_nombre": "saldoFacturas_NoCobrar"
+   },
+   {
+    "columna": "saldofacturas_porvencer",
+    "tipo": "numeric",
+    "fm_id": 154,
+    "fm_nombre": "saldoFacturas_PorVencer"
+   },
+   {
+    "columna": "saldomonto_favorporaplicaraingresos",
+    "tipo": "numeric",
+    "fm_id": 155,
+    "fm_nombre": "saldoMonto_FavorPorAplicarAIngresos"
+   },
+   {
+    "columna": "saldofacturas_vencida",
+    "tipo": "numeric",
+    "fm_id": 156,
+    "fm_nombre": "saldoFacturas_Vencida"
+   },
+   {
+    "columna": "credito_monto_rebazamax",
+    "tipo": "numeric",
+    "fm_id": 157,
+    "fm_nombre": "credito_monto_RebazaMax"
+   },
+   {
+    "columna": "saldo_aghist",
+    "tipo": "text",
+    "fm_id": 158,
+    "fm_nombre": "saldo_agHist"
+   },
+   {
+    "columna": "saldofacturas_totalcobrable",
+    "tipo": "numeric",
+    "fm_id": 161,
+    "fm_nombre": "saldoFacturas_TotalCobrable"
+   },
+   {
+    "columna": "id_repcobranza",
+    "tipo": "numeric",
+    "fm_id": 162,
+    "fm_nombre": "_id_repCobranza"
+   },
+   {
+    "columna": "id_repmerc",
+    "tipo": "numeric",
+    "fm_id": 163,
+    "fm_nombre": "_id_repMerc"
+   },
+   {
+    "columna": "saldomonto_fiscal",
+    "tipo": "numeric",
+    "fm_id": 175,
+    "fm_nombre": "saldoMonto_Fiscal"
+   },
+   {
+    "columna": "credito_dias_utilizados",
+    "tipo": "numeric",
+    "fm_id": 196,
+    "fm_nombre": "credito_dias_Utilizados"
+   },
+   {
+    "columna": "dest_isbconcita_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 230,
+    "fm_nombre": "dest_isBconCita_v0_26_3r"
+   },
+   {
+    "columna": "destlocal_dirpais",
+    "tipo": "text",
+    "fm_id": 238,
+    "fm_nombre": "destLocal_dirPais"
+   },
+   {
+    "columna": "fiscal_idclientesistemasexternas",
+    "tipo": "text",
+    "fm_id": 240,
+    "fm_nombre": "fiscal_IDClienteSistemasExternas"
+   },
+   {
+    "columna": "saldo_aghist_isbenprocesoupdate",
+    "tipo": "numeric",
+    "fm_id": 241,
+    "fm_nombre": "saldo_agHist_isBEnProcesoUpdate"
+   },
+   {
+    "columna": "destenvio_dirpais",
+    "tipo": "text",
+    "fm_id": 242,
+    "fm_nombre": "destEnvio_dirPais"
+   },
+   {
+    "columna": "id_bodega_entregaenvio_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 243,
+    "fm_nombre": "_id_bodega_entregaENVIO_v0_16_0"
+   },
+   {
+    "columna": "id_bodega_entregarecolect_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 244,
+    "fm_nombre": "_id_bodega_entregaRECOLECT_v0_16_0"
+   },
+   {
+    "columna": "destlocal_contactname",
+    "tipo": "text",
+    "fm_id": 245,
+    "fm_nombre": "destLocal_contactName"
+   },
+   {
+    "columna": "destlocal_contacttelefono",
+    "tipo": "text",
+    "fm_id": 246,
+    "fm_nombre": "destLocal_contactTelefono"
+   },
+   {
+    "columna": "destlocal_paquetfletenombre",
+    "tipo": "text",
+    "fm_id": 248,
+    "fm_nombre": "destLocal_paquetFleteNombre"
+   },
+   {
+    "columna": "destlocal_paquetisocurre_domicilio",
+    "tipo": "text",
+    "fm_id": 249,
+    "fm_nombre": "destLocal_paquetIsOcurre_Domicilio"
+   },
+   {
+    "columna": "destlocal_paquetinfoadicional",
+    "tipo": "text",
+    "fm_id": 250,
+    "fm_nombre": "destLocal_paquetInfoAdicional"
+   },
+   {
+    "columna": "destenvio_contactname",
+    "tipo": "text",
+    "fm_id": 251,
+    "fm_nombre": "destEnvio_contactName"
+   },
+   {
+    "columna": "destenvio_instructhora1",
+    "tipo": "interval",
+    "fm_id": 252,
+    "fm_nombre": "destEnvio_instructHora1"
+   },
+   {
+    "columna": "destenvio_instructhora2",
+    "tipo": "interval",
+    "fm_id": 253,
+    "fm_nombre": "destEnvio_instructHora2"
+   },
+   {
+    "columna": "destenvio_instructhoracondition",
+    "tipo": "text",
+    "fm_id": 254,
+    "fm_nombre": "destEnvio_instructHoraCondition"
+   },
+   {
+    "columna": "destenvio_paquetfletenombre",
+    "tipo": "text",
+    "fm_id": 256,
+    "fm_nombre": "destEnvio_paquetFleteNombre"
+   },
+   {
+    "columna": "destenvio_paquetinfoadicional",
+    "tipo": "text",
+    "fm_id": 257,
+    "fm_nombre": "destEnvio_paquetInfoAdicional"
+   },
+   {
+    "columna": "destenvio_paquetisocurre_domicilio",
+    "tipo": "text",
+    "fm_id": 258,
+    "fm_nombre": "destEnvio_paquetIsOcurre_Domicilio"
+   },
+   {
+    "columna": "destrecolect_contactname",
+    "tipo": "text",
+    "fm_id": 259,
+    "fm_nombre": "destRecolect_contactName"
+   },
+   {
+    "columna": "destrecolect_contacttelefono",
+    "tipo": "text",
+    "fm_id": 260,
+    "fm_nombre": "destRecolect_contactTelefono"
+   },
+   {
+    "columna": "destrecolect_instructinfoadicional",
+    "tipo": "text",
+    "fm_id": 261,
+    "fm_nombre": "destRecolect_instructInfoAdicional"
+   },
+   {
+    "columna": "dest_primaryis_local_envio_recolect",
+    "tipo": "text",
+    "fm_id": 262,
+    "fm_nombre": "dest_primaryIs_Local_Envio_Recolect"
+   },
+   {
+    "columna": "destenvio_paquetisb",
+    "tipo": "numeric",
+    "fm_id": 263,
+    "fm_nombre": "destEnvio_paquetIsB"
+   },
+   {
+    "columna": "destlocal_paquetisb",
+    "tipo": "numeric",
+    "fm_id": 264,
+    "fm_nombre": "destLocal_paquetIsB"
+   },
+   {
+    "columna": "destrecolect_instructhora1",
+    "tipo": "interval",
+    "fm_id": 265,
+    "fm_nombre": "destRecolect_instructHora1"
+   },
+   {
+    "columna": "destrecolect_instructhora2",
+    "tipo": "interval",
+    "fm_id": 266,
+    "fm_nombre": "destRecolect_instructHora2"
+   },
+   {
+    "columna": "destrecolect_instructhoracondition",
+    "tipo": "text",
+    "fm_id": 267,
+    "fm_nombre": "destRecolect_instructHoraCondition"
+   },
+   {
+    "columna": "destlocal_instructinfoadicional",
+    "tipo": "text",
+    "fm_id": 288,
+    "fm_nombre": "destLocal_instructInfoAdicional"
+   },
+   {
+    "columna": "destenvio_instructinfoadicional",
+    "tipo": "text",
+    "fm_id": 289,
+    "fm_nombre": "destEnvio_instructInfoAdicional"
+   },
+   {
+    "columna": "repvent_observaciones_v0_16_0",
+    "tipo": "text",
+    "fm_id": 290,
+    "fm_nombre": "repVent_observaciones_v0_16_0"
+   },
+   {
+    "columna": "repcobranza_observaciones_v0_16_0",
+    "tipo": "text",
+    "fm_id": 291,
+    "fm_nombre": "repCobranza_observaciones_v0_16_0"
+   },
+   {
+    "columna": "fiscal_cp_v0_18_1",
+    "tipo": "text",
+    "fm_id": 296,
+    "fm_nombre": "fiscal_CP_v0_18_1"
+   },
+   {
+    "columna": "id_fiscal_regfiscal_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 297,
+    "fm_nombre": "_id_fiscal_regFiscal_v0_18_1"
+   },
+   {
+    "columna": "fiscal_resicolsb_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 302,
+    "fm_nombre": "fiscal_resicolsB_v0_18_1"
+   },
+   {
+    "columna": "fiscal_resicotasasrfavor_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 303,
+    "fm_nombre": "fiscal_resicoTasaSRfavor_v0_18_1"
+   },
+   {
+    "columna": "saldomonto_contraporaplicaraegresos_v0_19_0",
+    "tipo": "numeric",
+    "fm_id": 308,
+    "fm_nombre": "saldoMonto_ContraPorAplicarAEgresos_v0_19_0"
+   },
+   {
+    "columna": "fiscal_isbiepsnodesglosar_v0_20_0",
+    "tipo": "numeric",
+    "fm_id": 309,
+    "fm_nombre": "fiscal_isBiepsNoDesglosar_v0_20_0"
+   },
+   {
+    "columna": "idu_classify4",
+    "tipo": "text",
+    "fm_id": 311,
+    "fm_nombre": "_idu_classify4"
+   },
+   {
+    "columna": "credito_dias_excidentes_sobrerebase_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 317,
+    "fm_nombre": "credito_dias_Excidentes_sobreRebase_v0_25_1"
+   },
+   {
+    "columna": "credito_monto_excidentes_sobrerebase_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 318,
+    "fm_nombre": "credito_monto_Excidentes_sobreRebase_v0_25_1"
+   },
+   {
+    "columna": "credito_pedidos_requeridos_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 319,
+    "fm_nombre": "credito_pedidos_Requeridos_v0_25_1"
+   },
+   {
+    "columna": "credito_pedidos_porcumplir_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 320,
+    "fm_nombre": "credito_pedidos_PorCumplir_v0_25_1"
+   },
+   {
+    "columna": "status_prospecto_captured_userrecid_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 326,
+    "fm_nombre": "status_Prospecto_Captured_userRecID_v0_25_1"
+   },
+   {
+    "columna": "precio_tasadescuentoautoasignar_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 328,
+    "fm_nombre": "precio_tasaDescuentoAutoAsignar_v0_25_1"
+   },
+   {
+    "columna": "precio_tasadescuentomaxpermitida_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 329,
+    "fm_nombre": "precio_tasaDescuentoMaxPermitida_v0_25_1"
+   },
+   {
+    "columna": "destlocal_googlemapuuid_v0_25_2",
+    "tipo": "text",
+    "fm_id": 344,
+    "fm_nombre": "destLocal_googleMapUUID_v0_25_2"
+   },
+   {
+    "columna": "destlocal_googlemapcoordenadas_v0_25_2",
+    "tipo": "text",
+    "fm_id": 345,
+    "fm_nombre": "destLocal_googleMapCoordenadas_v0_25_2"
+   },
+   {
+    "columna": "destenvio_googlemapuuid_v0_25_2",
+    "tipo": "text",
+    "fm_id": 346,
+    "fm_nombre": "destEnvio_googleMapUUID_v0_25_2"
+   },
+   {
+    "columna": "destenvio_googlemapcoordenadas_v0_25_2",
+    "tipo": "text",
+    "fm_id": 347,
+    "fm_nombre": "destEnvio_googleMapCoordenadas_v0_25_2"
+   },
+   {
+    "columna": "destlocal_3daghist_v0_25_2",
+    "tipo": "text",
+    "fm_id": 349,
+    "fm_nombre": "destLocal__3DAgHist_v0_25_2"
+   },
+   {
+    "columna": "destenvio_3daghist_v0_25_2",
+    "tipo": "text",
+    "fm_id": 350,
+    "fm_nombre": "destEnvio_3DAgHist_v0_25_2"
+   },
+   {
+    "columna": "fiscal_observacionesparacobranza_v0_25_2",
+    "tipo": "text",
+    "fm_id": 355,
+    "fm_nombre": "fiscal_observacionesParaCobranza_v0_25_2"
+   },
+   {
+    "columna": "status_cerradoorpasivomanual_userrecid_v0_25_2",
+    "tipo": "numeric",
+    "fm_id": 357,
+    "fm_nombre": "status_CerradoOrPasivoManual_userRecID_v0_25_2"
+   },
+   {
+    "columna": "expediente_isblocked_v0_25_2",
+    "tipo": "numeric",
+    "fm_id": 358,
+    "fm_nombre": "expediente_isBLocked_v0_25_2"
+   },
+   {
+    "columna": "fiscal_comext_clavepais_v0_25_3",
+    "tipo": "text",
+    "fm_id": 359,
+    "fm_nombre": "fiscal_comExt_clavePais_v0_25_3"
+   },
+   {
+    "columna": "fiscal_comext_claveestado_v0_25_3",
+    "tipo": "text",
+    "fm_id": 360,
+    "fm_nombre": "fiscal_comExt_claveEstado_v0_25_3"
+   },
+   {
+    "columna": "fiscal_comext_taxid_v0_25_3",
+    "tipo": "text",
+    "fm_id": 364,
+    "fm_nombre": "fiscal_comExt_taxID_v0_25_3"
+   },
+   {
+    "columna": "repvent_monto_venta_minimo_v_26_2",
+    "tipo": "numeric",
+    "fm_id": 365,
+    "fm_nombre": "repVent_monto_venta_minimo_v_26_2"
+   }
+  ]
+ },
+ "cliente_classify1": {
+  "tabla_base": "cliente.classify1",
+  "ocurrencia": "cliente.classify1",
+  "llave": "idu_classify1",
+  "columnas": [
+   {
+    "columna": "idu_classify1",
+    "tipo": "text",
+    "fm_id": 1,
+    "fm_nombre": "_idu_classify1"
+   },
+   {
+    "columna": "name",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "name"
+   },
+   {
+    "columna": "description",
+    "tipo": "text",
+    "fm_id": 3,
+    "fm_nombre": "description"
+   }
+  ]
+ },
+ "cliente_classify2": {
+  "tabla_base": "cliente.classify2",
+  "ocurrencia": "cliente.classify2",
+  "llave": "idu_classify2",
+  "columnas": [
+   {
+    "columna": "idu_classify2",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "_idu_classify2"
+   },
+   {
+    "columna": "name",
+    "tipo": "text",
+    "fm_id": 4,
+    "fm_nombre": "name"
+   },
+   {
+    "columna": "descripcion",
+    "tipo": "text",
+    "fm_id": 5,
+    "fm_nombre": "descripcion"
+   }
+  ]
+ },
+ "cliente_classify3": {
+  "tabla_base": "cliente.classify3",
+  "ocurrencia": "cliente.classify3",
+  "llave": "idu_classify3",
+  "columnas": [
+   {
+    "columna": "idu_classify3",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "_idu_classify3"
+   },
+   {
+    "columna": "name",
+    "tipo": "text",
+    "fm_id": 4,
+    "fm_nombre": "name"
+   },
+   {
+    "columna": "descripcion",
+    "tipo": "text",
+    "fm_id": 5,
+    "fm_nombre": "descripcion"
+   }
+  ]
+ },
+ "cliente_classify4": {
+  "tabla_base": "cliente.classify4",
+  "ocurrencia": "cliente.classify4",
+  "llave": "idu_classify4",
+  "columnas": [
+   {
+    "columna": "idu_classify4",
+    "tipo": "text",
+    "fm_id": 1,
+    "fm_nombre": "_idu_classify4"
+   },
+   {
+    "columna": "name",
+    "tipo": "text",
+    "fm_id": 6,
+    "fm_nombre": "name"
+   },
+   {
+    "columna": "description",
+    "tipo": "text",
+    "fm_id": 7,
+    "fm_nombre": "description"
+   }
+  ]
+ },
+ "user": {
+  "tabla_base": "USER_",
+  "ocurrencia": "USER_|",
+  "llave": "id_userrec",
+  "columnas": [
+   {
+    "columna": "id_userrec",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "_id_userRec"
+   },
+   {
+    "columna": "userdata_nombre_nombre",
+    "tipo": "text",
+    "fm_id": 2,
+    "fm_nombre": "userData_nombre_Nombre"
+   },
+   {
+    "columna": "userdata_nombre_apellidomaterno",
+    "tipo": "text",
+    "fm_id": 3,
+    "fm_nombre": "userData_nombre_apellidoMaterno"
+   },
+   {
+    "columna": "userdata_nombre_apellidopaterno",
+    "tipo": "text",
+    "fm_id": 4,
+    "fm_nombre": "userData_nombre_apellidoPaterno"
+   },
+   {
+    "columna": "idu_user_name",
+    "tipo": "text",
+    "fm_id": 5,
+    "fm_nombre": "_idu_user_name"
+   },
+   {
+    "columna": "acceso_roles_numberassigned",
+    "tipo": "numeric",
+    "fm_id": 7,
+    "fm_nombre": "acceso_roles_NumberAssigned"
+   },
+   {
+    "columna": "user_isbloggedin",
+    "tipo": "numeric",
+    "fm_id": 24,
+    "fm_nombre": "user_isBLoggedin"
+   },
+   {
+    "columna": "fecha_altaorig",
+    "tipo": "date",
+    "fm_id": 63,
+    "fm_nombre": "fecha_AltaOrig"
+   },
+   {
+    "columna": "fecha_alta",
+    "tipo": "date",
+    "fm_id": 64,
+    "fm_nombre": "fecha_Alta"
+   },
+   {
+    "columna": "fecha_baja",
+    "tipo": "date",
+    "fm_id": 65,
+    "fm_nombre": "fecha_Baja"
+   },
+   {
+    "columna": "userdata_nombre_completo",
+    "tipo": "text",
+    "fm_id": 66,
+    "fm_nombre": "userData_nombre_Completo"
+   },
+   {
+    "columna": "acceso_bancos_numberassigned_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 72,
+    "fm_nombre": "acceso_bancos_NumberAssigned_v0_22_1"
+   },
+   {
+    "columna": "acceso_provs_numberassigned_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 73,
+    "fm_nombre": "acceso_provs_NumberAssigned_v0_22_1"
+   },
+   {
+    "columna": "acceso_bancos_vertodos_isb_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 74,
+    "fm_nombre": "acceso_bancos_verTodos_isB_v0_22_1"
+   },
+   {
+    "columna": "acceso_provs_vertodos_isb_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 75,
+    "fm_nombre": "acceso_provs_verTodos_isB_v0_22_1"
+   },
+   {
+    "columna": "acceso_bancos_diasatrasparafechademovimiento_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 76,
+    "fm_nombre": "acceso_bancos_diasAtrasParaFechaDeMovimiento_v0_22_1"
+   },
+   {
+    "columna": "acceso_enproceso_isb_v0_22_1",
+    "tipo": "numeric",
+    "fm_id": 78,
+    "fm_nombre": "acceso_enProceso_isB_v0_22_1"
+   },
+   {
+    "columna": "userdata_email",
+    "tipo": "text",
+    "fm_id": 80,
+    "fm_nombre": "userData_email"
+   },
+   {
+    "columna": "asunto_count_chatsconunreadmsgs_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 87,
+    "fm_nombre": "asunto_count_ChatsConUnreadMSGs_v0_25_1"
+   },
+   {
+    "columna": "asunto_count_taskreceptorsincumplir_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 88,
+    "fm_nombre": "asunto_count_taskReceptorSinCumplir_v0_25_1"
+   },
+   {
+    "columna": "asunto_count_taskemisorsincumplir_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 89,
+    "fm_nombre": "asunto_count_taskEmisorSinCumplir_v0_25_1"
+   },
+   {
+    "columna": "home_last_context_contint_dir_genprod_genvent_repalm_repcob_f92",
+    "tipo": "text",
+    "fm_id": 92,
+    "fm_nombre": "home_Last_contExt_contInt_Dir_genProd_genVent_repAlm_repCob_repComp_repProd_repVent_v0_25_1"
+   },
+   {
+    "columna": "whatsapp_web_app_v0_25_2",
+    "tipo": "text",
+    "fm_id": 107,
+    "fm_nombre": "whatsApp_WEB_APP_v0_25_2"
+   },
+   {
+    "columna": "role_isb_admin_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 108,
+    "fm_nombre": "role_isB_ADMIN_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repcobranza_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 109,
+    "fm_nombre": "role_isB_RepCobranza_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repcompra_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 110,
+    "fm_nombre": "role_isB_repCompra_v0_26_1"
+   },
+   {
+    "columna": "role_isb_contexterna_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 111,
+    "fm_nombre": "role_isB_contExterna_v0_26_1"
+   },
+   {
+    "columna": "role_isb_continterna_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 112,
+    "fm_nombre": "role_isB_contInterna_v0_26_1"
+   },
+   {
+    "columna": "role_isb_director_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 113,
+    "fm_nombre": "role_isB_DIRECTOR_v0_26_1"
+   },
+   {
+    "columna": "role_isb_gerentelogistica_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 114,
+    "fm_nombre": "role_isB_gerenteLogistica_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repalmacen_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 115,
+    "fm_nombre": "role_isB_repAlmacen_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repmerc_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 116,
+    "fm_nombre": "role_isB_repMerc_v0_26_1"
+   },
+   {
+    "columna": "role_isb_gerenteprod_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 117,
+    "fm_nombre": "role_isB_gerenteProd_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repprod_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 118,
+    "fm_nombre": "role_isB_repProd_v0_26_1"
+   },
+   {
+    "columna": "role_isb_gerenteventa_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 119,
+    "fm_nombre": "role_isB_gerenteVenta_v0_26_1"
+   },
+   {
+    "columna": "role_isb_repventa_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 120,
+    "fm_nombre": "role_isB_repVenta_v0_26_1"
+   },
+   {
+    "columna": "role_isb_reprepartos_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 121,
+    "fm_nombre": "role_isB_repRepartos_v0_26_1"
+   },
+   {
+    "columna": "navpref_almacen_fletes_rastreables_v0_26_4",
+    "tipo": "text",
+    "fm_id": 122,
+    "fm_nombre": "navPref_Almacen_Fletes_Rastreables_v0_26_4"
+   }
+  ]
+ },
+ "rep_vent": {
+  "tabla_base": "rep.VENT_",
+  "ocurrencia": "repVENT_",
+  "llave": "id_repvent",
+  "columnas": [
+   {
+    "columna": "id_repvent",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "__id_repVent"
+   },
+   {
+    "columna": "isb_activo",
+    "tipo": "numeric",
+    "fm_id": 3,
+    "fm_nombre": "isB_Activo"
+   },
+   {
+    "columna": "prefcomission_tasa",
+    "tipo": "numeric",
+    "fm_id": 4,
+    "fm_nombre": "prefComission_Tasa"
+   },
+   {
+    "columna": "id_venta_gerente",
+    "tipo": "numeric",
+    "fm_id": 5,
+    "fm_nombre": "_id_venta_gerente"
+   },
+   {
+    "columna": "prefnewcliente_credit_diasauth_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 15,
+    "fm_nombre": "prefNewCliente_credit_diasAuth_v0_26_3r"
+   },
+   {
+    "columna": "zchang_link_seg",
+    "tipo": "numeric",
+    "fm_id": 26,
+    "fm_nombre": "zCHANG._Link_Seg"
+   },
+   {
+    "columna": "id_userrec",
+    "tipo": "numeric",
+    "fm_id": 35,
+    "fm_nombre": "_id_userRec"
+   },
+   {
+    "columna": "zsubv0_16_0ist_dia_sem_mes_ano",
+    "tipo": "text",
+    "fm_id": 40,
+    "fm_nombre": "zSUBv0.16.0isT.Dia|Sem|Mes|Ano"
+   },
+   {
+    "columna": "prefnewcliente_credit_montorebaz_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 76,
+    "fm_nombre": "prefNewCliente_credit_montoRebaz_v0_26_3r"
+   },
+   {
+    "columna": "prefnewcliente_credit_pedidosminparaobtenercredito_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 78,
+    "fm_nombre": "prefNewCliente_credit_pedidosMinParaObtenerCredito_v0_26_3r"
+   },
+   {
+    "columna": "prefnewcliente_credit_montoauth_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 79,
+    "fm_nombre": "prefNewCliente_credit_montoAuth_v0_26_3r"
+   },
+   {
+    "columna": "prefnewcliente_credit_diasrebaz_v0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 91,
+    "fm_nombre": "prefNewCliente_credit_diasRebaz_v0_26_3r"
+   },
+   {
+    "columna": "privb_nuevacliente_v0_15_1",
+    "tipo": "numeric",
+    "fm_id": 95,
+    "fm_nombre": "privB_nuevaCliente_v0_15_1"
+   },
+   {
+    "columna": "metacontenido_mes_metatotal_2d_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 127,
+    "fm_nombre": "metaContenido_Mes_MetaTotal_2D_v0_16_0"
+   },
+   {
+    "columna": "metacontenido_mes_progreso_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 128,
+    "fm_nombre": "metaContenido_Mes_Progreso_v0_16_0"
+   },
+   {
+    "columna": "metasubtotal_mes_metatotal_2d_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 129,
+    "fm_nombre": "metaSubTotal_Mes_MetaTotal_2D_v0_16_0"
+   },
+   {
+    "columna": "metas_histaggregate_3d",
+    "tipo": "text",
+    "fm_id": 177,
+    "fm_nombre": "metas_histAggregate_3D"
+   },
+   {
+    "columna": "metacontenido_unitnombre",
+    "tipo": "text",
+    "fm_id": 200,
+    "fm_nombre": "metaContenido_UnitNombre"
+   },
+   {
+    "columna": "metacontenido_factorunitconvert",
+    "tipo": "numeric",
+    "fm_id": 201,
+    "fm_nombre": "metaContenido_factorUnitConvert"
+   },
+   {
+    "columna": "prefstatextend_diasporseg_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 204,
+    "fm_nombre": "prefStatExtend_diasPorSeg_v0_16_0"
+   },
+   {
+    "columna": "prefstatactive_diasmin_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 206,
+    "fm_nombre": "prefStatActive_diasMin_v0_16_0"
+   },
+   {
+    "columna": "prefstatextend_intentosmax_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 207,
+    "fm_nombre": "prefStatExtend_intentosMax_v0_16_0"
+   },
+   {
+    "columna": "prefstatactive_ventamin_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 208,
+    "fm_nombre": "prefStatActive_ventaMin_v0_16_0"
+   },
+   {
+    "columna": "prefstatpasivo_diascooloff_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 217,
+    "fm_nombre": "prefStatPasivo_diasCoolOff_v0_16_0"
+   },
+   {
+    "columna": "privb_agarrarpasivo_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 221,
+    "fm_nombre": "privB_agarrarPasivo_v0_16_0"
+   },
+   {
+    "columna": "privb_quitardecartera_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 234,
+    "fm_nombre": "privB_quitarDeCartera_v0_16_0"
+   },
+   {
+    "columna": "metacontenido_idu_unitsat_cont",
+    "tipo": "text",
+    "fm_id": 237,
+    "fm_nombre": "metaContenido_idu_unitSAT_Cont"
+   },
+   {
+    "columna": "prefcomission_issin_venta_cobranza",
+    "tipo": "text",
+    "fm_id": 242,
+    "fm_nombre": "prefComission_isSin_Venta_Cobranza"
+   },
+   {
+    "columna": "prefnewcliente_ciudad_v0_16_0",
+    "tipo": "text",
+    "fm_id": 252,
+    "fm_nombre": "prefNewCliente_Ciudad_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_edo_v0_16_0",
+    "tipo": "text",
+    "fm_id": 253,
+    "fm_nombre": "prefNewCliente_EDO_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_pais_v0_16_0",
+    "tipo": "text",
+    "fm_id": 254,
+    "fm_nombre": "prefNewCliente_Pais_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_id_bodega_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 255,
+    "fm_nombre": "prefNewCliente_id_bodega_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_id_repcobranza_v0_16_0",
+    "tipo": "numeric",
+    "fm_id": 256,
+    "fm_nombre": "prefNewCliente_id_repCobranza_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_idu_classify1_v0_16_0",
+    "tipo": "text",
+    "fm_id": 257,
+    "fm_nombre": "prefNewCliente_idu_classify1_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_idu_classify2_v0_16_0",
+    "tipo": "text",
+    "fm_id": 258,
+    "fm_nombre": "prefNewCliente_idu_classify2_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_idu_classify3_v0_16_0",
+    "tipo": "text",
+    "fm_id": 259,
+    "fm_nombre": "prefNewCliente_idu_classify3_v0_16_0"
+   },
+   {
+    "columna": "prefnewcliente_entregais_local_recolect",
+    "tipo": "text",
+    "fm_id": 263,
+    "fm_nombre": "prefNewCliente_entregaIs_Local_Recolect"
+   },
+   {
+    "columna": "privb_editardatosfiscales_v0_19_2",
+    "tipo": "numeric",
+    "fm_id": 279,
+    "fm_nombre": "privB_EditarDatosFiscales_v0_19_2"
+   },
+   {
+    "columna": "prefnewcliente_idu_classify4_v0_20_0",
+    "tipo": "text",
+    "fm_id": 281,
+    "fm_nombre": "prefNewCliente_idu_classify4_v0_20_0"
+   },
+   {
+    "columna": "privb_reportesdescargar_v0_20_2",
+    "tipo": "numeric",
+    "fm_id": 283,
+    "fm_nombre": "privB_reportesDescargar_v0_20_2"
+   },
+   {
+    "columna": "prefdescuentotasamaxpermitida_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 292,
+    "fm_nombre": "prefDescuentoTasaMaxPermitida_v0_25_1"
+   },
+   {
+    "columna": "cartera2d_count_pasivo_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 298,
+    "fm_nombre": "cartera2D_count_PASIVO_v0_25_1"
+   },
+   {
+    "columna": "cartera2d_count_activo_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 299,
+    "fm_nombre": "cartera2D_count_ACTIVO_v0_25_1"
+   },
+   {
+    "columna": "cartera2d_count_prospecto_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 300,
+    "fm_nombre": "cartera2D_count_PROSPECTO_v0_25_1"
+   },
+   {
+    "columna": "cartera2d_count_reactivando_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 301,
+    "fm_nombre": "cartera2D_count_REACTIVANDO_v0_25_1"
+   },
+   {
+    "columna": "cartera2d_count_total_vigente_v0_25_1",
+    "tipo": "numeric",
+    "fm_id": 302,
+    "fm_nombre": "cartera2D_count_TOTAL_vigente_v0_25_1"
+   },
+   {
+    "columna": "privb_ventasdeotrasclientes_v0_26_1",
+    "tipo": "numeric",
+    "fm_id": 312,
+    "fm_nombre": "privB_ventasDeOtrasClientes_v0_26_1"
+   }
+  ]
+ },
+ "rep_cobranza": {
+  "tabla_base": "rep.COBRANZA",
+  "ocurrencia": "repCOBRANZA",
+  "llave": "id_repcobranza",
+  "columnas": [
+   {
+    "columna": "id_repcobranza",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "_id_repCobranza"
+   },
+   {
+    "columna": "id_userrec",
+    "tipo": "numeric",
+    "fm_id": 2,
+    "fm_nombre": "_id_userRec"
+   },
+   {
+    "columna": "priv_factura_cfditimbrar",
+    "tipo": "numeric",
+    "fm_id": 3,
+    "fm_nombre": "priv_factura_CFDItimbrar"
+   },
+   {
+    "columna": "priv_factura_cfdicancelarmismomes",
+    "tipo": "numeric",
+    "fm_id": 4,
+    "fm_nombre": "priv_factura_CFDIcancelarMismoMes"
+   },
+   {
+    "columna": "isb_activo",
+    "tipo": "numeric",
+    "fm_id": 8,
+    "fm_nombre": "isB_Activo"
+   },
+   {
+    "columna": "priv_factura_credito_cambiardiasaunafactura",
+    "tipo": "numeric",
+    "fm_id": 17,
+    "fm_nombre": "priv_factura_credito_CambiarDiasAUnaFactura"
+   },
+   {
+    "columna": "m_fechadia",
+    "tipo": "date",
+    "fm_id": 19,
+    "fm_nombre": "m_FechaDia"
+   },
+   {
+    "columna": "m_fechasemano",
+    "tipo": "numeric",
+    "fm_id": 20,
+    "fm_nombre": "m_FechaSemAno"
+   },
+   {
+    "columna": "m_fechamesano",
+    "tipo": "numeric",
+    "fm_id": 21,
+    "fm_nombre": "m_FechaMesAno"
+   },
+   {
+    "columna": "m_fechaano",
+    "tipo": "numeric",
+    "fm_id": 22,
+    "fm_nombre": "m_FechaAno"
+   },
+   {
+    "columna": "mdia_entiempototal",
+    "tipo": "numeric",
+    "fm_id": 23,
+    "fm_nombre": "mDia_enTiempoTotal"
+   },
+   {
+    "columna": "mdia_entiempocobrado",
+    "tipo": "numeric",
+    "fm_id": 24,
+    "fm_nombre": "mDia_enTiempoCobrado"
+   },
+   {
+    "columna": "mdia_vencidocobrado",
+    "tipo": "numeric",
+    "fm_id": 26,
+    "fm_nombre": "mDia_vencidoCobrado"
+   },
+   {
+    "columna": "m_histagregate",
+    "tipo": "text",
+    "fm_id": 48,
+    "fm_nombre": "m_histAgregate"
+   },
+   {
+    "columna": "mmes_entiempototal",
+    "tipo": "numeric",
+    "fm_id": 49,
+    "fm_nombre": "mMes_enTiempoTotal"
+   },
+   {
+    "columna": "mmes_entiempocobrado",
+    "tipo": "numeric",
+    "fm_id": 50,
+    "fm_nombre": "mMes_enTiempoCobrado"
+   },
+   {
+    "columna": "mmes_entiempovencido",
+    "tipo": "numeric",
+    "fm_id": 71,
+    "fm_nombre": "mMes_enTiempoVencido"
+   },
+   {
+    "columna": "mmes_vencidocobrado",
+    "tipo": "numeric",
+    "fm_id": 72,
+    "fm_nombre": "mMes_vencidoCobrado"
+   },
+   {
+    "columna": "msem_entiempototal",
+    "tipo": "numeric",
+    "fm_id": 74,
+    "fm_nombre": "mSem_enTiempoTotal"
+   },
+   {
+    "columna": "msem_entiempocobrado",
+    "tipo": "numeric",
+    "fm_id": 75,
+    "fm_nombre": "mSem_enTiempoCobrado"
+   },
+   {
+    "columna": "msem_pendtotal",
+    "tipo": "numeric",
+    "fm_id": 84,
+    "fm_nombre": "mSem_pendTotal"
+   },
+   {
+    "columna": "msem_entiempovencido",
+    "tipo": "numeric",
+    "fm_id": 96,
+    "fm_nombre": "mSem_enTiempoVencido"
+   },
+   {
+    "columna": "msem_vencidocobrado",
+    "tipo": "numeric",
+    "fm_id": 97,
+    "fm_nombre": "mSem_vencidoCobrado"
+   },
+   {
+    "columna": "mano_entiempototal",
+    "tipo": "numeric",
+    "fm_id": 99,
+    "fm_nombre": "mAno_enTiempoTotal"
+   },
+   {
+    "columna": "mano_entiempocobrado",
+    "tipo": "numeric",
+    "fm_id": 100,
+    "fm_nombre": "mAno_enTiempoCobrado"
+   },
+   {
+    "columna": "priv_cliente_notacredito_cancelar_v0_22_1r",
+    "tipo": "numeric",
+    "fm_id": 102,
+    "fm_nombre": "priv_cliente_NotaCredito_Cancelar_v0_22_1r"
+   },
+   {
+    "columna": "priv_credito_anulartopesparacualquiercliente_0_26_3r",
+    "tipo": "numeric",
+    "fm_id": 105,
+    "fm_nombre": "priv_credito_anularTopesParaCualquierCliente_0_26_3r"
+   },
+   {
+    "columna": "mano_entiempovencido",
+    "tipo": "numeric",
+    "fm_id": 121,
+    "fm_nombre": "mAno_enTiempoVencido"
+   },
+   {
+    "columna": "mano_vencidocobrado",
+    "tipo": "numeric",
+    "fm_id": 122,
+    "fm_nombre": "mAno_vencidoCobrado"
+   },
+   {
+    "columna": "pref_seg_maxdiaspornextpendfecha",
+    "tipo": "numeric",
+    "fm_id": 152,
+    "fm_nombre": "pref_seg_maxDiasPorNextPendFecha"
+   },
+   {
+    "columna": "priv_credito_puedeasignarcreditoacliente",
+    "tipo": "numeric",
+    "fm_id": 160,
+    "fm_nombre": "priv_credito_puedeAsignarCreditoACliente"
+   },
+   {
+    "columna": "pref_credito_maxmonto",
+    "tipo": "numeric",
+    "fm_id": 162,
+    "fm_nombre": "pref_credito_MaxMonto"
+   },
+   {
+    "columna": "pref_credito_maxdias",
+    "tipo": "numeric",
+    "fm_id": 163,
+    "fm_nombre": "pref_credito_MaxDias"
+   },
+   {
+    "columna": "pref_credito_rebazarmonto",
+    "tipo": "numeric",
+    "fm_id": 164,
+    "fm_nombre": "pref_credito_RebazarMonto"
+   },
+   {
+    "columna": "pref_credito_rebazardias",
+    "tipo": "numeric",
+    "fm_id": 165,
+    "fm_nombre": "pref_credito_RebazarDias"
+   },
+   {
+    "columna": "priv_factura_nocobrar_marcar",
+    "tipo": "numeric",
+    "fm_id": 167,
+    "fm_nombre": "priv_factura_noCobrar_Marcar"
+   },
+   {
+    "columna": "pref_factura_nocobrar_saldomaxmonto",
+    "tipo": "numeric",
+    "fm_id": 169,
+    "fm_nombre": "pref_factura_noCobrar_SaldoMaxMonto"
+   },
+   {
+    "columna": "pref_cortefiscal_maxdiasdespuescorteparahacermovimientos",
+    "tipo": "numeric",
+    "fm_id": 171,
+    "fm_nombre": "pref_corteFiscal_MaxDiasDespuesCorteParaHacerMovimientos"
+   },
+   {
+    "columna": "priv_factura_complementodepagocancelar",
+    "tipo": "numeric",
+    "fm_id": 175,
+    "fm_nombre": "priv_factura_complementoDePagoCancelar"
+   },
+   {
+    "columna": "msem_pendporllegar",
+    "tipo": "numeric",
+    "fm_id": 179,
+    "fm_nombre": "mSem_pendPorLlegar"
+   },
+   {
+    "columna": "mano_vencidototal",
+    "tipo": "numeric",
+    "fm_id": 181,
+    "fm_nombre": "mAno_vencidoTotal"
+   },
+   {
+    "columna": "mdia_vencidototal",
+    "tipo": "numeric",
+    "fm_id": 183,
+    "fm_nombre": "mDia_vencidoTotal"
+   },
+   {
+    "columna": "mmes_vencidototal",
+    "tipo": "numeric",
+    "fm_id": 185,
+    "fm_nombre": "mMes_vencidoTotal"
+   },
+   {
+    "columna": "msem_vencidototal",
+    "tipo": "numeric",
+    "fm_id": 187,
+    "fm_nombre": "mSem_vencidoTotal"
+   },
+   {
+    "columna": "pref_cliente_notacreditomonto",
+    "tipo": "numeric",
+    "fm_id": 191,
+    "fm_nombre": "pref_cliente_NotaCreditoMonto"
+   },
+   {
+    "columna": "priv_cliente_notacredito_generar",
+    "tipo": "numeric",
+    "fm_id": 192,
+    "fm_nombre": "priv_cliente_NotaCredito_Generar"
+   },
+   {
+    "columna": "priv_cliente_notacargogenerarxmllink_v0_20_2",
+    "tipo": "numeric",
+    "fm_id": 199,
+    "fm_nombre": "priv_cliente_NotaCargoGenerarXMLlink_v0_20_2"
+   }
+  ]
+ },
+ "rep_comp": {
+  "tabla_base": "rep.COMP_",
+  "ocurrencia": "repCOMP",
+  "llave": "id_repcomp",
+  "columnas": [
+   {
+    "columna": "id_repcomp",
+    "tipo": "numeric",
+    "fm_id": 1,
+    "fm_nombre": "__id_repComp"
+   },
+   {
+    "columna": "id_userrec",
+    "tipo": "numeric",
+    "fm_id": 3,
+    "fm_nombre": "_id_userRec"
+   },
+   {
+    "columna": "id_continterna",
+    "tipo": "numeric",
+    "fm_id": 4,
+    "fm_nombre": "_id_contInterna"
+   },
+   {
+    "columna": "isb_activo",
+    "tipo": "numeric",
+    "fm_id": 8,
+    "fm_nombre": "isB_Activo"
+   },
+   {
+    "columna": "priv_factura_cotizaciongenerar",
+    "tipo": "numeric",
+    "fm_id": 23,
+    "fm_nombre": "priv_factura_cotizacionGenerar"
+   },
+   {
+    "columna": "priv_mercalta_altaproducto",
+    "tipo": "numeric",
+    "fm_id": 32,
+    "fm_nombre": "priv_mercAlta_AltaProducto"
+   },
+   {
+    "columna": "priv_factura_aprobar",
+    "tipo": "numeric",
+    "fm_id": 33,
+    "fm_nombre": "priv_factura_aprobar"
+   },
+   {
+    "columna": "pref_factura_aprobarmontolimite",
+    "tipo": "numeric",
+    "fm_id": 34,
+    "fm_nombre": "pref_factura_aprobarMontoLimite"
+   },
+   {
+    "columna": "priv_factura_cfdilink",
+    "tipo": "numeric",
+    "fm_id": 35,
+    "fm_nombre": "priv_factura_cfdiLink"
+   },
+   {
+    "columna": "priv_factura_cfdiquitar",
+    "tipo": "numeric",
+    "fm_id": 36,
+    "fm_nombre": "priv_factura_cfdiQuitar"
+   },
+   {
+    "columna": "priv_mercalta_bajaproducto",
+    "tipo": "numeric",
+    "fm_id": 49,
+    "fm_nombre": "priv_mercAlta_BajaProducto"
+   },
+   {
+    "columna": "priv_factura_nopagarmarcar",
+    "tipo": "numeric",
+    "fm_id": 51,
+    "fm_nombre": "priv_factura_noPagarMarcar"
+   },
+   {
+    "columna": "pref_factura_nopagarsaldomontomax",
+    "tipo": "numeric",
+    "fm_id": 53,
+    "fm_nombre": "pref_factura_noPagarSaldoMontoMax"
+   },
+   {
+    "columna": "priv_cat_crearitmorcat",
+    "tipo": "numeric",
+    "fm_id": 57,
+    "fm_nombre": "priv_cat_CrearItmOrCat"
+   },
+   {
+    "columna": "priv_prov_crearborrar",
+    "tipo": "numeric",
+    "fm_id": 59,
+    "fm_nombre": "priv_prov_CrearBorrar"
+   },
+   {
+    "columna": "pref_cortefiscal_maxdias",
+    "tipo": "numeric",
+    "fm_id": 61,
+    "fm_nombre": "pref_corteFiscal_MaxDias"
+   },
+   {
+    "columna": "priv_mercalta_cambiarbodegareceptora",
+    "tipo": "numeric",
+    "fm_id": 63,
+    "fm_nombre": "priv_mercAlta_CambiarBodegaReceptora"
+   },
+   {
+    "columna": "priv_banco_cajachica_crear_v0_17_0",
+    "tipo": "numeric",
+    "fm_id": 65,
+    "fm_nombre": "priv_banco_cajaChica_Crear_v0_17_0"
+   },
+   {
+    "columna": "priv_prov_asignarreps_aprovs_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 77,
+    "fm_nombre": "priv_prov_asignarReps_aProvs_v0_18_1"
+   },
+   {
+    "columna": "priv_banco_asignarreps_abancos_v0_18_1",
+    "tipo": "numeric",
+    "fm_id": 78,
+    "fm_nombre": "priv_banco_asignarReps_aBancos_v0_18_1"
+   },
+   {
+    "columna": "countpend_faltacfdi_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 94,
+    "fm_nombre": "countPend_faltaCFDI_v0_21_3_2"
+   },
+   {
+    "columna": "countpend_entregaspend_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 95,
+    "fm_nombre": "countPend_entregasPend_v0_21_3_2"
+   },
+   {
+    "columna": "countpend_enprovisiones_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 96,
+    "fm_nombre": "countPend_enProvisiones_v0_21_3_2"
+   },
+   {
+    "columna": "countpend_enrevision_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 97,
+    "fm_nombre": "countPend_enRevision_v0_21_3_2"
+   },
+   {
+    "columna": "countpend_avisos_v0_21_3_2",
+    "tipo": "numeric",
+    "fm_id": 98,
+    "fm_nombre": "countPend_Avisos_v0_21_3_2"
+   }
+  ]
+ }
+}

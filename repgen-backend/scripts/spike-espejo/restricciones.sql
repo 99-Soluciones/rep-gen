@@ -1,0 +1,34 @@
+-- Aplicar después de la carga y del reporte de calidad.
+
+CREATE UNIQUE INDEX venta_id_uq ON espejo."venta" (id);
+CREATE UNIQUE INDEX venta_llave_uq ON espejo."venta" (tenant_id, "id_venta");
+CREATE UNIQUE INDEX contingreso_id_uq ON espejo."contingreso" (id);
+CREATE UNIQUE INDEX contingreso_llave_uq ON espejo."contingreso" (tenant_id, "id_ingreso");
+CREATE UNIQUE INDEX contingreso_itm_id_uq ON espejo."contingreso_itm" (id);
+CREATE UNIQUE INDEX contingreso_itm_llave_uq ON espejo."contingreso_itm" (tenant_id, "idu_ingreso_itm");
+CREATE UNIQUE INDEX contbanco_id_uq ON espejo."contbanco" (id);
+CREATE UNIQUE INDEX contbanco_llave_uq ON espejo."contbanco" (tenant_id, "id_banco");
+CREATE UNIQUE INDEX contbanco_itm_id_uq ON espejo."contbanco_itm" (id);
+CREATE UNIQUE INDEX contbanco_itm_llave_uq ON espejo."contbanco_itm" (tenant_id, "id_bancoitm");
+CREATE UNIQUE INDEX contegreso_id_uq ON espejo."contegreso" (id);
+CREATE UNIQUE INDEX contegreso_llave_uq ON espejo."contegreso" (tenant_id, "id_egreso");
+CREATE UNIQUE INDEX contegreso_itm_id_uq ON espejo."contegreso_itm" (id);
+CREATE UNIQUE INDEX contegreso_itm_llave_uq ON espejo."contegreso_itm" (tenant_id, "idu_egreso_itm");
+CREATE UNIQUE INDEX cliente_id_uq ON espejo."cliente" (id);
+CREATE UNIQUE INDEX cliente_llave_uq ON espejo."cliente" (tenant_id, "id_cliente");
+CREATE UNIQUE INDEX cliente_classify1_id_uq ON espejo."cliente_classify1" (id);
+CREATE UNIQUE INDEX cliente_classify1_llave_uq ON espejo."cliente_classify1" (tenant_id, "idu_classify1");
+CREATE UNIQUE INDEX cliente_classify2_id_uq ON espejo."cliente_classify2" (id);
+CREATE UNIQUE INDEX cliente_classify2_llave_uq ON espejo."cliente_classify2" (tenant_id, "idu_classify2");
+CREATE UNIQUE INDEX cliente_classify3_id_uq ON espejo."cliente_classify3" (id);
+CREATE UNIQUE INDEX cliente_classify3_llave_uq ON espejo."cliente_classify3" (tenant_id, "idu_classify3");
+CREATE UNIQUE INDEX cliente_classify4_id_uq ON espejo."cliente_classify4" (id);
+CREATE UNIQUE INDEX cliente_classify4_llave_uq ON espejo."cliente_classify4" (tenant_id, "idu_classify4");
+CREATE UNIQUE INDEX user_id_uq ON espejo."user" (id);
+CREATE UNIQUE INDEX user_llave_uq ON espejo."user" (tenant_id, "id_userrec");
+CREATE UNIQUE INDEX rep_vent_id_uq ON espejo."rep_vent" (id);
+CREATE UNIQUE INDEX rep_vent_llave_uq ON espejo."rep_vent" (tenant_id, "id_repvent");
+CREATE UNIQUE INDEX rep_cobranza_id_uq ON espejo."rep_cobranza" (id);
+CREATE UNIQUE INDEX rep_cobranza_llave_uq ON espejo."rep_cobranza" (tenant_id, "id_repcobranza");
+CREATE UNIQUE INDEX rep_comp_id_uq ON espejo."rep_comp" (id);
+CREATE UNIQUE INDEX rep_comp_llave_uq ON espejo."rep_comp" (tenant_id, "id_repcomp");

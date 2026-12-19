@@ -13,6 +13,7 @@ y aquí solo se enlaza.
 | Commits, ramas y pull requests | [guides/COMMITS-Y-PR.md](guides/COMMITS-Y-PR.md) |
 | Desplegar (Vercel, DigitalOcean, secrets) | [deployment/DEPLOYMENT.md](deployment/DEPLOYMENT.md) |
 | Decisión Data API vs OData y hoja de ruta | [architecture/EVALUACION_ODATA_Y_ARQUITECTURA.md](architecture/EVALUACION_ODATA_Y_ARQUITECTURA.md) |
+| Plan del spike: espejo de FileMaker en PostgreSQL | [architecture/SPIKE-ESPEJO-POSTGRES.md](architecture/SPIKE-ESPEJO-POSTGRES.md) |
 | Trabajo en curso: sesiones de FileMaker por uso (ERP) | [history/HANDOFF-erp-sesiones-por-uso.md](history/HANDOFF-erp-sesiones-por-uso.md) |
 
 ## Arquitectura en una página
