@@ -32,9 +32,21 @@ interface OpcionesReporte {
   alAvanzar?: (progreso: ProgresoReporte) => void;
 }
 
-// Ventas trae muchos registros lentos de leer (~60 ms cada uno): un mes puede
-// pasar de los 120 s del proxy. Se piden por páginas de registros, no por mes.
-const PAGINADOS = new Set(["ventas/buscar", "ventas-por-concepto/buscar"]);
+// Estos reportes traen muchos registros lentos de leer (~60 ms cada uno): un
+// mes puede pasar de los 120 s del proxy. Se piden por páginas de registros,
+// no por mes. Cada página llega ya limpia y se concatenan.
+const PAGINADOS = new Set(["ventas/buscar", "ventas-por-concepto/buscar", "bancos/buscar"]);
+// También por páginas, pero el backend los arma con todos los registros juntos
+// (los ordena o cruza dos búsquedas): las páginas no traen filas. El valor son
+// las búsquedas de cada reporte.
+const FLUJO = ["pagos", "bancos"] as const;
+const ARMADOS: Record<string, readonly string[]> = {
+  "bancos-complementos/buscar": ["registros"],
+  "flujo-efectivo-ingresos/buscar": FLUJO,
+  "flujo-efectivo-ingresos-por-concepto/buscar": FLUJO,
+  "flujo-efectivo-egresos/buscar": FLUJO,
+  "flujo-efectivo-egresos-por-concepto/buscar": FLUJO,
+};
 /** La primera página es chica: trae pronto el total para la barra de avance. */
 const PRIMERA_PAGINA = 50;
 const PAGINA = 250;
@@ -48,9 +60,9 @@ const PAGINAS_A_LA_VEZ = 4;
  * Los errores se propagan: el mensaje para el usuario lo arma useReporteBase.
  *
  * El proxy de Vercel corta con 502 cualquier petición que tarde más de 120 s,
- * así que un reporte nunca viaja en una sola petición: Ventas se pide por
- * páginas de registros y el resto mes por mes. Si una parte falla, falla el
- * reporte completo.
+ * así que un reporte nunca viaja en una sola petición: Ventas, Bancos y Flujo
+ * de efectivo se piden por páginas de registros y el resto (Compras) mes por
+ * mes. Si una parte falla, falla el reporte completo.
  */
 export const obtenerReporte = async <TReporteData>({
   rangoFechas,
@@ -69,6 +81,17 @@ export const obtenerReporte = async <TReporteData>({
       cuerpo(rangoFechas.fechaInicio, rangoFechas.fechaFin),
       opciones,
     );
+  }
+
+  const fuentes = ARMADOS[endpoint];
+  if (fuentes) {
+    const armado = await obtenerArmado<RespuestaReporte<TReporteData>>(
+      `/reports/${endpoint}`,
+      cuerpo(rangoFechas.fechaInicio, rangoFechas.fechaFin),
+      fuentes,
+      opciones,
+    );
+    return armado.data ?? [];
   }
 
   // ponytail: un mes tras otro; si algún otro reporte crece como Ventas, paginarlo igual.
@@ -163,45 +186,32 @@ const pedir = async <TReporteData>(
   }
 };
 
-const FUENTES_CORTE = ["facturas", "bancos"] as const;
-
 /**
- * Reporte a una fecha de corte (Cuentas por cobrar y por pagar): viaja un solo
- * día y la respuesta trae el corte con el que se calcularon los saldos.
- *
- * El backend arma el reporte con todos los registros juntos, así que las
+ * Reporte que el backend arma con todos los registros juntos, así que las
  * páginas no traen filas: primero se le piden una por una las páginas de sus
- * dos búsquedas (las lee y las guarda, y de ahí sale el avance real) y al final
- * el reporte, que ya no va a FileMaker. Si ya lo tiene en caché, responde
- * `listo` y se pide de una vez.
+ * búsquedas (las lee y las guarda, y de ahí sale el avance real) y al final el
+ * reporte, que ya no va a FileMaker. Si ya lo tiene en caché, responde `listo`
+ * y se pide de una vez.
  */
-export const obtenerReporteCorte = async <TReporteData>({
-  endpoint,
-  fechaCorte,
-  refrescar,
-  signal,
-  alAvanzar,
-}: {
-  endpoint: string;
-  fechaCorte: string;
-  refrescar?: boolean;
-} & OpcionesReporte): Promise<{ fechaCorte: string; data: TReporteData[] }> => {
-  const ruta = `/reports/${endpoint}`;
+const obtenerArmado = async <TRespuesta>(
+  ruta: string,
+  cuerpo: object,
+  fuentes: readonly string[],
+  { signal, alAvanzar }: OpcionesReporte,
+): Promise<TRespuesta> => {
   const pedirPagina = (fuente: string, offset: number, limit: number) =>
     apiFetch<{ total: number; listo?: boolean }>(ruta, {
       method: "POST",
-      body: { fechaCorte, ...(refrescar && { refresh: true }), fuente, offset, limit },
+      body: { ...cuerpo, fuente, offset, limit },
     });
 
-  const primeras = await Promise.all(
-    FUENTES_CORTE.map((fuente) => pedirPagina(fuente, 1, PRIMERA_PAGINA)),
-  );
+  const primeras = await Promise.all(fuentes.map((fuente) => pedirPagina(fuente, 1, PRIMERA_PAGINA)));
   const yaEnCache = primeras.some((primera) => primera.listo);
   if (!yaEnCache) {
     const total = primeras.reduce((suma, primera) => suma + primera.total, 0);
     let cargados = primeras.reduce((suma, primera) => suma + Math.min(PRIMERA_PAGINA, primera.total), 0);
     alAvanzar?.({ cargados, total });
-    const tareas = FUENTES_CORTE.flatMap((fuente, i) => {
+    const tareas = fuentes.flatMap((fuente, i) => {
       const deLaFuente: (() => Promise<void>)[] = [];
       for (let offset = PRIMERA_PAGINA + 1; offset <= primeras[i].total; offset += PAGINA) {
         deLaFuente.push(async () => {
@@ -216,11 +226,33 @@ export const obtenerReporteCorte = async <TReporteData>({
   }
 
   signal?.throwIfAborted();
-  // El backend arma el reporte con las páginas recién leídas; `refresh` solo
-  // cuenta si las perdió (se reinició) y tiene que leer todo de nuevo.
-  const resultado = await apiFetch<{ fechaCorte: string; data?: TReporteData[] }>(ruta, {
-    method: "POST",
-    body: { fechaCorte, ...(refrescar && { refresh: true }) },
-  });
+  // El backend arma el reporte con las páginas recién leídas; `refresh` (si va
+  // en el cuerpo) solo cuenta si las perdió y tiene que leer todo de nuevo.
+  return apiFetch<TRespuesta>(ruta, { method: "POST", body: cuerpo });
+};
+
+const FUENTES_CORTE = ["facturas", "bancos"] as const;
+
+/**
+ * Reporte a una fecha de corte (Cuentas por cobrar y por pagar): viaja un solo
+ * día y la respuesta trae el corte con el que se calcularon los saldos. El
+ * backend lo arma al final (ver obtenerArmado).
+ */
+export const obtenerReporteCorte = async <TReporteData>({
+  endpoint,
+  fechaCorte,
+  refrescar,
+  ...opciones
+}: {
+  endpoint: string;
+  fechaCorte: string;
+  refrescar?: boolean;
+} & OpcionesReporte): Promise<{ fechaCorte: string; data: TReporteData[] }> => {
+  const resultado = await obtenerArmado<{ fechaCorte: string; data?: TReporteData[] }>(
+    `/reports/${endpoint}`,
+    { fechaCorte, ...(refrescar && { refresh: true }) },
+    FUENTES_CORTE,
+    opciones,
+  );
   return { fechaCorte: resultado.fechaCorte, data: resultado.data ?? [] };
 };

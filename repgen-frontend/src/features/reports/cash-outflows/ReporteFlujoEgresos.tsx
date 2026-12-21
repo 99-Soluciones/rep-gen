@@ -134,6 +134,7 @@ const ReporteFlujoEgresos = () => {
             datos={datos}
             definicionesColumnas={construirColumnasEgresos(vista.detalle, getLabel)}
             estaCargando={estaCargando}
+            progreso={base.progreso}
             error={error}
             onReintentar={reintentar}
             totales={totalesTabla}

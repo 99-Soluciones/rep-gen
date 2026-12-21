@@ -160,6 +160,47 @@ describe('BaseReportService', () => {
     ]);
   });
 
+  it('armarAlFinal: pages are stored raw and the report is cleaned once, with all of them', async () => {
+    const cleanDataFunction = jest.fn((rawData: unknown[]) =>
+      [...rawData].reverse(),
+    );
+    const { service, findRecords } = makeService({
+      cleanDataFunction,
+      armarAlFinal: true,
+    });
+    const record = (recordId: string) => ({ fieldData: {}, recordId });
+    const page = (ids: string[]) => {
+      const result = findResult(ids.map(record));
+      result.response.dataInfo.foundCount = 3;
+      return result;
+    };
+    findRecords
+      .mockResolvedValueOnce(page(['c']))
+      .mockResolvedValueOnce(page(['a', 'b']));
+
+    // Las páginas llegan en desorden y no traen filas.
+    expect(
+      await service.fetchReport(OCTOBER, 'db', 1, false, {
+        offset: 3,
+        limit: 2,
+      }),
+    ).toEqual({ data: [], total: 3 });
+    await service.fetchReport(OCTOBER, 'db', 1, false, { offset: 1, limit: 2 });
+    expect(cleanDataFunction).not.toHaveBeenCalled();
+
+    const result = await service.fetchReport(OCTOBER, 'db', 1);
+
+    expect(result.data).toEqual(['c', 'b', 'a'].map(record));
+    expect(findRecords).toHaveBeenCalledTimes(2);
+    // Ya armado y en caché: otra página avisa que no hace falta.
+    expect(
+      await service.fetchReport(OCTOBER, 'db', 1, false, {
+        offset: 1,
+        limit: 2,
+      }),
+    ).toEqual({ data: [], total: 0, listo: true });
+  });
+
   it('does not share cached results between users of the same tenant', async () => {
     const { service, findRecords } = makeService();
 

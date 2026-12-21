@@ -93,6 +93,46 @@ describe("obtenerReporte", () => {
     await expect(obtenerReporte(solicitud)).rejects.toThrow("total");
   });
 
+  it("Bancos se pide por páginas como Ventas", async () => {
+    apiFetchMock.mockResolvedValue({ data: [{ id: 1 }], total: 1 });
+
+    const datos = await obtenerReporte({
+      endpoint: "bancos/buscar",
+      rangoFechas: { fechaInicio: "2026-01-01", fechaFin: "2026-12-31" },
+    });
+
+    expect(datos).toEqual([{ id: 1 }]);
+    expect(apiFetchMock.mock.calls.map(([, init]) => init.body)).toEqual([
+      { dateRange: { startDate: "2026-01-01", endDate: "2026-12-31" }, offset: 1, limit: 50 },
+    ]);
+  });
+
+  it("Flujo de efectivo: pide las páginas de pagos y bancos y al final el reporte, con el rango completo", async () => {
+    type Cuerpo = { fuente?: string; offset?: number; limit?: number };
+    apiFetchMock.mockImplementation(async (_ruta: string, init: { body: Cuerpo }) =>
+      init.body.fuente ? { total: init.body.fuente === "pagos" ? 320 : 20 } : { data: [{ id: 1 }] },
+    );
+    const avances: number[] = [];
+
+    const datos = await obtenerReporte({
+      endpoint: "flujo-efectivo-egresos/buscar",
+      rangoFechas: { fechaInicio: "2026-01-01", fechaFin: "2026-12-31" },
+      alAvanzar: ({ cargados }) => avances.push(cargados),
+    });
+
+    expect(datos).toEqual([{ id: 1 }]);
+    const cuerpos = apiFetchMock.mock.calls.map(([, init]) => init.body as Cuerpo & { dateRange: unknown });
+    expect(cuerpos.map((c) => [c.fuente, c.offset, c.limit])).toEqual([
+      ["pagos", 1, 50],
+      ["bancos", 1, 50],
+      ["pagos", 51, 250],
+      ["pagos", 301, 250],
+      [undefined, undefined, undefined],
+    ]);
+    expect(cuerpos.every((c) => JSON.stringify(c.dateRange) === '{"startDate":"2026-01-01","endDate":"2026-12-31"}')).toBe(true);
+    expect(avances).toEqual([70, 320, 340]);
+  });
+
   it("si un tramo falla, falla el reporte completo", async () => {
     apiFetchMock
       .mockResolvedValueOnce({ data: [{ id: 1 }] })
