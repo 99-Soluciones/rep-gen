@@ -36,6 +36,7 @@ export class GetBankComplementsReportUseCase extends BaseReportService<
         dateField: [MOV.fecha],
         permissionFieldName: [BANCO.nombre],
         cleanDataFunction: cleanBankComplementsData,
+        armarAlFinal: true, // ordena todos los renglones por fecha y folio
         permissionFiltersFunction: getBankBaseFilters,
       },
       logger,

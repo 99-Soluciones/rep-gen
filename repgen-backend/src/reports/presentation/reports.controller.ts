@@ -89,11 +89,11 @@ export class ReportsController {
   }
 
   /** Bancos con un renglón por complemento (movimiento × conciliación × complemento). */
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   @Post('bancos-complementos/buscar')
   @HttpCode(200)
   async getBankComplementsReport(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body() { dateRange, refresh, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
   ): Promise<ReportResponse<ReportBankComplementRecord>> {
     return this.reportServiceBankComplements.fetchReport(
@@ -101,7 +101,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
-      undefined,
+      limit ? { offset: offset ?? 1, limit } : undefined,
       req.role,
     );
   }
@@ -220,11 +220,11 @@ export class ReportsController {
     );
   }
 
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   @Post('bancos/buscar')
   @HttpCode(200)
   async getBankReports(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body() { dateRange, refresh, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
   ): Promise<ReportResponse<ReportBankRecord>> {
     return this.reportServiceBanks.fetchReport(
@@ -232,7 +232,7 @@ export class ReportsController {
       req.tenant,
       req.id,
       refresh,
-      undefined,
+      limit ? { offset: offset ?? 1, limit } : undefined,
       req.role,
     );
   }
@@ -272,11 +272,22 @@ export class ReportsController {
   /** Ingresos por pago × factura. */
   @Post('flujo-efectivo-ingresos/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getCashInflowsReport(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body()
+    { dateRange, refresh, fuente, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReportResponse<ReportCashInflowRecord>> {
+  ): Promise<ReportResponse<ReportCashInflowRecord> | PaginaCorteResponse> {
+    if (fuente && fuente !== 'registros') {
+      return this.reportServiceCashInflows.fetchPage(
+        dateRange,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceCashInflows.fetchReport(
       dateRange,
       'factura',
@@ -290,11 +301,22 @@ export class ReportsController {
   /** Los mismos ingresos por pago × factura × concepto. */
   @Post('flujo-efectivo-ingresos-por-concepto/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getCashInflowsItemReport(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body()
+    { dateRange, refresh, fuente, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReportResponse<ReportCashInflowRecord>> {
+  ): Promise<ReportResponse<ReportCashInflowRecord> | PaginaCorteResponse> {
+    if (fuente && fuente !== 'registros') {
+      return this.reportServiceCashInflows.fetchPage(
+        dateRange,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceCashInflows.fetchReport(
       dateRange,
       'concepto',
@@ -308,11 +330,22 @@ export class ReportsController {
   /** Egresos por pago × factura de compra. */
   @Post('flujo-efectivo-egresos/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getCashOutflowsReport(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body()
+    { dateRange, refresh, fuente, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReportResponse<ReportCashOutflowRecord>> {
+  ): Promise<ReportResponse<ReportCashOutflowRecord> | PaginaCorteResponse> {
+    if (fuente && fuente !== 'registros') {
+      return this.reportServiceCashOutflows.fetchPage(
+        dateRange,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceCashOutflows.fetchReport(
       dateRange,
       'factura',
@@ -326,11 +359,22 @@ export class ReportsController {
   /** Los mismos egresos por pago × factura × concepto. */
   @Post('flujo-efectivo-egresos-por-concepto/buscar')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Throttle(LIMITE_POR_PAGINAS)
   async getCashOutflowsItemReport(
-    @Body() { dateRange, refresh }: SearchReportDto,
+    @Body()
+    { dateRange, refresh, fuente, offset, limit }: SearchPagedReportDto,
     @Request() req: AuthenticatedRequest,
-  ): Promise<ReportResponse<ReportCashOutflowRecord>> {
+  ): Promise<ReportResponse<ReportCashOutflowRecord> | PaginaCorteResponse> {
+    if (fuente && fuente !== 'registros') {
+      return this.reportServiceCashOutflows.fetchPage(
+        dateRange,
+        req.tenant,
+        req.id,
+        { fuente, offset: offset ?? 1, limit: limit ?? 250 },
+        refresh,
+        req.role,
+      );
+    }
     return this.reportServiceCashOutflows.fetchReport(
       dateRange,
       'concepto',
