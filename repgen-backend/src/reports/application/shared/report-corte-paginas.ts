@@ -5,6 +5,10 @@ export const FUENTES_CORTE = ['facturas', 'bancos'] as const;
 export type FuenteCorte = (typeof FUENTES_CORTE)[number];
 export type CrudosCorte = Record<FuenteCorte, RawRecord[]>;
 
+/** Las dos búsquedas de Flujo de efectivo (ingresos y egresos). */
+export const FUENTES_FLUJO = ['pagos', 'bancos'] as const;
+export type FuenteFlujo = (typeof FUENTES_FLUJO)[number];
+
 /** Una página de una de las búsquedas, en registros de FileMaker (offset desde 1). */
 export type PaginaCorte = {
   fuente: FuenteCorte;
@@ -23,26 +27,29 @@ const VIGENCIA_MS = 15 * 60_000;
 
 type Lote = {
   tocado: number;
-  fuentes: Record<
-    FuenteCorte,
-    { total: number; paginas: Map<number, RawRecord[]> }
-  >;
+  fuentes: Record<string, { total: number; paginas: Map<number, RawRecord[]> }>;
 };
 
 /**
- * Páginas crudas de un reporte a fecha de corte, mientras el frontend las pide
+ * Páginas crudas de un reporte que se arma con todo junto (los de fecha de
+ * corte, Flujo de efectivo, Bancos con complementos), mientras el frontend las pide
  * una por una (así ninguna petición pasa de los 120 s del proxy y hay avance
  * real). El reporte no se puede limpiar por página: ordena y suma todas las
  * filas juntas. Por eso se guardan aquí y la petición final las toma completas.
  */
 // ponytail: memoria del proceso. Con más de una instancia del backend la
 // petición final puede caer en otra y leer todo de nuevo; ahí, pasar a Redis.
-export class PaginasCorte {
+export class PaginasCorte<F extends string = FuenteCorte> {
   private readonly lotes = new Map<string, Lote>();
+
+  /** @param nombres Las búsquedas del reporte; sin indicar, las de fecha de corte. */
+  constructor(
+    private readonly nombres: readonly F[] = FUENTES_CORTE as unknown as readonly F[],
+  ) {}
 
   guardar(
     clave: string,
-    { fuente, offset }: PaginaCorte,
+    { fuente, offset }: { fuente: F; offset: number; limit?: number },
     registros: RawRecord[],
     total: number,
   ): void {
@@ -52,10 +59,12 @@ export class PaginasCorte {
     }
     const lote = this.lotes.get(clave) ?? {
       tocado: ahora,
-      fuentes: {
-        facturas: { total: -1, paginas: new Map<number, RawRecord[]>() },
-        bancos: { total: -1, paginas: new Map<number, RawRecord[]>() },
-      },
+      fuentes: Object.fromEntries(
+        this.nombres.map((nombre) => [
+          nombre,
+          { total: -1, paginas: new Map<number, RawRecord[]>() },
+        ]),
+      ),
     };
     lote.tocado = ahora;
     lote.fuentes[fuente].total = total;
@@ -64,14 +73,16 @@ export class PaginasCorte {
   }
 
   /**
-   * Lo guardado, si cubre las dos búsquedas completas y sin huecos; lo retira.
+   * Lo guardado, si cubre todas las búsquedas completas y sin huecos; lo retira.
    * Si falta algo devuelve null y quien llama lee todo de FileMaker.
    */
-  tomar(clave: string): CrudosCorte | null {
+  tomar(clave: string): Record<F, RawRecord[]> | null {
     const lote = this.lotes.get(clave);
     if (!lote) return null;
-    const crudos: CrudosCorte = { facturas: [], bancos: [] };
-    for (const fuente of FUENTES_CORTE) {
+    const crudos = Object.fromEntries(
+      this.nombres.map((nombre) => [nombre, [] as RawRecord[]]),
+    ) as Record<F, RawRecord[]>;
+    for (const fuente of this.nombres) {
       const { total, paginas } = lote.fuentes[fuente];
       if (total < 0) return null;
       const offsets = [...paginas.keys()].sort((a, b) => a - b);

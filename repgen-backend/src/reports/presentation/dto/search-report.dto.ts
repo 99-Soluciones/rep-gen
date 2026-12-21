@@ -14,7 +14,9 @@ import { Type } from 'class-transformer';
 import type { DateRange } from '../../application';
 import {
   FUENTES_CORTE,
+  FUENTES_FLUJO,
   type FuenteCorte,
+  type FuenteFlujo,
 } from '../../application/shared/report-corte-paginas';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -46,10 +48,19 @@ export class SearchReportDto {
 }
 
 /**
- * Body de Ventas (facturas y conceptos): además del rango acepta una página
- * del find, en registros de FileMaker. Con `limit`, la respuesta trae `total`.
+ * Body de los reportes por rango que se piden por páginas: además del rango
+ * acepta una página del find, en registros de FileMaker. Con `limit`, la
+ * respuesta trae `total`.
  */
 export class SearchPagedReportDto extends SearchReportDto {
+  /**
+   * Reportes que se arman al final (Flujo de efectivo, Bancos con
+   * complementos): de cuál de sus búsquedas es la página.
+   */
+  @IsOptional()
+  @IsIn([...FUENTES_FLUJO, 'registros'])
+  fuente?: FuenteFlujo | 'registros';
+
   @IsOptional()
   @IsInt()
   @Min(1)

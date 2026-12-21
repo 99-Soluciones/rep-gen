@@ -9,6 +9,7 @@ import type {
 import { toFileMakerDate } from '../../../common/utils';
 import { fetchCached } from './report-cache';
 import { cleanOrThrow, findAllRecords } from './report-query';
+import { PaginasCorte } from './report-corte-paginas';
 
 /** Rango de fechas inclusivo en formato YYYY-MM-DD (validado en el DTO). */
 export type DateRange = { startDate: string; endDate: string };
@@ -26,6 +27,8 @@ export interface ReportResponse<TRecord> {
   data: TRecord[];
   /** Solo al pedir una página: registros de FileMaker que cumplen el rango. */
   total?: number;
+  /** Reportes que se arman al final: ya está en caché, no hace falta pedir páginas. */
+  listo?: true;
 }
 
 /** Una página del find, en registros de FileMaker (offset desde 1). */
@@ -43,6 +46,12 @@ export interface ReportConfig<TRecord, TPermissions = void> {
   dateField: string[];
   permissionFieldName: string[];
   cleanDataFunction: (rawData: RawRecord[], dateRange: DateRange) => TRecord[];
+  /**
+   * La limpieza necesita todos los registros juntos (p. ej. los ordena): una
+   * página se guarda sin limpiar y responde solo `total`; el reporte se arma en
+   * la petición sin página (ver PaginasCorte).
+   */
+  armarAlFinal?: boolean;
   permissionFiltersFunction?: (
     permissionsUseCase: TPermissions, // Inyectamos el useCase, NO el fileMakerService
     dbName: string,
@@ -68,6 +77,7 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
     Promise<ReportResponse<TRecord>>
   >();
   protected readonly logger: ReportLogger;
+  private readonly paginas = new PaginasCorte<'registros'>(['registros']);
   constructor(
     fileMakerService: FileMakerService,
     cacheManager: Cache,
@@ -90,7 +100,8 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
    * Con `page` devuelve solo esa página del find y el `total` de registros: el
    * frontend pide las páginas una por una para no pasar de los 120 s del proxy
    * y mostrar avance real. Solo sirve en reportes cuya limpieza es registro por
-   * registro (Ventas): cada página se limpia por separado.
+   * registro (Ventas, Bancos): cada página se limpia por separado. Los demás
+   * declaran `armarAlFinal`.
    */
   async fetchReport(
     dateRange: DateRange,
@@ -106,7 +117,8 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
       );
     }
     // El usuario forma parte de la clave: los permisos (p. ej. bancos) son por usuario.
-    const cacheKey = `${this.config.cachePrefix}${this.config.layoutName}_${dateRange.startDate}_${dateRange.endDate}_${dbName}_${user}${page ? `_${page.offset}_${page.limit}` : ''}`;
+    const baseKey = `${this.config.cachePrefix}${this.config.layoutName}_${dateRange.startDate}_${dateRange.endDate}_${dbName}_${user}`;
+    const cacheKey = page ? `${baseKey}_${page.offset}_${page.limit}` : baseKey;
     const clean = (rawData: RawRecord[]) =>
       rawData.length
         ? cleanOrThrow(
@@ -115,6 +127,35 @@ export abstract class BaseReportService<TRecord, TPermissions = void> {
             () => this.config.cleanDataFunction(rawData, dateRange),
           )
         : [];
+
+    if (this.config.armarAlFinal && page) {
+      if (!refresh && (await this.cacheManager.get(baseKey))) {
+        return { data: [], total: 0, listo: true };
+      }
+      const res = await this.fileMakerService.findRecords(
+        dbName,
+        this.config.layoutName,
+        await this.buildQuery(dateRange, dbName, user, role),
+        page.offset,
+        page.limit,
+        'reportes',
+      );
+      const total = res.response.dataInfo?.foundCount ?? 0;
+      this.paginas.guardar(
+        baseKey,
+        { fuente: 'registros', offset: page.offset },
+        res.response.data ?? [],
+        total,
+      );
+      return { data: [], total };
+    }
+    // Si el frontend ya pidió todas las páginas, están leídas: no se vuelve a FileMaker.
+    const leidas = this.config.armarAlFinal && this.paginas.tomar(baseKey);
+    if (leidas) {
+      const armado = { data: clean(leidas.registros) };
+      await this.cacheManager.set(baseKey, armado);
+      return armado;
+    }
 
     return fetchCached(
       this.cacheManager,

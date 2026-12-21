@@ -54,6 +54,29 @@ describe('GetCashInflowsReportUseCase', () => {
     expect(JSON.stringify(calls[1][2])).toContain('==BBVA');
   });
 
+  it('por páginas: lee cada página una vez y el reporte final no vuelve a FileMaker', async () => {
+    const { useCase, findImpl } = make();
+    const pagina = (fuente: 'pagos' | 'bancos') =>
+      useCase.fetchPage(rango, 'db', 1, { fuente, offset: 1, limit: 50 });
+
+    expect(await pagina('pagos')).toEqual({ total: 0 });
+    expect(await pagina('bancos')).toEqual({ total: 0 });
+    expect(
+      findImpl.mock.calls.map((c: unknown[]) => [c[1], c[3], c[4], c[5]]),
+    ).toEqual([
+      ['apiExport_Ingresos_Pagos', 1, 50, 'reportes'],
+      ['apiExport_Ingresos_Bancos', 1, 50, 'reportes'],
+    ]);
+
+    expect(await useCase.fetchReport(rango, 'factura', 'db', 1)).toEqual({
+      data: [],
+    });
+    expect(findImpl).toHaveBeenCalledTimes(2);
+    // Ya en caché: pedir otra página avisa que no hace falta.
+    expect(await pagina('pagos')).toEqual({ total: 0, listo: true });
+    expect(findImpl).toHaveBeenCalledTimes(2);
+  });
+
   it('las dos vistas del mismo rango comparten una sola consulta a FileMaker', async () => {
     const { useCase, findImpl } = make();
     await useCase.fetchReport(rango, 'factura', 'db', 1);

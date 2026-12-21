@@ -110,6 +110,7 @@ const ReporteBancos = () => {
             datos={datos}
             definicionesColumnas={columnasBancos}
             estaCargando={estaCargando}
+            progreso={base.progreso}
             error={error}
             onReintentar={reintentar}
             totales={totalesBancos}
