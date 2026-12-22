@@ -33,6 +33,8 @@
  * de cada campo, buscándolo por id de campo. El espejo no cambia: mismas columnas.
  *   node scripts/spike-espejo/e2-cargar.mjs --base Primus --datos "Sistema - Data - Primus" --solo-probar
  *
+ * --mapa <campos.json>: otro mapeo, por ejemplo el de todas las tablas (scripts/migracion).
+ *
  * Toma FM_SERVER del entorno o del .env. La cuenta necesita el privilegio fmodata:
  * FM_ODATA_USERNAME / FM_ODATA_PASSWORD, o si no existen, FM_USERNAME / FM_PASSWORD.
  */
@@ -73,6 +75,7 @@ const { values: opciones } = parseArgs({
     'solo-probar': { type: 'boolean', default: false },
     diferencial: { type: 'boolean', default: false },
     datos: { type: 'string' },
+    mapa: { type: 'string' },
     confirmar: { type: 'boolean', default: false },
   },
 });
@@ -88,14 +91,14 @@ const clave = process.env.FM_ODATA_PASSWORD ?? process.env.FM_PASSWORD;
 const pagina = Number(opciones.pagina);
 
 if (!opciones.base || !FM_SERVER || !usuario || !clave || !(pagina > 0)) {
-  console.error('Uso: --base <archivo> [--tenant <id>] [--pagina 1000] [--tabla <tabla>]... [--contenedor espejo-spike] [--datos <archivo de datos>] [--diferencial] --solo-probar | --confirmar');
+  console.error('Uso: --base <archivo> [--tenant <id>] [--pagina 1000] [--tabla <tabla>]... [--contenedor espejo-spike] [--datos <archivo de datos>] [--mapa <campos.json>] [--diferencial] --solo-probar | --confirmar');
   console.error('Requiere FM_SERVER y FM_ODATA_USERNAME/FM_ODATA_PASSWORD (o FM_USERNAME/FM_PASSWORD).');
   process.exit(1);
 }
 
 const tenant = opciones.tenant ?? opciones.base.toLowerCase();
 /** @type {Record<string, {tabla_base: string, ocurrencia: string, llave: string, columnas: {columna: string, fm_id: number, fm_nombre: string}[]}>} */
-const mapa = JSON.parse(readFileSync(new URL('./campos.json', import.meta.url), 'utf8'));
+const mapa = JSON.parse(readFileSync(opciones.mapa ?? new URL('./campos.json', import.meta.url), 'utf8'));
 const tablas = opciones.tabla ?? Object.keys(mapa);
 for (const tabla of tablas) assert(mapa[tabla], `Tabla desconocida: ${tabla}. Opciones: ${Object.keys(mapa).join(', ')}`);
 
@@ -112,11 +115,14 @@ const cabeceras = {
   Accept: 'application/json',
 };
 
+/** Segmento de URL de una tabla: el FMTID va tal cual, el nombre va codificado. */
+const ruta = (/** @type {string} */ ocurrencia) => (ocurrencia.startsWith('FMTID:') ? ocurrencia : encodeURIComponent(ocurrencia));
+
 /**
  * id de campo -> nombre, por tabla, según el $metadata de OData. El id va en la anotación
  * FieldID como FMFID:<id de campo * 2^32 + id de la ocurrencia>.
  * @param {string} xml
- * @returns {Map<string, Map<number, string>>}  llave: nombre del EntityType
+ * @returns {Map<string, Map<number, string>>}  llave: nombre del EntityType; el id 0 guarda el FMTID de la tabla
  */
 function nombresPorId(xml) {
   const texto = (/** @type {string} */ t) => t.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&apos;', "'").replaceAll('&amp;', '&');
@@ -126,13 +132,15 @@ function nombresPorId(xml) {
     for (const [, nombre, fmfid] of cuerpo.matchAll(/<Property Name="([^"]*)"[^>]*>\s*<Annotation Term="com\.filemaker\.odata\.FieldID" String="FMFID:(\d+)"/g)) {
       campos.set(Number(BigInt(fmfid) >> 32n), texto(nombre));
     }
+    // FMTID de la ocurrencia: sirve para pedir tablas cuyo nombre OData no acepta en la URL.
+    campos.set(0, cuerpo.match(/odata\.TableID" String="(FMTID:\d+)"/)?.[1] ?? '');
     tipos.set(texto(tipo), campos);
   }
   return tipos;
 }
 assert.deepEqual(
   [...(nombresPorId('<EntityType Name="T_"><Annotation Term="com.filemaker.odata.TableID" String="FMTID:1"/><Property Name="a|b" Type="Edm.String"><Annotation Term="com.filemaker.odata.FieldID" String="FMFID:8590999720" /></Property><Property Name="x&amp;y" Type="Edm.Decimal"><Annotation Term="com.filemaker.odata.FieldID" String="FMFID:4296032424" /></Property></EntityType>').get('T_') ?? [])],
-  [[2, 'a|b'], [1, 'x&y']],
+  [[2, 'a|b'], [1, 'x&y'], [0, 'FMTID:1']],
 );
 
 if (opciones.datos) {
@@ -149,7 +157,8 @@ if (opciones.datos) {
       faltan.push(`${m.tabla_base}: no está en el $metadata`);
       continue;
     }
-    m.ocurrencia = m.tabla_base;
+    // Por id de tabla y no por nombre: OData rechaza nombres como `cliente.SELECT` o `x|v0.19.0`.
+    m.ocurrencia = campos.get(0) || m.tabla_base;
     for (const c of m.columnas) {
       const actual = campos.get(c.fm_id);
       if (actual === undefined) faltan.push(`${m.tabla_base} · campo ${c.fm_id} (${c.fm_nombre})`);
@@ -179,7 +188,7 @@ function urlsDe(tabla) {
     if (grupos[grupos.length - 1].length + campo.length > 1500) grupos.push('');
     grupos[grupos.length - 1] += campo;
   }
-  return grupos.map((grupo) => `${urlBase}/${encodeURIComponent(ocurrencia)}?$select=ROWID,ROWMODID${grupo}`);
+  return grupos.map((grupo) => `${urlBase}/${ruta(ocurrencia)}?$select=ROWID,ROWMODID${grupo}`);
 }
 
 /**
@@ -203,8 +212,19 @@ async function leer(tabla, rango) {
 
 /** @param {string} url */
 async function pedir(url) {
-  const respuesta = await fetch(url, { headers: cabeceras, signal: AbortSignal.timeout(110_000) });
-  const texto = await respuesta.text();
+  // El servidor a veces corta la conexión (ECONNRESET) a media carga: son lecturas, se reintenta.
+  let respuesta, texto;
+  for (let intento = 1; ; intento++) {
+    try {
+      respuesta = await fetch(url, { headers: cabeceras, signal: AbortSignal.timeout(110_000) });
+      texto = await respuesta.text();
+      break;
+    } catch (error) {
+      if (intento === 4) throw error;
+      console.warn(`  red: ${error?.cause?.code ?? error?.name}; reintento ${intento} de 3`);
+      await new Promise((r) => setTimeout(r, 2000 * intento));
+    }
+  }
   if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status} (URL de ${url.length} caracteres): ${texto.slice(0, 300)}`);
   return JSON.parse(texto).value;
 }
@@ -222,11 +242,22 @@ function sql(/** @type {string} */ texto) {
 }
 
 // 1. Prueba: todos los campos existen y la URL pasa.
+// Prueba todas las tablas antes de fallar: con 167 conviene ver la lista completa de una vez.
+const fallas = [];
 for (const tabla of tablas) {
-  const [fila] = await leer(tabla, '&$top=1');
-  const faltan = fila ? mapa[tabla].columnas.filter((c) => !(c.fm_nombre in fila)).map((c) => c.fm_nombre) : [];
-  assert(!faltan.length, `${tabla}: la respuesta no trae ${faltan.join(', ')}`);
-  console.log(`prueba ${tabla}: ok (${mapa[tabla].columnas.length} campos en ${urlsDe(tabla).length} peticiones${fila ? '' : ', tabla vacía'})`);
+  try {
+    const [fila] = await leer(tabla, '&$top=1');
+    const faltan = fila ? mapa[tabla].columnas.filter((c) => !(c.fm_nombre in fila)).map((c) => c.fm_nombre) : [];
+    assert(!faltan.length, `la respuesta no trae ${faltan.join(', ')}`);
+    console.log(`prueba ${tabla}: ok (${mapa[tabla].columnas.length} campos en ${urlsDe(tabla).length} peticiones${fila ? '' : ', tabla vacía'})`);
+  } catch (error) {
+    fallas.push(`${tabla} (${mapa[tabla].ocurrencia}): ${error instanceof Error ? error.message : error}`);
+    console.log(`prueba ${tabla}: FALLA`);
+  }
+}
+if (fallas.length) {
+  console.error(`\n${fallas.length} tabla(s) no pasaron la prueba; no se carga nada:\n  ${fallas.join('\n  ')}`);
+  process.exit(1);
 }
 if (opciones['solo-probar']) process.exit(0);
 
@@ -245,7 +276,7 @@ function sqlInsertar(tabla, lote) {
     const valorLlave = fila[fmLlave];
     /** @type {Record<string, unknown>} */
     const registro = {
-      id: valorLlave === null || valorLlave === '' ? null : uuidV5(`${tenant}/${tabla}/${valorLlave}`),
+      id: valorLlave == null || valorLlave === '' ? null : uuidV5(`${tenant}/${tabla}/${valorLlave}`),
       tenant_id: tenant,
       fm_rowid: fila.ROWID,
       fm_rowmodid: fila.ROWMODID,
@@ -284,7 +315,7 @@ if (opciones.diferencial) {
     /** @type {Map<number, number>} */
     const enFm = new Map();
     for (let leidas = 0; ; ) {
-      const lote = await pedir(`${urlBase}/${encodeURIComponent(mapa[tabla].ocurrencia)}?$select=ROWID,ROWMODID&$top=10000&$skip=${leidas}`);
+      const lote = await pedir(`${urlBase}/${ruta(mapa[tabla].ocurrencia)}?$select=ROWID,ROWMODID&$top=10000&$skip=${leidas}`);
       for (const f of lote) enFm.set(Number(f.ROWID), Number(f.ROWMODID));
       leidas += lote.length;
       if (lote.length < 10000) break;
@@ -340,7 +371,7 @@ console.table(resumen);
 const t = literal(tenant);
 const calidad = tablas.map((tabla) => {
   const tb = `espejo."${tabla}"`;
-  const k = `"${mapa[tabla].llave}"`;
+  const k = mapa[tabla].llave ? `"${mapa[tabla].llave}"` : 'NULL::text'; // sin llave conocida: no se evalúa
   return `SELECT ${literal(tabla)} AS tabla, count(*) AS filas, count(*) FILTER (WHERE ${k} IS NULL) AS llave_vacia,
     (SELECT count(*) FROM (SELECT 1 FROM ${tb} WHERE tenant_id = ${t} AND ${k} IS NOT NULL GROUP BY ${k} HAVING count(*) > 1) d) AS llaves_duplicadas
   FROM ${tb} WHERE tenant_id = ${t}`;

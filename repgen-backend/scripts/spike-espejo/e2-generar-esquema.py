@@ -19,7 +19,11 @@ alguno: correrlo al subir el export semanal, antes de que rompa la sincronizaci�
 Uso (desde repgen-backend, solo biblioteca estándar):
   python scripts/spike-espejo/e2-generar-esquema.py "<export>/Sistema - Data - DEVELOPER.xml"
   python scripts/spike-espejo/e2-generar-esquema.py "<export nuevo>/Sistema - Data - DEVELOPER.xml" --revisar
+  python scripts/spike-espejo/e2-generar-esquema.py "<export>/Sistema - Data - DEVELOPER.xml" --todas --salida scripts/migracion
 Opciones: --salida <carpeta> (dónde escribir al generar) y --mapa <campos.json> (contra cuál revisar).
+--todas: en vez de las 16 tablas del spike, todas las tablas base del archivo de datos salvo las
+`zzz*` (obsoletas). La ocurrencia es la tabla base (se lee con e2-cargar.mjs --datos) y la llave
+legacy queda vacía donde no se conoce: se decide con los datos.
 """
 import argparse
 import json
@@ -69,7 +73,7 @@ def columna(campo, usadas):
     return nombre
 
 
-def leer_campos(xml):
+def leer_campos(xml, todas=False):
     """tabla base -> lista de campos {id, name, dt, ft, global, rep}."""
     tablas = {}
     for evento, el in ET.iterparse(xml, events=('start', 'end')):
@@ -79,7 +83,7 @@ def leer_campos(xml):
             continue
         if evento == 'end' and el.tag == 'FieldCatalog':
             base = el.find('BaseTableReference')
-            if base is not None and base.get('name') in TABLAS:
+            if base is not None and (todas or base.get('name') in TABLAS):
                 tablas[base.get('name')] = [
                     {
                         'id': int(f.get('id')), 'name': f.get('name'), 'dt': f.get('datatype'), 'ft': f.get('fieldtype'),
@@ -127,16 +131,22 @@ def revisar(mapa, campos_xml):
     return rompen, nuevos
 
 
-def main(xml, salida):
-    campos_xml = leer_campos(xml)
+def main(xml, salida, todas=False):
+    campos_xml = leer_campos(xml, todas)
     faltan = set(TABLAS) - set(campos_xml)
     assert not faltan, f'Tablas que no están en el XML: {faltan}'
+    tablas = TABLAS
+    if todas:
+        tablas = {base: (base, TABLAS.get(base, (None, None))[1]) for base in sorted(campos_xml, key=str.lower) if not base.startswith('zzz')}
+    usados = {}
 
     esquema = ['-- Generado por e2-generar-esquema.py. No editar a mano.', 'CREATE SCHEMA IF NOT EXISTS espejo;', '']
     restricciones = ['-- Aplicar después de la carga y del reporte de calidad.', '']
     mapa = {}
-    for base, (ocurrencia, llave) in TABLAS.items():
+    for base, (ocurrencia, llave) in tablas.items():
         tabla = nombre_sql(base)
+        assert tabla not in usados, f'{base} y {usados[tabla]} dan el mismo nombre de tabla: {tabla}'
+        usados[tabla] = base
         usadas, columnas, fuera = set(), [], 0
         for campo in sorted(campos_xml[base], key=lambda c: c['id']):
             if not entra(base, campo):
@@ -144,7 +154,7 @@ def main(xml, salida):
                 continue
             columnas.append({'columna': columna(campo, usadas), 'tipo': TIPOS[campo['dt']], 'fm_id': campo['id'], 'fm_nombre': campo['name']})
         col_llave = next((c['columna'] for c in columnas if c['fm_nombre'] == llave), None)
-        assert col_llave, f'{base}: no aparece la llave {llave}'
+        assert col_llave or not llave, f'{base}: no aparece la llave {llave}'
 
         esquema += [
             f'-- {base} (ocurrencia OData: {ocurrencia}) · {len(columnas)} campos, {fuera} fuera',
@@ -159,10 +169,11 @@ def main(xml, salida):
             ');',
             '',
         ]
-        restricciones += [
-            f'CREATE UNIQUE INDEX {tabla}_id_uq ON espejo."{tabla}" (id);',
-            f'CREATE UNIQUE INDEX {tabla}_llave_uq ON espejo."{tabla}" (tenant_id, "{col_llave}");',
-        ]
+        if col_llave:
+            restricciones += [
+                f'CREATE UNIQUE INDEX {tabla}_id_uq ON espejo."{tabla}" (id);',
+                f'CREATE UNIQUE INDEX {tabla}_llave_uq ON espejo."{tabla}" (tenant_id, "{col_llave}");',
+            ]
         mapa[tabla] = {'tabla_base': base, 'ocurrencia': ocurrencia, 'llave': col_llave, 'columnas': columnas}
         print(f'{base:20} -> espejo.{tabla:20} {len(columnas):4} campos, {fuera:4} fuera, llave {col_llave}')
 
@@ -191,12 +202,13 @@ if __name__ == '__main__':
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument('xml')
     args.add_argument('--revisar', action='store_true')
+    args.add_argument('--todas', action='store_true')
     args.add_argument('--salida', default=aqui)
     args.add_argument('--mapa', default=aqui / 'campos.json')
     o = args.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')  # la consola de Windows no trae UTF-8 por defecto
     if not o.revisar:
-        main(o.xml, o.salida)
+        main(o.xml, o.salida, o.todas)
         sys.exit(0)
     rompen, nuevos = revisar(json.loads(Path(o.mapa).read_text(encoding='utf-8')), leer_campos(o.xml))
     print(f'Campos del espejo que cambiaron: {len(rompen)}')
